@@ -1,0 +1,185 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Cliente>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "VerTodosLosClientes";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>CLIENTES</h2>
+    <br />
+
+    @*<p>
+            @Html.ActionLink("Agregar", "Crear")
+        </p>*@
+    <div class="table-responsive">
+        <table class="table text-left table-striped table-hover" id="tablaACambiar">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CodigoJDE)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cedula)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DireccionExacta)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+        <tr>
+            <td>
+                <a href="@Url.Action("ObtenerDetallesDelCliente","Clientes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Detalles">
+                    <img src="~/Imagenes/IconosCorrectos32x32/detalles.png" />
+
+                </a>
+                
+                <a href="@Url.Action("VerContratosDelCliente","Clientes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Contratos">
+                    <img src="~/Imagenes/IconosCorrectos32x32/informe.png" />
+
+                </a>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoJDE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cedula)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.DireccionExacta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaRegistro)
+            </td>
+
+
+
+        </tr>
+            }
+            <tfoot>
+                <tr>
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CodigoJDE)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cedula)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DireccionExacta)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+            $('.js-example-basic-single').select2();
+
+        });
+    </script>
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}

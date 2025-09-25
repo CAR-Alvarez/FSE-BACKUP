@@ -1,0 +1,260 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Tiquete>
+
+@{
+    ViewBag.Title = "ListaDeAsignaciones";
+    String Usuario = User.Identity.Name;
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>ASIGNACIONES CONCLUIDAS</h2>
+    <br />
+    <div class="alert alert-info" role="alert">
+        NOTA: LAS ASIGNACIONES CONCLUIDAS SE MUESTRAN POR MES, RECUERDE SELECCIONAR EL RANGO DE FECHAS EN QUE DESEA BUSCAR OTRAS SOLICITUDES!
+    </div>
+    <br />
+    <div class="container">
+        <div class='col-md-3'>
+            <div class="form-group">
+                <div class='input-group date' id='datetimepicker6'>
+                    <input type='text' class="form-control" id="FechaInicial" placeholder="Fecha Inicial" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class='col-md-3'>
+            <div class="form-group">
+                <div class='input-group date' id='datetimepicker7'>
+                    <input type='text' class="form-control" id="FechaFinal" placeholder="Fecha Final" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class='col-md-3'>
+            <div class="form-group">
+                <button class="btn btn-info" id="BuscarLista">BUSCAR</button>
+            </div>
+        </div>
+    </div>
+    <br />
+    <table class="table" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayName("TIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DetalleCierre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCierre)
+                </th>
+
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Consecutivo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Detalle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DetalleCierre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaCierre)
+                </td>
+
+            </tr>
+        }
+        <tfoot>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayName("TIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DetalleCierre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCierre)
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+        <script src="~/Scripts/DateTimePicker/moment.js"></script>
+        <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+        <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+        <script type="text/javascript">
+        $(document).ready(function () {
+             $('#datetimepicker6').datetimepicker({
+                format: 'YYYY-MM-DD'
+            });
+            $('#datetimepicker7').datetimepicker({
+                useCurrent: false, //Important! See issue #1075
+                format: 'YYYY-MM-DD'
+            });
+            $("#datetimepicker6").on("dp.change", function (e) {
+                $('#datetimepicker7').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker7").on("dp.change", function (e) {
+                $('#datetimepicker6').data("DateTimePicker").maxDate(e.date);
+            });
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+         $("#BuscarLista").click(function () {
+                 var fechaInicial = $("#FechaInicial").val();
+                 var fechaFinal = $("#FechaFinal").val();
+                 if ($.trim(fechaInicial) !== "" || $.trim(fechaFinal) !== "") {
+                     $.ajax({
+                         url: '@Url.Action("BuscarHistorial", "ResolucionDeCasos")',
+                         type: "POST",
+                         data: { Usuario: '@Usuario', FechaInicio: fechaInicial, FechaFinal: fechaFinal },
+                         beforeSend: function () {
+                             //mientras carga
+                             swal({
+                                 title: 'ESPERE UN MOMENTO!',
+                                 text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                 onOpen: () => {
+                                     swal.showLoading();
+                                 }
+                             })
+
+                         },
+                         success: function (result) {
+                             swal.close();
+                            var tablaActual = $('#tablaACambiar').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiar").html(result);
+
+                         },
+                         error: function (result) {
+                             //hay error
+                             swal({
+                                 type: 'error',
+                                 title: 'OOPS...',
+                                 text: 'A OCURRIDO UN ERROR!',
+
+                             })
+                         }
+                     });
+                 } else {
+
+                     Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Seleccione un rango de fechas para poder buscar los datos.",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+                 }
+
+                 });
+        });
+        </script>
+    }
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

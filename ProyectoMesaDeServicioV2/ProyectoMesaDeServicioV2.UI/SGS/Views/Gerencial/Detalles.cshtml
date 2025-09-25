@@ -1,0 +1,225 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
+
+
+@{
+    ViewBag.Title = "Detalles";
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>DETALLES</h2>
+
+    <div>
+        <h4>TIQUETE</h4>
+        <h5>NUMERO:  @Html.DisplayFor(model => model.Id)</h5>
+        <hr />
+        <dl class="row" style="background-color: beige;">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NumeroDeCaso)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NumeroDeCaso)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NombreDeEmpresa)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NombreDelCliente)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NombreDelCliente)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.ApellidoDelCliente)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NumeroDeContrato)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NumeroDeContrato)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.CanalDeRecepcion)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.CanalDeRecepcion)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.CorreoElectronico)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.CorreoElectronico)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TelefonoEmpresa)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.ExtensionEmpresa)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.LugarDeAtencion)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.LugarDeAtencion)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Titulo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Titulo)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TipoDePeticion)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TipoDePeticion)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Detalle)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Detalle)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TipoDeServicio)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TipoDeServicio)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FechaDeLlegadaAMesa)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FechaDeLlegadaAMesa)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FechaRegistro)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FechaRegistro)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FechaEstimada)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FechaEstimada)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FechaCierre)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FechaCierre)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TiempoEstimado)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TiempoEstimado)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.DetalleCierre)
+            </dt>
+
+            <dd class="col-sm-9">
+                .@Html.DisplayFor(model => model.DetalleCierre)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NumeroDeActivo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NumeroDeActivo)
+            </dd>
+
+            <dt class="col-sm-3">
+
+                @Html.DisplayNameFor(model => model.SerieDeEquipo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.SerieDeEquipo)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Marca)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Marca)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Modelo)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Modelo)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.DescripcionEquipo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.DescripcionEquipo)
+            </dd>
+
+
+        </dl>
+    </div>
+
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

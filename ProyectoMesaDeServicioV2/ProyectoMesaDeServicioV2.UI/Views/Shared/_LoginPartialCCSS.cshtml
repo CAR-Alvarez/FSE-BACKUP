@@ -1,0 +1,77 @@
+﻿@{
+
+    String Usuario = User.Identity.Name;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+
+    @RenderBody()
+
+</body>
+</html>
+
+<script type="text/javascript">
+
+        function LogOut() {
+          swal({
+              title: '¿ESTA SEGURO QUE DESEA CERRAR SESIÓN?',
+              text: "",
+              type: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#4caf50',
+              confirmButtonText: 'CERRAR!',
+              cancelButtonText: 'CANCELAR'
+          }).then((result) => {
+              if (result.value) {
+                  $.ajax({
+                      url: '@Url.Action("LogOut", "Usuarios")',
+                type: "GET",
+                data: {id: id},
+                beforeSend: function () {
+                    //mientras carga
+                },
+                success: function (result) {
+                    //esto va a ser cuando se ejecuto correctamente
+                    swal({
+                        title: 'SU SESIÓN SE A CERRADO CON ÉXITO!',
+                        text: "TENGA UN BUEN DIA",
+                        type: 'success',
+                        showCancelButton: false,
+                        allowEscapeKey:false
+                    }).then((result) => {
+              if (result.value) {
+                    window.location.href = '@Url.Action("Index", "Home")';
+                            }
+                        })
+                },
+                error: function (result) {
+                    //hay error
+                    swal({
+                        type: 'Error',
+                        title: 'OOPS...',
+                        text: 'HA OCURRIDO UN ERROR!',
+
+                    });
+                    return false;
+                }
+            });
+
+
+                }
+            })
+        }
+
+</script>
+
+
+
+

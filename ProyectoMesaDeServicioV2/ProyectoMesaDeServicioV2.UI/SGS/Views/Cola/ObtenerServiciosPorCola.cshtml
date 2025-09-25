@@ -1,0 +1,66 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Servicio>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "ObtenerServiciosPorDepartamento";
+    int idDepartamento = ViewBag.IdDepartamento;
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>SERVICIOS</h2>
+    <h3>COLA</h3>
+    <p>
+        @Html.ActionLink("CREAR", "AgregarServicios", new { id = idDepartamento, CorreoElectronico = User.Identity.Name }, new { @class = "btn btn-success" })
+    </p>
+    <br />
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+            <thead class="thead-light">
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+
+                    <th></th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+
+                    <td></td>
+                </tr>
+            }
+
+        </table>
+        </div>
+        }
+        else
+        {
+
+        <h2>Usuario no autenticado</h2>
+        <h3>Verifique que tiene permisos para acceder al sistema!</h3>
+
+        }

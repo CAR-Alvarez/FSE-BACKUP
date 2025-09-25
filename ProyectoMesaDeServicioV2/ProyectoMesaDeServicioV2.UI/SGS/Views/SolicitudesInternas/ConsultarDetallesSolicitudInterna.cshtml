@@ -1,0 +1,249 @@
+﻿@model ProyectoMesaDeServicioV2.UI.Models.ModeloVerDetalleDeSolicitud
+
+@{
+    ViewBag.Title = "ConsultarDetallesSolicitudInterna";
+    String TipoSolicitud = "";
+    String TipoPreventa = "";
+}
+@if (Request.IsAuthenticated)
+{
+
+    <h2>SOLICITUD</h2>
+
+    <div>
+        <h4>DETALLES</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Consecutivo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Consecutivo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeProyecto)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeProyecto)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NombreDeEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NombreDelCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NombreDelCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.ApellidoDelCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeContrato)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeContrato)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.CorreoElectronico)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.CorreoElectronico)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TelefonoEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.ExtensionEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.LugarDeAtencion)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.LugarDeAtencion)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Titulo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Detalle)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Detalle)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaRegistro)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaRegistro)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaPlaneadaCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaPlaneadaCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaPlaneadaEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaPlaneadaEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeCompra)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeCompra)
+            </dd>
+
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdConsultor)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IdConsultor)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdPeticion)
+            </dt>
+
+            <dd>
+                @if (Model.IdPeticion == "1")
+                {
+                    TipoSolicitud = "PREVENTA";
+                    @TipoSolicitud;
+                }
+                else if (Model.IdPeticion == "2")
+                {
+                    TipoSolicitud = "IMPLEMENTACIÓN";
+                    @TipoSolicitud;
+                }
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdPreventa)
+            </dt>
+
+            <dd>
+                @if (Model.IdPreventa == "1")
+                {
+                    TipoPreventa = "GOBIERNO";
+                    @TipoPreventa
+                }
+                else if (Model.IdPreventa == "2")
+                {
+
+                    TipoPreventa = "CORPORATIVO";
+                    @TipoPreventa
+                }
+            </dd>
+
+        </dl>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.LaListaDeColas)
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayName("NOMBRE")
+                </th>
+                <th>
+                    @Html.DisplayName("Estado")
+                </th>
+
+            </tr>
+
+            @foreach (var item in Model.LaListaDeColas)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        En Proceso de Asignación
+                    </td>
+                </tr>
+            }
+
+        </table>
+        @Html.LabelFor(model => model.LaListaDeServicios)
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayName("NOMBRE")
+                </th>
+            </tr>
+
+            @foreach (var item in Model.LaListaDeServicios)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Reporte_Seguimiento>
+
+@{
+    ViewBag.Title = "_VerReporteSeguimiento";
+
+}
+
+
+<table class="table table-striped" id="tablaSeguimiento">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Tiquete)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha_Solicitud)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha_Entrega)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Division)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Responsable)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dias_Faltantes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado_Cumplimiento)
+            </th>
+       
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tiquete)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Fecha_Solicitud)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Fecha_Entrega)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Division)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Responsable)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Dias_Faltantes)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado_Cumplimiento)
+                </td>
+            
+            </tr>
+        }
+    </tbody>
+</table>

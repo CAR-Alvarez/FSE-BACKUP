@@ -1,0 +1,1134 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloEquipos_Solicitados>
+
+@{
+    /**/
+
+    ViewBag.Title = "CrearSolicitudClienteInterno";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/Checkboxs/pretty-checkbox.min.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+
+
+<style>
+
+    .checkbox .btn,
+    .checkbox-inline .btn {
+        padding-left: 2em;
+        min-width: 7em;
+    }
+
+    .checkbox label,
+    .checkbox-inline label {
+        text-align: left;
+    }
+
+    [type="radio"]:checked,
+    [type="radio"]:not(:checked) {
+        position: absolute;
+        left: -9999px;
+    }
+
+        [type="radio"]:checked + label,
+        [type="radio"]:not(:checked) + la
+        [type="radio"]:checked + label:before,
+        [type="radio"]:not(:checked) + label:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #b1b1b1;
+            border-radius: 100%;
+            background: #fff;
+        }
+
+            [type="radio"]:checked + label:after,
+            [type="radio"]:not(:checked) + label:after {
+                content: '';
+                width: 12px;
+                height: 12px;
+                background: #05008c;
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                border-radius: 100%;
+                -webkit-transition: all 0.2s ease;
+                transition: all 0.2s ease;
+            }
+
+        [type="radio"]:not(:checked) + label:after {
+            opacity: 0;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+        }
+
+        [type="radio"]:checked + label:after {
+            opacity: 1;
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+</style>
+
+@if (Request.IsAuthenticated)
+{
+    <h2>Solicitud de Equipos</h2>
+
+}
+else
+{
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TINE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+<div class="modal fade" id="Buscador_Inventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+     data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <p style="color:grey; font-family:Calibri">
+                    Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                </p>
+                <br />
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-lg-3">
+
+                        <div class="input-group">
+                            @*<label>Serie:</label>
+                            <input type="text" class="form-control" id="serie_ABuscar">*@
+
+                        </div><!-- /input-group -->
+                    </div><!-- /.col-lg-6 -->
+
+                    <div class="col-lg-3">
+
+                        <div class="input-group">
+                            <label>Modelo:</label>
+                            <input type="text" class="form-control" id="activo_ABuscar">
+
+                        </div><!-- /input-group -->
+                    </div><!-- /.col-lg-6 -->
+
+
+
+                    <div class="col-lg-3">
+                        @*<div class="col-lg-12">*@
+                        <div class="input-group">
+                            <br />
+                            <button type="button" id="Buscar_ElEquipo" class="btn btn-success">BUSCAR</button>
+
+                        </div><!-- /input-group -->
+                        <!--</div>-->
+                    </div>
+                </div><!-- /.row -->
+
+                <div style="text-align:center">
+                    <br />
+
+                </div>
+
+                <br />
+
+                <br />
+
+                <div class="table-responsive">
+
+                    <table class="table text-left table-striped table-hover" id="TablaDe_Equipos">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <label style="text-align:center">PROYECTO</label>
+                                </th>
+                               
+                                <th>
+                                    <label style="text-align:center">FAMILIA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">MODELO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">NÚMERO PARTE</label>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+
+                    </table>
+                </div>
+                <div id="dvjson"></div>
+
+            </div>
+
+        </div>
+    </div>
+</div>  @*FIN MODAL*@
+
+<hr />
+<h4>AGREGAR EQUIPOS A LA SOLICITUD</h4>
+
+
+@*<div class="alert alert-info" role="alert">
+        NOTA: ¡SELECCIONE UN TIPO DE PETICIÓN PARA PODER REGISTRAR SUS DATOS RESPECTIVOS!
+    </div>*@
+<div class="form-horizontal">
+
+    <div class="row">
+        <br />
+        <div class="row">
+
+            <h4>BUSCAR EQUIPO</h4>
+            <a id="botonModalInventario" style="background-color:transparent;outline:none" data-toggle="modal" data-target="#Buscador_Inventario" title="Buscar Equipo">
+                <img src="~/Imagenes/Iconos/lupa (1).png" width="28px;" alt="" />
+            </a>
+
+            <hr />
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-3">
+                <label>MODELO</label>
+                <input type="text" id="DescripcionEquipo" />
+            </div>
+
+            <div class="col-md-3">
+                <label>NUMERO PARTE</label>
+                <input type="text" id="Serie" />
+            </div>
+
+            <div class="col-md-3">
+                <label>CANTIDAD</label>
+                <input type="text" id="Activo" />
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        <br />
+        <div class="col-md-8">
+        </div>
+        <div class="col-md-3">
+            <a id="Agregar_Equipo" class="btn btn-success" href="#">AGREGAR EQUIPO</a>
+        </div>
+    </div>
+
+</div>
+<input type="text" value="@Usuario.IDUSER" id="User" hidden />
+<input type="text" value="@ViewBag.NumeroSolicitud" id="Solicitud" hidden />
+
+<table class="table" id="tablaACambiar">
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre_Equipo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Activo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Serie)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+
+                    @*<a class="btn-circle" onclick="ObtenerAdjuntosTiquete(@item.NumeroDeTiquete)" title="Ver adjuntos del tiquete"><i class="glyphicon glyphicon-paperclip" style="font-size:22px; color: darkgreen"></i></a>*@
+
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre_Equipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Activo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Serie)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    @* SCRIPTS DEL DATETIME PICKER *@
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+
+    @* SCRIPTS DE HUBS *@
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="~/signalr/hubs"></script>
+
+    <script>
+
+        $('input[class="radio"]').on('change', function () {
+            $('input[class="radio"]').not(this).prop('checked', false);
+        });
+
+            $(function () {
+            // Reference the auto-generated proxy for the hub.
+            var chat = $.connection.solicitudHub;
+            // Create a function that the hub can call back to display messages.
+            $.connection.hub.start().done(function () {
+                // Call the Send method on the hub.
+                //   chat.server.send(CorreoElectronico, Mensaje);
+            });
+        });
+        function BuscarClientePorContrato() {
+            var NumeroDeContrato = $("#NumeroDeContrato").val();
+
+               $.ajax({
+                                url: '@Url.Action("ConsultarClientePorContrato", "Tiquetes")',
+                                type: "POST",
+                                data: {
+                                    NumeroDeContrato: NumeroDeContrato
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTA BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == null) {
+                                       swal({
+                                           title: 'CLIENTE NO ENCONTRADO',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#NombreDelCliente").val(result.Nombre);
+                                       $("#ApellidoDelCliente").val(result.Apellidos);
+                                       $("#EmailDelCliente").val(result.Correo);
+                                       $("#TelefonoDelCliente").val(result.TelefonoEmpresa);
+                                       $("#ExtensionDelCliente").val(result.Extension);
+                                       $("#tiempoEstimado").val(result.SLA);
+                                       $("#NombreDeLaEmpresa").val(result.NombreDeEmpresa);
+                                       $("#LugarDeAtencion").val(result.Direccion);
+                                       document.getElementById('TiempoSla').style.display = "block";
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'ERROR',
+                                        title: 'OOOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+               });
+        }
+           $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+
+        $('.js-example-basic-single').select2();
+        ////////////////////////////////////////////////////
+
+        $('#TipoDePreventas').change(function () {
+
+            var comboPreventas = document.getElementById("TipoDePreventas");
+            var selectedPreventa = comboPreventas.options[comboPreventas.selectedIndex].text;
+
+            if (selectedPreventa == 'GOBIERNO') {
+                $('#divLicitacion').show();
+                $('#divCorporativo').hide();
+                $('#divTecnologias').show();
+
+                var marcardas1 = document.getElementsByName("tipoServicioCorporativo[]");
+                for (var i = 0; i < marcardas1.length; i++) {
+                    marcardas1[i].checked = false;
+                }
+
+            } else if (selectedPreventa == 'CORPORATIVO') {
+
+                $('#divCorporativo').show();
+                $('#divLicitacion').hide();
+                $('#divTecnologias').show();
+
+                var marcardas = document.getElementsByName("tipoServicioLicitacion[]");
+                for (var i = 0; i < marcardas.length; i++) {
+                    marcardas[i].checked = false;
+                }
+            }
+        });
+        $('#TipoDePeticion').change(function () {
+
+            var comboPreventas = $("#TipoDePeticion").val();
+
+            if (comboPreventas == "1") {
+                $("#Formularios").show();
+                // console.log("Choice: ", name);
+                $("#divContrato").hide();
+                $("#divNumCompra").hide();
+                document.getElementById('TiempoSla').style.display = "none";
+                $("#divSolicitudEquipos").hide();
+                $("#divNumeroDeCompra").show();
+                $("#divTipoPreventa").show();
+                $("#divFechas").show();
+            }  else if (comboPreventas == "9") {
+                $("#Formularios").show();
+                $("#divContrato").show();
+                $("#divSolicitudEquipos").show();
+                $("#divNumeroDeCompra").hide();
+                $("#divTipoPreventa").hide();
+                $("#divFechas").hide();
+                $("#divNumCompra").show();
+                document.getElementById('TiempoSla').style.display = "none";
+                document.getElementById('Activo').style.display = "block";
+                document.getElementById('Serie').style.display = "block";
+
+            } else if (comboPreventas == "2" || comboPreventas !== "1" || comboPreventas !== "9") {
+                $("#Formularios").show();
+                $("#divContrato").show();
+                $("#divNumCompra").show();
+                $("#divNumeroDeCompra").show();
+                $("#divTipoPreventa").show();
+                $("#divFechas").show();
+                document.getElementById('TiempoSla').style.display = "block";
+                $("#divSolicitudEquipos").hide();
+            }
+
+        });
+        $('#FechaDelCliente').datetimepicker();
+        $('#FechaDeEmpresa').datetimepicker();
+        $('#FechaDevo').datetimepicker();
+        $("#Agregar").click(function () {
+            ////////Notificacion
+            var chat = $.connection.solicitudHub;
+            var Titulo = "ALERTA!";
+            var Mensaje = "Se ha agregado una nueva solicitud del área de comercial.";
+            /////////////////////
+            var comboPreventas = document.getElementById("TipoDePreventas");
+            var selectedPreventa = comboPreventas.options[comboPreventas.selectedIndex].text;
+
+            var arrayServiciosCorporativo = document.getElementsByName('tipoServicioCorporativo[]');
+            var ServiciosCorporativos = new Array();
+            var Contador1 = 0;
+            for (i = 0; i < arrayServiciosCorporativo.length; i++) {
+                if (arrayServiciosCorporativo[i].checked) {
+
+                    ServiciosCorporativos[Contador1] = arrayServiciosCorporativo[i].value;
+                    Contador1++;
+                }
+            }
+
+            var arrayServiciosLicitacion = document.getElementsByName('tipoServicioLicitacion[]');
+            var ServiciosLicitacion = new Array();
+            var Contador2 = 0;
+            for (i = 0; i < arrayServiciosLicitacion.length; i++) {
+                if (arrayServiciosLicitacion[i].checked) {
+
+                    ServiciosLicitacion[Contador2] = arrayServiciosLicitacion[i].value;
+                    Contador2++;
+                }
+            }
+
+            var arrayTecnologias = document.getElementsByName('tiposDeTecnologias[]');
+            var Tecnologias = new Array();
+            var Contador3 = 0;
+            for (i = 0; i < arrayTecnologias.length; i++) {
+                if (arrayTecnologias[i].checked) {
+
+                    Tecnologias[Contador3] = arrayTecnologias[i].value;
+                    Contador3++;
+                }
+            }
+
+            var arrayTipoOperacion = document.getElementsByName('tipoOperacion[]');
+            var TipoOperacion = new Array();
+            var Contador4 = 0;
+            for (i = 0; i < arrayTipoOperacion.length; i++) {
+                if (arrayTipoOperacion[i].checked) {
+
+                    TipoOperacion[Contador4] = arrayTipoOperacion[i].value;
+                    Contador4++;
+                }
+            }
+
+            var arrayUbicacion = document.getElementsByName('Ubicacion[]');
+            var Ubicacion = new Array();
+            var Contador5 = 0;
+            for (i = 0; i < arrayUbicacion.length; i++) {
+                if (arrayUbicacion[i].checked) {
+
+                    Ubicacion[Contador5] = arrayUbicacion[i].value;
+                    Contador5++;
+                }
+            }
+
+
+            var arrayAutoriza = document.getElementsByName('Autoriza[]');
+            var Autoriza = new Array();
+            var Contador6 = 0;
+            for (i = 0; i < arrayAutoriza.length; i++) {
+                if (arrayAutoriza[i].checked) {
+
+                    Autoriza[Contador6] = arrayAutoriza[i].value;
+                    Contador6++;
+                }
+            }
+
+
+
+            var NumeroDeCaso = $("#NumeroDeCaso").val();
+            var NumeroDeContrato = $("#NumeroDeContrato").val();
+            var NombreDelCliente = $("#NombreDelCliente").val();
+            var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+            var CorreoDelCliente = $("#EmailDelCliente").val();
+            var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+            var Extension = $("#ExtensionDelCliente").val();
+            var NombreDelConsultor = $('#NombreDelConsultor').val();
+            var LugarDeAtencion = $("#LugarDeAtencion").val();
+            var TituloDelTiquete = $("#tituloDelTiquete").val();
+            var TipoDePreventas = selectedPreventa;
+            var DetalleDelTiquete = $("#Detalle").val();
+            var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+            var CorreoElectronico = "@User.Identity.Name";
+            var FechaPlaneadaConElCliente = $('#fechaPlaneadaCliente').val();
+            var FechaPlaneadaConElClienteConFormato = moment(FechaPlaneadaConElCliente, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+            var FechaPlaneadaEnEmpresa = $('#fechaPlaneadaEmpresa').val();
+            var FechaPlaneadaEnEmpresaConFormato = moment(FechaPlaneadaEnEmpresa, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+            var NumeroDeCompra = $('#NumeroDeCompra').val();
+            var Area = $('#Area').val();
+            var tipoOperacion = TipoOperacion;
+            var NumeroDeTiquete = $('#NumeroDeTiquete').val();
+            var autoriza = Autoriza;
+            //var Autoriza = $('#Autoriza').val();
+            var ubicacion = Ubicacion;
+            var NumeroParte = $('#NumeroParte').val();
+            var DescripcionEquipo = $('#DescripcionEquipo').val();
+            var Serie = $('#Serie').val();
+            var Activo = $('#Activo').val();
+            var NombrePeticion = $('#TipoDePeticion').val();
+            var TipoPreventa = $('#TipoDePreventas').val();
+            var FechaDevolucion = $('#FechaDevolucion').val();
+            var FechaDevolucionConFormato = moment(FechaDevolucion, "MM/DD/YYYY").format("MM/DD/YYYY");
+
+            if (NombrePeticion == 9) {
+
+
+                if (ubicacion.length == 0 || autoriza.length == 0
+                    || tipoOperacion.length == 0 || FechaDevolucionConFormato == "Invalid date" || Area == "") {
+
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar una solicitud de equipos, al menos debe de tener: Una fecha de devolución, número de parte, número de serie y activo; debe asegurarse de escoger el área, tipo de operación, quién autoriza y ubicación",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+                }
+                else if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                    || NombreDeLaEmpresa == "" || NombreDelConsultor == "") {
+
+
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar una solicitud, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa), Solicitud (Titulo, Detalle, Fecha con el cliente, Fecha con la empresa), debe asegurarse de escoger el tipo de preventa, tipo de servicio y tecnologia",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+
+
+                }
+
+                else {
+                     var miObjeto = new Object();
+                        miObjeto.NumeroDeProyecto = NumeroDeCaso;
+                        miObjeto.NombreDeEmpresa = NombreDeLaEmpresa;
+                        miObjeto.NombreDelCliente = NombreDelCliente;
+                        miObjeto.ApellidoDelCliente = ApellidoDelCliente;
+                        miObjeto.NumeroDeContrato = NumeroDeContrato;
+                        miObjeto.CorreoElectronico = CorreoDelCliente;
+                        miObjeto.TelefonoEmpresa = TelefonoDelCliente;
+                        miObjeto.ExtensionEmpresa = Extension;
+                        miObjeto.LugarDeAtencion = LugarDeAtencion;
+                        miObjeto.Titulo = TituloDelTiquete;
+                        miObjeto.Detalle = DetalleDelTiquete;
+                        miObjeto.FechaPlaneadaCliente = FechaPlaneadaConElClienteConFormato;
+                        miObjeto.FechaPlaneadaEmpresa = FechaPlaneadaEnEmpresaConFormato;
+                        miObjeto.NumeroDeCompra = NumeroDeCompra;
+                        miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+                        miObjeto.NombreConsultor = NombreDelConsultor;
+                        miObjeto.NombrePeticion = NombrePeticion;
+                        miObjeto.NombrePreventa = TipoPreventa;
+                        miObjeto.ListaDeColas = Tecnologias;
+                        miObjeto.Area = Area;
+                        miObjeto.Tipo_Operacion = tipoOperacion;
+                        miObjeto.NumeroDeTiquete = NumeroDeTiquete;
+                        miObjeto.Autoriza = autoriza;
+                        miObjeto.Ubicacion = ubicacion;
+                        miObjeto.NumeroParte = NumeroParte;
+                        miObjeto.DescripcionEquipo = DescripcionEquipo;
+                        miObjeto.Serie = Serie;
+                        miObjeto.Activo = Activo;
+                        miObjeto.FechaDevolucion = FechaDevolucionConFormato;
+
+                        var usuario = $("#User").val();
+
+                        if (ServiciosLicitacion.length != 0) {
+                            miObjeto.ListaDeServicios = ServiciosLicitacion;
+                        } else if (ServiciosCorporativos.length != 0) {
+                            miObjeto.ListaDeServicios = ServiciosCorporativos;
+                        }
+
+                        swal({
+                            title: 'AGREGAR',
+                            text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#4caf50',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'SI AGREGAR',
+                            cancelButtonText: 'CANCELAR'
+                        }).then((result) => {
+                            if (result.value) {
+                                $.ajax({
+                                    url: '@Url.Action("CrearSolicitudClienteInternoPost", "SolicitudesInternas")',
+                                    type: "POST",
+                                    data: miObjeto,
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                            text: 'SE ESTA AGREGANDO SU TIQUETE!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                    success: function (result) {
+                                        var cons = result;
+                                        //esto va a ser cuando se ejecuto correctamente
+                                        swal({
+                                            title: 'SE HA GUARDADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                                $.connection.hub.start().done(function () {
+                                                    // Call the Send method on the hub.
+                                                    chat.server.solicitud(Titulo, Mensaje);
+                                                });
+                                                @*swal({
+                                                    title: 'Desea agregar un adjunto a esta solicitud?',
+                                                    text: "Esta acción no se puede revertir!",
+                                                    type: 'warning',
+                                                    showCancelButton: true,
+                                                    confirmButtonColor: '#3085d6',
+                                                    cancelButtonColor: '#d33',
+                                                    confirmButtonText: 'Si, agregar!'
+                                                }).then((isConfirm) => {
+                                                    if (isConfirm.value) {
+
+                                                        var numSoli = cons;
+                                                        var url = '@Url.Action("../AdjuntosComercial/AdjuntosComercial")' + '?USER=' + usuario + '&NUMSOLICITUD=' + numSoli;
+                                                        window.location.href = url;
+                                                    } else {
+                                                        window.location.href = '@Url.Action("VerTodasLasSolicitudesDelClienteInterno", "SolicitudesInternas", Usuario)';
+                                                    }
+
+                                                })*@
+
+                                               var numSoli = cons;
+                                                var url = '@Url.Action("../SolicitudesInternas/Solicitar_Equipos")' + '?Usuario=' + usuario + '&Id_Solicitud=' + numSoli;
+                                               window.location.href = url;
+
+                                            }
+                                        })
+                                        $("#NumeroDeCaso").val("");
+                                        $("#NumeroDeContrato").val("");
+                                        $("#NombreDelCliente").val("");
+                                        $("#ApellidoDelCliente").val("");
+                                        $("#EmailDelCliente").val("");
+                                        $("#TelefonoDelCliente").val("");
+                                        $("#ExtensionDelCliente").val("");
+                                        $("#NombreDelConsultor").val("");
+                                        $("#LugarDeAtencion").val("");
+                                        $("#tituloDelTiquete").val("");
+                                        $("#TipoDePreventas").val("");
+                                        $("#tipoServicio").val("");
+                                        $("#tiempoEstimado").val("");
+                                        $("#Detalle").val("");
+                                        $("#NombreDeLaEmpresa").val("");
+                                        $('#FechaDelCliente').val("");
+                                        $('#FechaDeEmpresa').val("");
+                                        $('#NumeroDeCompra').val("");
+
+                                    },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                        })
+                                        console.log(result);
+                                        return false;
+                                    }
+                                });
+                            }
+                        });
+                }
+
+            }
+
+            else {
+
+                if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                    || NombreDeLaEmpresa == "" || FechaPlaneadaConElClienteConFormato == "Invalid date" || FechaPlaneadaEnEmpresaConFormato == "Invalid date" || NombreDelConsultor == "" || TipoDePreventas == "") {
+
+
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar una solicitud, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa), Solicitud (Titulo, Detalle, Fecha con el cliente, Fecha con la empresa), debe asegurarse de escoger el tipo de preventa, tipo de servicio y tecnologia",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+
+
+                }
+                else {
+
+                    if ((ServiciosLicitacion.length != 0 || ServiciosCorporativos.length != 0) && Tecnologias.length != 0) {
+                        var miObjeto = new Object();
+                        miObjeto.NumeroDeProyecto = NumeroDeCaso;
+                        miObjeto.NombreDeEmpresa = NombreDeLaEmpresa;
+                        miObjeto.NombreDelCliente = NombreDelCliente;
+                        miObjeto.ApellidoDelCliente = ApellidoDelCliente;
+                        miObjeto.NumeroDeContrato = NumeroDeContrato;
+                        miObjeto.CorreoElectronico = CorreoDelCliente;
+                        miObjeto.TelefonoEmpresa = TelefonoDelCliente;
+                        miObjeto.ExtensionEmpresa = Extension;
+                        miObjeto.LugarDeAtencion = LugarDeAtencion;
+                        miObjeto.Titulo = TituloDelTiquete;
+                        miObjeto.Detalle = DetalleDelTiquete;
+                        miObjeto.FechaPlaneadaCliente = FechaPlaneadaConElClienteConFormato;
+                        miObjeto.FechaPlaneadaEmpresa = FechaPlaneadaEnEmpresaConFormato;
+                        miObjeto.NumeroDeCompra = NumeroDeCompra;
+                        miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+                        miObjeto.NombreConsultor = NombreDelConsultor;
+                        miObjeto.NombrePeticion = NombrePeticion;
+                        miObjeto.NombrePreventa = TipoPreventa;
+                        miObjeto.ListaDeColas = Tecnologias;
+                        miObjeto.Area = Area;
+                        miObjeto.Tipo_Operacion = tipoOperacion;
+                        miObjeto.NumeroDeTiquete = NumeroDeTiquete;
+                        miObjeto.Autoriza = autoriza;
+                        miObjeto.Ubicacion = ubicacion;
+                        miObjeto.NumeroParte = NumeroParte;
+                        miObjeto.DescripcionEquipo = DescripcionEquipo;
+                        miObjeto.Serie = Serie;
+                        miObjeto.Activo = Activo;
+                        miObjeto.FechaDevolucion = FechaDevolucionConFormato;
+
+                        var usuario = $("#User").val();
+
+                        if (ServiciosLicitacion.length != 0) {
+                            miObjeto.ListaDeServicios = ServiciosLicitacion;
+                        } else if (ServiciosCorporativos.length != 0) {
+                            miObjeto.ListaDeServicios = ServiciosCorporativos;
+                        }
+
+                        swal({
+                            title: 'AGREGAR',
+                            text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#4caf50',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'SI AGREGAR',
+                            cancelButtonText: 'CANCELAR'
+                        }).then((result) => {
+                            if (result.value) {
+                                $.ajax({
+                                    url: '@Url.Action("CrearSolicitudClienteInternoPost", "SolicitudesInternas")',
+                                    type: "POST",
+                                    data: miObjeto,
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                            text: 'SE ESTA AGREGANDO SU TIQUETE!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                    success: function (result) {
+                                        var cons = result;
+                                        //esto va a ser cuando se ejecuto correctamente
+                                        swal({
+                                            title: 'SE HA GUARDADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                                $.connection.hub.start().done(function () {
+                                                    // Call the Send method on the hub.
+                                                    chat.server.solicitud(Titulo, Mensaje);
+                                                });
+                                                swal({
+                                                    title: 'Desea agregar un adjunto a esta solicitud?',
+                                                    text: "Esta acción no se puede revertir!",
+                                                    type: 'warning',
+                                                    showCancelButton: true,
+                                                    confirmButtonColor: '#3085d6',
+                                                    cancelButtonColor: '#d33',
+                                                    confirmButtonText: 'Si, agregar!'
+                                                }).then((isConfirm) => {
+                                                    if (isConfirm.value) {
+
+                                                        var numSoli = cons;
+                                                        var url = '@Url.Action("../AdjuntosComercial/AdjuntosComercial")' + '?USER=' + usuario + '&NUMSOLICITUD=' + numSoli;
+                                                        window.location.href = url;
+                                                    } else {
+                                                        window.location.href = '@Url.Action("VerTodasLasSolicitudesDelClienteInterno", "SolicitudesInternas", Usuario)';
+                                                    }
+
+                                                })
+
+
+                                            }
+                                        })
+                                        $("#NumeroDeCaso").val("");
+                                        $("#NumeroDeContrato").val("");
+                                        $("#NombreDelCliente").val("");
+                                        $("#ApellidoDelCliente").val("");
+                                        $("#EmailDelCliente").val("");
+                                        $("#TelefonoDelCliente").val("");
+                                        $("#ExtensionDelCliente").val("");
+                                        $("#NombreDelConsultor").val("");
+                                        $("#LugarDeAtencion").val("");
+                                        $("#tituloDelTiquete").val("");
+                                        $("#TipoDePreventas").val("");
+                                        $("#tipoServicio").val("");
+                                        $("#tiempoEstimado").val("");
+                                        $("#Detalle").val("");
+                                        $("#NombreDeLaEmpresa").val("");
+                                        $('#FechaDelCliente').val("");
+                                        $('#FechaDeEmpresa').val("");
+                                        $('#NumeroDeCompra').val("");
+
+                                    },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                        })
+                                        console.log(result);
+                                        return false;
+                                    }
+                                });
+                            }
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'INFORMACION',
+                            type: 'info',
+                            text: "Recuerde seleccionar al menos un servicio y una tecnología para poder registrar una solicitud.",
+                            showCloseButton: true,
+                            focusConfirm: false,
+                            confirmButtonText:
+                                '<i class="fa fa-thumbs-up"></i> OK!',
+                            confirmButtonAriaLabel: 'OK!'
+
+                        })
+                    }
+
+                }
+            }
+            /////////////////
+            });
+           });
+
+        $("#Buscar_ElEquipo").click(function () {
+                var modelo = $("#activo_ABuscar").val();
+                var Serie = $("#serie_ABuscar").val();
+                var User = '@Usuario.IDUSER';
+
+                $("#TablaDe_Equipos tbody tr").remove();
+
+                if (Activo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BuscarNumeroPartexModelo", "Equipos")',
+                        type: "POST",
+                        data: { Modelo: modelo, Usuario: User },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>' + ' <a href="#" onclick="return EnviarDatos(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\',\'' + result[i].NOMBRE + '\',\'' + result[i].NUMERO_PARTE + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Seleccionar"><i class="fa fa-search"></i> </button></a>'+'</td>'+
+                                       '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NUMERO_PARTE + '</td>' +
+                                    '<tr>';
+                                $("#TablaDe_Equipos tbody").append(html);
+
+
+
+                            }
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                else if (Serie !== '' && Activo =='') {
+                     $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposxProyecto", "Equipos")',
+                        type: "POST",
+                         data: { Activo: Activo, Serie: Serie, Usuario: User },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>' + ' <a href="#" onclick="return EnviarDatos(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\',\'' + result[i].NOMBRE + '\',\'' + result[i].NUMERO_PARTE + '\')"><button  class="close btn btn-success" data-dismiss="modal" title="Seleccionar"><i class="fa fa-search"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<td>' + result[i].NUMERO_PARTE + '</td>' +
+                                    '<tr>';
+                                $("#TablaDe_Equipos tbody").append(html);
+
+
+                            }
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+
+        function EnviarDatos(ACTIVO, SERIE, NOMBRE, NUMERO_PARTE) {
+            $("#Serie").val(SERIE);
+            $("#Activo").val(ACTIVO);
+            $("#NumeroParte").val(NUMERO_PARTE);
+            $("#DescripcionEquipo").val(NOMBRE);
+
+            $("#cerrarModal").click();
+
+        }
+
+        $("#cerrarModal").click(function () {
+            $("#TablaDe_Equipos tbody tr").remove();
+            $("#activo_ABuscar").val('');
+            $("#serie_ABuscar").val('');
+        });
+
+         $("#Agregar_Equipo").click(function () {
+             var Activo = $("#Activo").val();
+             var Serie = $("#Serie").val();
+             var NombreEquipo = $("#DescripcionEquipo").val();
+             var NumSolicitud = $("#Solicitud").val();
+                var User = '@Usuario.IDUSER';
+
+                     $.ajax({
+                        url: '@Url.Action("Agregar_Solicitar_Equipo", "SolicitudesInternas")',
+                        type: "POST",
+                         data: { Id_Solicitud: NumSolicitud, Activo: Activo, Serie: Serie, Nombre : NombreEquipo, Usuario: User },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁ AGREGANDO EL EQUIPO!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            location.reload();
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+
+            });
+
+    </script>
+
+
+    <script>
+    function ObtenerNumSolicitud(usuario) {
+            @ViewBag.NumSolicitud;
+                $.ajax({
+            url: '@Url.Action("BuscarNumSolicitud", "SolicitudesInternas")',
+            type: "POST",
+            data: { Usuario: usuario },
+            //beforeSend: function () {
+            //    //mientras carga
+            //    swal({
+            //        title: 'ESPERE UN MOMENTO POR FAVOR!',
+            //        text: 'SE ESTA REALIZANDO LA BÚSQUEDA!',
+            //        onOpen: () => {
+            //            swal.showLoading();
+            //        }
+            //    })
+            //    swal.close();
+            //},
+            success: function (result) {
+                if (result.length <= 0) {
+                    //swal({
+                    //    title: 'NO SE ENCONTRARON REGISTROS DEL SIGA BUSCADO',
+                    //    type: 'info',
+                    //    showCancelButton: false,
+                    //    allowEscapeKey: false
+                    //})
+                } else {
+                    for (i = 0; i < result.length; i++) {
+                        var numSoli = result[i].Id;
+                         @*numSoli='@ViewBag.NumSolicitud';*@
+                    }
+
+
+                    return numSoli;
+                }
+            }
+
+
+
+        });
+
+        }
+    </script>
+
+
+}

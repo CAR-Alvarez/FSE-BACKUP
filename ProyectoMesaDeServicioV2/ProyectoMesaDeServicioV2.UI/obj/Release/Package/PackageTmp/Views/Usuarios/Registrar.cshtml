@@ -1,0 +1,142 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Usuarios
+
+@{
+    ViewBag.Title = "Registrar";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    Layout = "~/Views/Shared/_LayoutMantenimientos.cshtml";
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>Creación de Usuarios</h2>
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+@using (Html.BeginForm())
+{
+    if (Request.IsAuthenticated)
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="row">
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.NumeroDeEmpleado, htmlAttributes: new { @class = "control-label col-md" })
+
+                    @Html.EditorFor(model => model.NumeroDeEmpleado, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeEmpleado" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeEmpleado, "", new { @class = "text-danger" })
+                </div>
+
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Cedula, htmlAttributes: new { @class = "control-label col-md" })
+
+                    @Html.EditorFor(model => model.Cedula, new { htmlAttributes = new { @class = "form-control", @id = "Cedula", @maxlength = "12" } })
+                    @Html.ValidationMessageFor(model => model.Cedula, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control", @id = "Nombre", @required = true } })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Apellidos, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                    @Html.EditorFor(model => model.Apellidos, new { htmlAttributes = new { @class = "form-control", @id = "Apellidos", @required = true } })
+                    @Html.ValidationMessageFor(model => model.Apellidos, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                    @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "Email", @required = true } })
+                    @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Clave, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                    @Html.EditorFor(model => model.Clave, new { htmlAttributes = new { @class = "form-control", @type = "password", @id = "campoClave", @required = true } })
+
+                    @Html.ValidationMessageFor(model => model.Clave, "", new { @class = "text-danger" })
+                    <input type="checkbox" onclick="Mostrar()">&nbsp &nbsp Mostrar Clave
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Telefono, htmlAttributes: new { @class = "control-label col-md" })
+
+                    @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control", @id = "Telefono" } })
+                    @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.CentroDeCostos, htmlAttributes: new { @class = "control-label col-md" })<br /><label style="color:red">*</label><br />
+
+                    @Html.DropDownListFor(model => model.CentroDeCostos, (SelectList)ViewBag.miListaViewDepartamentos, new { @class = "form-control js-example-basic-single", @id = "listaDeNombresDeDepartamentos" })
+                    @Html.ValidationMessageFor(model => model.CentroDeCostos, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-5">
+                    @Html.LabelFor(model => model.Rol, htmlAttributes: new { @class = "control-label col-md" })<label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.Rol, (SelectList)ViewBag.miLista, new { @class = "form-control js-example-basic-single", @id = "listaDeNombres" })
+                    @Html.ValidationMessageFor(model => model.Rol, "", new { @class = "text-danger" })
+
+                </div>
+
+
+            </div>
+
+            <div class="form-group">
+                <br />
+                <div class="col-md-2">
+                    <input type="submit" value="Guardar" class="btn btn-primary" style="width:100px;" />
+                </div>
+            </div>
+
+        </div>
+    }
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    <script type="">
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
+        });
+        function Mostrar() {
+
+            var x = document.getElementById("campoClave");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+    </script>
+
+}
+

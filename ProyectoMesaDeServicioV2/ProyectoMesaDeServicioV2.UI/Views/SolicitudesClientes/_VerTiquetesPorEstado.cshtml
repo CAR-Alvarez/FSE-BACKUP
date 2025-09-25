@@ -1,0 +1,206 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Solicitud_Cliente>
+
+
+@if (Request.IsAuthenticated)
+{
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th align="center">
+                        <label>TIQUETE</label>
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.EstadoTiquete)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.NombreDelCliente)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.NumeroDeContrato)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.CorreoElectronico)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.LugarDeAtencion)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.Detalle)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.Marca)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.Modelo)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.Serie)
+                    </th>
+                    <th align="center">
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (item.IdTiquete != "N/A")
+                            {
+                                @*<a href="@Url.Action("BuscarDetallesDelTiqueteNuevo","Tiquetes", new { id = item.Id})" class="" data-toggle="tooltip" data-placement="top" title="Crear Tiquete">*@
+                                @*<img src="~/Imagenes/IconosCorrectos32x32/agregar20x20.jpg" />*@
+                                <a class="btn-circle" href="@Url.Action("ObtenerHistorialDeTiquetes", "SolicitudesClientes", new { id = item.IdTiquete})" title="Ver trazabilidad de solicitud"><i class="glyphicon glyphicon-ok-sign" style="font-size:22px; color: darkgreen"></i></a>
+                                @*</a>*@
+                            }
+                        </td>
+                        <td>
+                            @if (item.IdTiquete != "N/A")
+                            {
+                                @*<a href="@Url.Action("BuscarDetallesDelTiqueteNuevo","Tiquetes", new { id = item.Id})" class="" data-toggle="tooltip" data-placement="top" title="Crear Tiquete">*@
+                                @*<img src="~/Imagenes/IconosCorrectos32x32/agregar20x20.jpg" />*@
+                                <a class="btn-circle" onclick="ObtenerAdjuntosTiquete(@item.IdTiquete)" title="Ver adjuntos del tiquete"><i class="glyphicon glyphicon-paperclip" style="font-size:22px; color: darkgreen"></i></a>
+                                @*</a>*@
+                            }
+                        </td>
+                        <td align="center">
+                            @Html.DisplayFor(modelItem => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.IdTiquete)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EstadoTiquete)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                        </td>
+                        <td align="center">
+                            @Html.DisplayFor(modelItem => item.NombreDelCliente)
+                        </td>
+                        <td align="center">
+                            @Html.DisplayFor(modelItem => item.ApellidoDelCliente)
+                        </td>
+                        <td align="center">
+                            @Html.DisplayFor(modelItem => item.NumeroDeContrato)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CorreoElectronico)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TelefonoEmpresa)
+                        </td>
+                        <td align="center">
+                            @Html.DisplayFor(modelItem => item.ExtensionEmpresa)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LugarDeAtencion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Detalle)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Marca)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Modelo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Serie)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaRegistro)
+                        </td>
+                    </tr>
+
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+
+                    <th>1</th>
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IdTiquete)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EstadoTiquete)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDelCliente)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeContrato)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CorreoElectronico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LugarDeAtencion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Detalle)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Marca)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Modelo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Serie)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+                </tr>
+            </tfoot>
+
+
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+

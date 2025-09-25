@@ -1,0 +1,131 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloVerSolicitud>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    .textArea {
+        max-width: 900px;
+    }
+
+    .divScroll {
+        overflow: scroll;
+        height: 300px;
+    }
+
+    .Maximo {
+        max-width: 150px;
+        overflow-y: auto;
+        overflow-x: auto;
+        white-space: normal;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerLasSolicitudesEnProcesoClienteInterno";
+    String Estado = "";
+    String TipoSolicitud = "";
+    String TipoPreventa = "";
+    String Usuario = User.Identity.Name;
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+<div class="table-responsive divScroll">
+    <table class="table table-responsive text-left table-striped table-hover" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th></th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consecutivo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NumeroDeTiquete)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consultor)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoSolicitud)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoPreventa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCorportativa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaConCliente)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink("Detalles", "ConsultarDetallesSolicitudInternaEnProceso", new { id = item.Consecutivo, tiquete = item.NumeroDeTiquete })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Consecutivo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroDeTiquete)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titulo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Consultor)
+                    </td>
+                    <td>
+                        @if (item.TipoSolicitud == "1")
+                        {
+                            TipoSolicitud = "PREVENTA";
+                            @TipoSolicitud
+                        }
+                        else if (item.TipoSolicitud == "2")
+                        {
+                            TipoSolicitud = "IMPLEMENTACIÓN";
+                            @TipoSolicitud
+                        }
+                    </td>
+                    <td>
+                        @if (item.TipoPreventa == "1")
+                        {
+                            TipoPreventa = "GOBIERNO";
+                            @TipoPreventa
+                        }
+                        else if (item.TipoPreventa == "2")
+                        {
+                            TipoPreventa = "CORPORATIVO";
+                            @TipoPreventa
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaRegistro)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaCorportativa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaConCliente)
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+
+    </table>
+    </div>

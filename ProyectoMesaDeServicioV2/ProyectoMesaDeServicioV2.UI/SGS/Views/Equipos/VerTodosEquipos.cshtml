@@ -1,0 +1,93 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloEquipo>
+
+@{
+    ViewBag.Title = "VerTodosEquipos";
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>Equipos</h2>
+
+    @*<p>
+            @Html.ActionLink("Agregar", "Crear")
+        </p>*@
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Codigo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Serie)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Marca)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Modelo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Tipo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Estado)
+                </th>
+
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Codigo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Serie)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Marca)
+                </td>
+
+                <th>
+                    @Html.DisplayFor(modelItem => item.Modelo)
+                </th>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tipo)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+
+                    <a href="@Url.Action("Detalles","Tiquetes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Detalles">
+
+                        <img src="~/Imagenes/IconosCorrectos32x32/detalles.png" />
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}

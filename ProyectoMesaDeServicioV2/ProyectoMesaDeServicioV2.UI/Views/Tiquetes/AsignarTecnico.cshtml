@@ -1,0 +1,304 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
+
+@{
+    ViewBag.Title = "AsignarTecnico";
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>ASIGNAR TECNICO</h2>
+
+    <div>
+        <h4>TIQUETE</h4>
+        <hr />
+        <dl class="row" style="background-color: beige;">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NombreDelCliente)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NombreDelCliente)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.ApellidoDelCliente)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.NumeroDeContrato)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.NumeroDeContrato)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.LugarDeAtencion)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.LugarDeAtencion)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Titulo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Titulo)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TipoDePeticion)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TipoDePeticion)
+            </dd>
+
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.FechaRegistro)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.FechaRegistro)
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TiempoEstimado)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TiempoEstimado) HORAS
+            </dd>
+
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.SerieDeEquipo)
+            </dt>
+
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.SerieDeEquipo)
+            </dd>
+        </dl>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@using (Html.BeginForm())
+{
+    if (Request.IsAuthenticated)
+    {
+        @Html.AntiForgeryToken()
+
+<textarea value="@Model.Id" style="display:none" id="IDTiquete">@Model.Id</textarea>
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-md-5">
+                    @Html.Label("SELECCIONE", htmlAttributes: new { @class = "control-label col-md" })
+
+                    @Html.DropDownList("listaDeCedulas", (SelectList)ViewBag.miListaDeTecnicosView, new { @class = "form-control js-example-basic-single", @id = "listaDeCedulas" })
+
+                </div>
+
+                <div class="col-md-4">
+                    <br />
+                    &nbsp;&nbsp;  <a id="BuscarTecnico" class="btn btn-info" href="#">BUSCAR</a>
+                </div>
+
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.Label("NOMBRE", htmlAttributes: new { @class = "control-label col-md" })
+                    @Html.Editor("NombreDelTecnico", new { htmlAttributes = new { @class = "form-control", @id = "NombreDelTecnico", @readonly = "readonly" } })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.Label("APELLIDOS", htmlAttributes: new { @class = "control-label col-md" })
+                    @Html.Editor("ApellidosDelTecnico", new { htmlAttributes = new { @class = "form-control", @id = "ApellidosDelTecnico", @readonly = "readonly" } })
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-4">
+                    @Html.Label("DEPARTAMENTO", htmlAttributes: new { @class = "control-label col-md" })
+                    @Html.Editor("DepartamentoDelTecnico", new { htmlAttributes = new { @class = "form-control", @id = "DepartamentoDelTecnico", @readonly = "readonly" } })
+
+                </div>
+
+                <div class="col-md-4">
+                    @Html.Label("IDENTIFICADOR", htmlAttributes: new { @class = "control-label col-md" })
+                    @Html.Editor("IdTecnico", new { htmlAttributes = new { @class = "form-control", @id = "IdTecnico", @readonly = "readonly" } })
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.Label("ROL", htmlAttributes: new { @class = "control-label col-md" })
+                    @Html.DropDownList("listaDePapeles", (SelectList)ViewBag.miListaDePapelesView, new { @class = "form-control js-example-basic-single", @id = "listaDePapeles" })
+                </div>
+            </div>
+            <br />
+            <div class="form-group">
+                <div class="col-md-4">
+                    <a id="AsignarTecnico" class="btn btn-success" href="#">ASIGNAR</a>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /////////////////////////////////////////////
+            $('.js-example-basic-single').select2();
+            ////////////////////////////////////////////////
+            $("#BuscarTecnico").click(function () {
+
+                var IdTecnico = $("#listaDeCedulas").val();
+               $.ajax({
+                                url: '@Url.Action("ConsultarTecnico", "Tiquetes")',
+                                type: "POST",
+                                data: {
+                                    IdTecnico: IdTecnico
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                     success: function (result) {
+                                       if (result.ID == null) {
+                                       swal({
+                                           title: 'TECNICO NO ENCONTRADO!',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                           swal.close();
+
+                                       $("#NombreDelTecnico").val(result.Nombre);
+                                       $("#ApellidosDelTecnico").val(result.Apellidos);
+                                       $("#DepartamentoDelTecnico").val(result.NombreDelDepartamento);
+                                       $("#IdTecnico").val(result.ID);
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+            });
+            ///////////////////////////////////////////////////
+
+            $("#AsignarTecnico").click(function () {
+
+                var PapelEnElEquipo = $("#listaDePapeles").val();
+                var IDTiquete = $("#IDTiquete").val();
+                var IDTecnico = $("#IdTecnico").val();
+                var CorreoUsuario = "@User.Identity.Name";
+                console.log(PapelEnElEquipo + IDTiquete + IDTecnico + CorreoUsuario);
+                if (IDTecnico == "") {
+                    Swal.fire({
+                        type: 'info',
+                        title: 'Debe seleccionar',
+                        text: 'Un Técnico Previamente!'
+                    })
+                } else {
+                                   swal({
+                    title: 'Asignar',
+                    text: "¿ESTA SEGURO QUE DESEA ASIGNAR?",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4caf50',
+                    cancelButtonColor: ' #d33',
+                    confirmButtonText: 'SI, ASIGNAR',
+                    cancelButtonText: 'CANCELAR'
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: '@Url.Action("AsignarTecnicos", "Tiquetes")',
+                            type: "GET",
+                            data: { PapelEnElEquipo: PapelEnElEquipo, IDTiquete: IDTiquete, IdTecnico: IDTecnico, CorreoUsuario: CorreoUsuario },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                    text: 'S ESTA ASIGNANDO EL TECNICO!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal({
+                                    title: 'SE HA ASIGNADO',
+                                    text: "CON ÉXITO",
+                                    type: 'success',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                }).then((result) => {
+						if (result.value) {
+									window.location.href = '@Url.Action("VerTodosLosTiquetesEnAtencion", "Tiquetes", new { CorreoElectronico = User.Identity.Name })';
+						}
+					})
+                                $("#NombreDelTecnico").val("");
+                                $("#ApellidosDelTecnico").val("");
+                                $("#DepartamentoDelTecnico").val("");
+                                $("#IdTecnico").val("");
+
+
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR!'
+                                })
+                                return false;
+                            }
+                        });
+                    }
+            });
+                }
+
+            });
+        });
+    </script>
+
+}

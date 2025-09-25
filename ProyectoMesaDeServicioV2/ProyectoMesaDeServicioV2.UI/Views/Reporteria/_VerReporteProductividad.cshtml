@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Productividad>
+
+@{
+    ViewBag.Title = "_VerReporteProductividad";
+ 
+}
+<table class="table table-striped" id="tablaMensual">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Usuario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tiquetes_Procesados)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Duracion_Promedio)
+            </th>
+
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Usuario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tiquetes_Procesados)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Duracion_Promedio)
+            </td>
+
+        </tr>
+    }
+
+</table>

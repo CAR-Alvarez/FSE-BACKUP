@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html class="no-js" lang="">
+<head>
+    <!-- meta charset -->
+    <meta charset="utf-8">
+    <!-- site title -->
+    <title>Reportería- FSE</title>
+    <!-- meta description -->
+    <meta name="description" content="">
+    <!-- mobile viwport meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- fevicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- ================================
+    CSS Files
+    ================================= -->
+    <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i|Open+Sans:400,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="~/assets/css/themefisher-fonts.min.css">
+    <link rel="stylesheet" href="~/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/main.css">
+    <link id="color-changer" rel="stylesheet" href="~/assets/css/colors/color-0.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .hexagon-menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 600px; /* Ajusta el ancho máximo según tus necesidades */
+            margin: 0 auto;
+        }
+
+        .hexagon-item {
+            margin-left: -20px;
+        }
+    </style>
+    @{ ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS(); UsuarioLogueado.IDUSER = User.Identity.Name; }
+</head>
+
+<body>
+
+    <div class="preloader">
+        <div class="loading-mask"></div>
+        <div class="loading-mask"></div>
+        <div class="loading-mask"></div>
+        <div class="loading-mask"></div>
+        <div class="loading-mask"></div>
+    </div>
+
+
+
+    <main class="site-wrapper">
+        <div class="pt-table">
+            <div class="pt-tablecell page-home relative" style="background-image: url('img/banner.jpg');">
+                <div class="overlay"></div>
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-offset-1 col-md-10 col-lg-offset-2 col-lg-8">
+                            <div class="page-title home text-center">                             
+                                <p>Bienvenido a Reportería</p>
+                              @if (Request.IsAuthenticated)
+                    {
+                            <a class="btn btn-default btn-circle sm" href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)" title="Regresar al Mapa del Sitio"> <i class="fa fa-arrow-circle-o-left" aria-hidden="true"></i> Inicio</a>
+                        
+
+                    }
+                            </div>
+                          
+
+                            <div class="hexagon-menu clear" style="width: 73%;">
+                                @*<div class="hexagon-menu-container">*@
+                                    <div class="hexagon-item">
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <a href="@Url.Action("Dashboard", "Reporteria")" class="hex-content">
+                                            <span class="hex-content-inner">
+                                                <span class="icon">
+                                                    <i class="fa-solid fa-rectangle-vertical-history"></i>
+                                                </span>
+                                                <span class="title">Dashboard</span>
+                                            </span>
+                                            <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                                        </a>
+                                    </div>
+                                    @*<div class="hexagon-item">
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <a href="@Url.Action("Historial_Tiquete", "Reporteria")" class="hex-content">
+                    <span class="hex-content-inner">
+                        <span class="icon">
+                            <i class="fa-solid fa-rectangle-vertical-history"></i>
+                        </span>
+                        <span class="title">Historial Tiquete</span>
+                    </span>
+                    <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                </a>
+            </div>*@
+                                    <div class="hexagon-item">
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <a href="@Url.Action("ReporteGeneralTiquetes", "Reporteria")" class="hex-content">
+                                            <span class="hex-content-inner">
+                                                <span class="icon">
+                                                    <i class="fa-solid fa-rectangle-vertical-history"></i>
+                                                </span>
+                                                <span class="title">Reporte General Tiquetes</span>
+                                            </span>
+                                            <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                                        </a>
+                                    </div>
+                                    <div class="hexagon-item">
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <a href="@Url.Action("ReporteMensual", "Reporteria")" class="hex-content">
+                                            <span class="hex-content-inner">
+                                                <span class="icon">
+                                                    <i class="fa-solid fa-rectangle-vertical-history"></i>
+                                                </span>
+                                                <span class="title">Reporte Tiquetes Creados</span>
+                                            </span>
+                                            <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                                        </a>
+                                    </div>
+
+                                    @*<div class="hexagon-item">
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <a href="@Url.Action("ReporteTiquete", "Reporteria")" class="hex-content">
+                    <span class="hex-content-inner">
+                        <span class="icon">
+                            <i class="fa-solid fa-rectangle-vertical-history"></i>
+                        </span>
+                        <span class="title">Reporte Tiquete</span>
+                    </span>
+                    <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                </a>
+            </div>*@
+                                    @RenderBody()
+                                    <div class="hexagon-item">
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <a href="@Url.Action("ReporteSeguimiento", "Reporteria")" class="hex-content">
+                                            <span class="hex-content-inner">
+                                                <span class="icon">
+                                                    <i class="fa-solid fa-rectangle-vertical-history"></i>
+                                                </span>
+                                                <span class="title">Reporte Seguimiento</span>
+                                            </span>
+                                            <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                                        </a>
+                                    </div>
+                                    @*<div class="hexagon-item">
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="hex-item">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <a href="@Url.Action("ReporteProductividad", "Reporteria")" class="hex-content">
+                    <span class="hex-content-inner">
+                        <span class="icon">
+                            <i class="fa-solid fa-rectangle-vertical-history"></i>
+                        </span>
+                        <span class="title">Reporte Productividad</span>
+                    </span>
+                    <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                </a>
+            </div>*@
+                                    <div class="hexagon-item">
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <div class="hex-item">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                        <a href="@Url.Action("ReporteEncuesta", "Reporteria")" class="hex-content">
+                                            <span class="hex-content-inner">
+                                                <span class="icon">
+                                                    <i class="fa-solid fa-rectangle-vertical-history"></i>
+                                                </span>
+                                                <span class="title">Reporte Encuesta</span>
+                                            </span>
+                                            <svg viewbox="0 0 173.20508075688772 200" height="200" width="174" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M86.60254037844386 0L173.20508075688772 50L173.20508075688772 150L86.60254037844386 200L0 150L0 50Z" fill="#1e2530"></path></svg>
+                                        </a>
+                                    </div>
+
+                                @*</div>*@ <!-- /.hexagon-menu -->
+                            </div>
+                        </div> <!-- /.col-xs-12 -->
+
+                    </div> <!-- /.row -->
+                </div> <!-- /.container -->
+
+            </div> <!-- /.pt-tablecell -->
+        </div> <!-- /.pt-table -->
+    </main> <!-- /.site-wrapper -->
+    <!-- ================================
+    JavaScript Libraries
+    ================================= -->
+    <script src="~/assets/js/vendor/jquery-2.2.4.min.js"></script>
+    <script src="~/assets/js/vendor/bootstrap.min.js"></script>
+    <!-- <script src="~/assets/js/jquery.easing.min.js"></script> -->
+    <script src="~/assets/js/isotope.pkgd.min.js"></script>
+    <script src="~/assets/js/jquery.nicescroll.min.js"></script>
+    <script src="~/assets/js/owl.carousel.min.js"></script>
+    <script src="~/assets/js/jquery-validation.min.js"></script>
+    <script src="~/assets/js/form.min.js"></script>
+    <script src="~/assets/js/main.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

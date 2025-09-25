@@ -1,0 +1,139 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+@{
+    ViewBag.Title = "VerTiquetesCerrados";
+}
+@if (Request.IsAuthenticated)
+{
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+            <thead>
+                <tr>
+
+                    <th>
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EstadoAsignacion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Observacion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TiempoEstimado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TecnicoLider)
+                    </th>
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+        <tr>
+
+            @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+            {
+                <td>
+
+                    <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                </td>
+            }
+            else
+            {
+                <td>
+
+                    <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                </td>
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cola)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstadoAsignacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Observacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prioridad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TiempoEstimado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TecnicoLider)
+            </td>
+
+        </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+

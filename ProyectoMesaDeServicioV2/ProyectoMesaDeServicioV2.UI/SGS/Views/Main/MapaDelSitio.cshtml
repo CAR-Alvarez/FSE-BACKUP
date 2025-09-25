@@ -1,0 +1,76 @@
+﻿@{
+
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+
+    <h2 class="text-center">SISTEMA DE GESTIÓN DE SERVICIOS</h2>
+    <br />
+    <div class="jumbotron">
+        <div class="text-center">
+            <img src="~/Imagenes/Iconos/Font/LOGO TECNOLOGIA.png" style="width:25%" />
+        </div>
+        <br />
+        <p class="text-center">Ponemos a su disposición una plataforma para gestionar sus peticiones de servicio.</p>
+        <p class="text-center">¡Seleccione un módulo al cual desea acceder!</p>
+        <br />
+        <div class="btn-group-lg" style="text-align:center">
+            @*<a href="@Url.Action("TiquetesPendientes", "Gerencial", Usuario )" class="btn btn-primary">Gerencial</a>*@
+            @* <a href="@Url.Action("Index", "SolicitudesInternas", Usuario )" class="btn btn-primary">Comercial</a>*@
+            @*<a href="@Url.Action("Dashboard", "Home", Usuario)" class="btn btn-primary">Mesa de Servicio</a>*@
+            @*<a href="@Url.Action("ListaDeAsignaciones", "ResolucionDeCasos", Usuario)" class="btn btn-primary">Asignaciones</a>*@
+            @*<a href="@Url.Action("NoAutenticado", "Main")" class="btn btn-primary">Soporte Técnico</a>*@
+
+            <a href="@Url.Action("TiquetesPendientes", "Gerencial", Usuario )">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Gerencial"> <img src="~/Imagenes/Iconos/icono-gerencial.png" width="70px" /></button>
+            </a>
+
+            <a href="@Url.Action("Index", "SolicitudesInternas", Usuario )">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Comercial"> <img src="~/Imagenes/Iconos/icono-comercial.png" width="70px" /></button>
+            </a>
+
+            <a href="@Url.Action("Dashboard", "Home", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title=" Mesa de Servicio"> <img src="~/Imagenes/Iconos/icono-mesa.png" width="70px" /></button>
+            </a>
+
+            <a href="@Url.Action("ListaDeAsignaciones", "ResolucionDeCasos", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Asignaciones"> <img src="~/Imagenes/Iconos/icono-asignaciones.png" width="70px" /></button>
+            </a>
+
+            <a href="@Url.Action("NoAutenticado", "Main")">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Soporte Técnico"> <img src="~/Imagenes/Iconos/icono-soporte.png" width="70px" /></button>
+            </a>
+
+        </div>
+        <div class="btn-group-lg" style="text-align:center">
+
+            <a href="@Url.Action("Mantenimientos", "Mantenimientos", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Mantenimientos"> <img src="~/Imagenes/Iconos/icono-mantenimiento-png-6 (1).png" width="75px" /></button>
+            </a>
+
+            <a href="@Url.Action("RecepcionDeEquipos", "Mantenimientos", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Atención Local"> <img src="~/Imagenes/Iconos/recepcion.png" width="75px" /></button>
+            </a>
+
+            <a href="@Url.Action("Dashboard", "Reporteria", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Reportería"> <img src="~/Imagenes/Iconos/Reportes.png" width="75px" /></button>
+            </a>
+
+            <a href="@Url.Action("FlujoTiquetes", "FlujoAtencion", Usuario)">
+                <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Flujo Atención de Tiquetes"> <img src="~/Imagenes/Iconos/Atencion.png" width="75px" /></button>
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>¡INICIE SESIÓN Y VERIFIQUE QUE TINE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORPORACION FONT</title>
+    @*  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">*@
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="icon" type="image/png" href="~/Imagenes/Iconos/Font/ICONO C FONT.png">
+    <link href="~/Content/proyecto_css/sideBar.css" rel="stylesheet" />
+    @{
+        ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+        UsuarioLogueado.IDUSER = User.Identity.Name;
+    }
+</head>
+<body>
+
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-2">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <img src="~/Imagenes/Logos barra/Logo Corporación Font Blanco.png" id="miImagen" />
+            </div>
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2">
+
+                <ul class="nav navbar-nav">
+                    @if (Request.IsAuthenticated)
+                    {
+                        <li></li>
+                        <li> <a class="nav-link" href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)">Mapa del Sitio</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("Mantenimientos", "Mantenimientos", UsuarioLogueado)">Mantenimientos</a></li>
+
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Clientes <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="@Url.Action("Crear", "Clientes",UsuarioLogueado)"><i class="glyphicon glyphicon-plus"></i> Crear</a></li>
+                                <li><a href="@Url.Action("VerTodosLosClientesMantenimiento", "Clientes",UsuarioLogueado)"><i class="glyphicon glyphicon-list-alt"></i> Consulta</a></li>
+                                <li><a href="@Url.Action("VerTodosLosProyectos", "Clientes",UsuarioLogueado)"><i class="glyphicon glyphicon-list-alt"></i> Consulta de Proyectos</a></li>
+
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Técnicos <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="@Url.Action("Crear", "Tecnicos",UsuarioLogueado)"><i class="glyphicon glyphicon-plus"></i> Crear</a></li>
+                                <li><a href="@Url.Action("VerTodosLosTecnicosMantenimiento", "Tecnicos",UsuarioLogueado)"><i class="glyphicon glyphicon-list-alt"></i> Consulta</a></li>
+
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Usuarios <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="@Url.Action("Registrar", "Usuarios",UsuarioLogueado)"><i class="glyphicon glyphicon-plus"></i> Crear</a></li>
+                                <li><a href="@Url.Action("VerTodosLosUsuariosMantenimientos", "Usuarios",UsuarioLogueado)"><i class="glyphicon glyphicon-list-alt"></i> Consulta</a></li>
+
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Centros de Costos <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Crear", "CentrosDeCostos", UsuarioLogueado)"><i class="glyphicon glyphicon-plus"></i> Crear</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("VerTodosLosCentrosDeCostos", "CentrosDeCostos", UsuarioLogueado)"><i class="glyphicon glyphicon-list-alt"></i> Consultar</a></li>
+
+                            </ul>
+                        </li>
+
+                    }
+                </ul>
+                @Html.Partial("_LoginPartial")
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="body-content">
+        @if (Request.IsAuthenticated)
+        {
+         
+
+             
+
+                    @RenderBody()
+            
+                <!-- /#page-content-wrapper -->
+                <hr />
+                <footer>
+                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+                </footer>
+          
+        }
+        else
+        {
+            <div class="container body-content">
+                @RenderBody()
+                <hr />
+                <footer>
+                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+                </footer>
+            </div>
+
+        }
+
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="~/Scripts/PushJs/push.min.js"></script>
+    <script>
+        var counterValue = parseInt($('.bubble').html());
+        var CentroDeCostos;
+        var rol;
+        BuscarCentroDeCostos();
+        validarContador(counterValue);
+        $(function () {
+
+            // Reference the auto-generated proxy for the hub.
+            var chat = $.connection.notificacionHub;
+            var solicitud = $.connection.solicitudHub;
+            var notificacion = $.connection.notificaciondosHub;
+            // Create a function that the hub can call back to display messages.
+            chat.client.addNewMessageToPage = function (name, message, centrodecostos) {
+                // Add the message to the page.
+                if (centrodecostos === CentroDeCostos) {
+                  Push.create(name, {
+                    body: message,
+                    icon: '/Imagenes/1187726.png',
+                    requireInteraction: true,
+                    onClick: function () {
+                        window.focus();
+                        this.close();
+                    }
+                  });
+                    incrementAnimation()
+                } //
+
+            };
+            solicitud.client.addNewMessageToPage = function (name, message) {
+                // Add the message to the page.
+                if (2 === rol) {
+                  Push.create(name, {
+                    body: message,
+                    icon: '/Imagenes/1187726.png',
+                    requireInteraction: true,
+                    onClick: function () {
+                        window.focus();
+                        this.close();
+                    }
+                  });
+                } //
+
+            };
+            notificacion.client.addNewMessageToPage = function (name, message, centrodecostos) {
+                // Add the message to the page.
+                if (centrodecostos === CentroDeCostos) {
+                  Push.create(name, {
+                    body: message,
+                    icon: '/Imagenes/1187726.png',
+                    requireInteraction: true,
+                    onClick: function () {
+                        window.focus();
+                        this.close();
+                    }
+                  });
+                    incrementAnimation()
+                } //
+
+            };
+            $.connection.hub.start().done(function () {
+                // Call the Send method on the hub.
+                //   chat.server.send(CorreoElectronico, Mensaje);
+            });
+        });
+
+        function BuscarCentroDeCostos() {
+
+            var UsuarioLogeado = "@User.Identity.Name";
+            $.ajax({
+                url: '@Url.Action("ConsultarCentroDeCostosDeUsuarioLogeado", "Home")',
+                type: "GET",
+                data: { UsuarioLogeado: UsuarioLogeado },
+                beforeSend: function () {
+                    //mientras carga
+                },
+                success: function (result) {
+                    //esto va a ser cuando se ejecuto correctamente
+                    CentroDeCostos = result.CentroDeCostos;
+                    rol = result.Rol;
+                    //console.log(CentroDeCostos);
+                },
+                error: function (result) {
+
+                    console.log("Error: " + result);
+                    return false;
+                }
+            });
+        }
+
+
+        function removeAnimation() {
+            setTimeout(function () {
+                $('.bubble').removeClass('animating')
+            }, 1000);
+        }
+
+        function incrementAnimation() {
+            counterValue++;
+            validarContador(counterValue);
+            $('.bubble').html(counterValue).addClass('animating');
+            removeAnimation();
+        }
+        function validarContador(counter) {
+            if (counter === 0) {
+                $("#spanNotificacion").hide();
+            } else {
+                $("#spanNotificacion").show();
+            }
+        }
+        function resetCounter() { }
+    </script>
+    <script>
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se cargue haga esto
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").toggleClass("toggled");
+            });
+        });
+    </script>
+
+</body>
+</html>

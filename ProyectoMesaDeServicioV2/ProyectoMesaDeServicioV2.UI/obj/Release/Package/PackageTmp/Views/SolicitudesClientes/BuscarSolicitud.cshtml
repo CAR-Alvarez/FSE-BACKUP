@@ -1,0 +1,248 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Solicitud_Cliente
+
+@{
+    /**/
+
+    ViewBag.Title = "Crear Solicitud Cliente";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/Checkboxs/pretty-checkbox.min.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+
+
+<style>
+
+    .checkbox .btn,
+    .checkbox-inline .btn {
+        padding-left: 2em;
+        min-width: 7em;
+    }
+
+    .checkbox label,
+    .checkbox-inline label {
+        text-align: left;
+    }
+
+    [type="radio"]:checked,
+    [type="radio"]:not(:checked) {
+        position: absolute;
+        left: -9999px;
+    }
+
+        [type="radio"]:checked + label,
+        [type="radio"]:not(:checked) + la
+        [type="radio"]:checked + label:before,
+        [type="radio"]:not(:checked) + label:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #b1b1b1;
+            border-radius: 100%;
+            background: #fff;
+        }
+
+            [type="radio"]:checked + label:after,
+            [type="radio"]:not(:checked) + label:after {
+                content: '';
+                width: 12px;
+                height: 12px;
+                background: #05008c;
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                border-radius: 100%;
+                -webkit-transition: all 0.2s ease;
+                transition: all 0.2s ease;
+            }
+
+        [type="radio"]:not(:checked) + label:after {
+            opacity: 0;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+        }
+
+        [type="radio"]:checked + label:after {
+            opacity: 1;
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+</style>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { name = "form", id = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <hr />
+    <h4>DATOS DEL SOLICITANTE</h4>
+    <hr />
+
+    <div class="alert alert-info" role="alert">
+        NOTA: ¡POR FAVOR INGRESE LOS DATOS CORRESPONDIENTES PARA REALIZAR LA SOLICITUD!
+        <br />
+        SI NO NECESITA AGREGAR INGRESAR MARCA,MODELO Y SERIE POR FAVOR DEJAR ESTOS ESPACIOS VACÍOS.
+    </div>
+    <br />
+    <a class="button" href="@Url.Action("Index", "SolicitudesClientes", Usuario)"><i class="fas fa-arrow-circle-left fa-2x"></i></a>
+    
+    <div class="form-horizontal">
+
+
+        @* PRIMER FILA *@
+
+        <div id="Formularios" class="form-horizontal">
+            <div class="row">
+                <br />
+                <br />
+
+
+            </div>
+            <div class="row">
+                <br />
+                <div id="divContrato">
+
+
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control" } })
+                        @*@Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", placeholder = "Busque un contrato" } })*@
+                        @Html.DropDownList("NumeroDeContrato", (SelectList)ViewBag.miListaDeContratos, "SELECCIONE CONTRATO", new { @class = "form-control js-example-basic-single", @id = "NumeroDeContrato", style = "width: 250px;" })
+                        @Html.ValidationMessageFor(model => model.NumeroDeContrato, "", new { @class = "text-danger" })
+                    </div>
+                    @*<div class="col-md-4">
+                        @Html.LabelFor(model => model.Serie, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.Serie, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeSerie", placeholder = "Busque por número de serie" } })
+                        @Html.ValidationMessageFor(model => model.Serie, "", new { @class = "text-danger" })
+                    </div>*@
+
+                    <div class="col-md-4">
+                        <br />
+                        @Html.Label("   ")
+                        <div class="col-md-10">
+                           @* <button type="button" class="btn btn-info" onclick="BuscarClientePorContrato()">BUSCAR</button>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <br />
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa" } })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", required = true, @readonly="readonly" } })
+                    @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+            <hr />
+
+
+            <div class="form-group">
+                <br />
+                <div class="col-md-4">
+
+                    <input type="submit" value="Trazabilidad" class="btn btn-primary" id="BtnTrazabilidad" disabled/>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    @* SCRIPTS DEL DATETIME PICKER *@
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+
+    @* SCRIPTS DE HUBS *@
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="~/signalr/hubs"></script>
+
+    <script>
+            $(function () {
+            // Reference the auto-generated proxy for the hub.
+            var chat = $.connection.solicitudHub;
+            // Create a function that the hub can call back to display messages.
+            $.connection.hub.start().done(function () {
+                // Call the Send method on the hub.
+                //   chat.server.send(CorreoElectronico, Mensaje);
+            });
+        });
+        function BuscarClientePorContrato() {
+            var NumeroDeContrato = $("#NumeroDeContrato").val();
+            var Serie = $("#NumeroDeSerie").val();
+            document.getElementById("NombreDeLaEmpresa").value = "";
+            document.getElementById("BtnTrazabilidad").disabled = true;
+               $.ajax({
+                                url: '@Url.Action("ConsultarClientePorContrato", "SolicitudesClientes")',
+                                type: "POST",
+                                data: {
+                                    NumeroDeContrato: NumeroDeContrato, NumeroDeSerie: Serie
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTA BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == null) {
+                                       swal({
+                                           title: 'CLIENTE NO ENCONTRADO',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+
+                                       $("#NombreDeLaEmpresa").val(result.NombreDeEmpresa);
+                                       document.getElementById("BtnTrazabilidad").disabled = false;
+                                       Obtenersucursales();
+
+
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'ERROR',
+                                        title: 'OOOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+               });
+            }
+
+        $('#NumeroDeContrato').change(function () {
+
+                BuscarClientePorContrato()
+
+            });
+    </script>
+
+}
+
+

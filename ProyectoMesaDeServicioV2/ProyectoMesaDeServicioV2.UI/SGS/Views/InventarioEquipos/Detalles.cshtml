@@ -1,0 +1,125 @@
+﻿@model ProyectoMesaDeServicioV2.Models.InventarioDelEquipo
+
+@if (Request.IsAuthenticated)
+{
+
+    <div>
+        <h4>Inventario</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Nombre)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdProyecto)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IdProyecto)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDePiso)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDePiso)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdEquipo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IdEquipo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IpInterna)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IpInterna)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Monitoreable)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Monitoreable)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaDeEntrega)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaDeEntrega)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeActa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeActa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.UnidadProgramatica)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.UnidadProgramatica)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Activo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Activo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Sala)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Sala)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Rack)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Rack)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdContrato)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IdContrato)
+            </dd>
+
+
+        </dl>
+    </div>
+
+}
+else
+{
+
+    <h2>Usuario no autenticado</h2>
+    <h3>Verifique que tiene permisos para acceder al sistema!</h3>
+
+}

@@ -1,0 +1,1557 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete_CCSS
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout_Portal_Clientes.cshtml";
+}
+
+
+
+
+<head>
+
+
+
+    <link href="https://fonts.googleapis.com/css?family=Karla:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/4.8.95/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/bd-wizard.css">
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+</head>
+
+
+<style>
+
+    .Lugar {
+        color: #1e83ca;
+    }
+
+  
+    span {
+        display: none;
+    }
+
+</style>
+<section class="row">
+    <div class="col-12 col-lg-12">
+        @*<div class="row">
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon purple">
+                                        <i class="iconly-boldShow"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Activos</h6>
+                                    <h6 class="font-extrabold mb-0">340</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon blue">
+                                        <i class="iconly-boldProfile"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Cerrados</h6>
+                                    <h6 class="font-extrabold mb-0">834</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon green">
+                                        <i class="iconly-boldAdd-User"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Pausados</h6>
+                                    <h6 class="font-extrabold mb-0">15</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-3 py-4-5">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stats-icon red">
+                                        <i class="iconly-boldBookmark"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-muted font-semibold">Sin Asignar</h6>
+                                    <h6 class="font-extrabold mb-0">4</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Crear Tiquete</h4>
+                    </div>
+                    <div class="card-body">
+                        <main class="my-5">
+                            <div class="container">
+                                <div id="wizard">
+                                    <h3>
+                                        <div class="media">
+                                            <div class="bd-wizard-step-icon"><i class="mdi mdi-account-outline"></i></div>
+                                            <div class="media-body">
+                                                <div class="bd-wizard-step-title">Abrir Tiquete</div>
+                                                <div class="bd-wizard-step-subtitle">Paso 1</div>
+                                            </div>
+                                        </div>
+                                    </h3>
+                                    <section>
+
+                                        <h5 class="section-heading">SELECCIONE EL MOTIVO DEL TIQUETE</h5>
+                                        <hr />
+
+
+                                        <br />
+                                        <div class="content-wrapper">
+
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                </div>
+                                                <div class="col-md-6">
+
+
+                                                    <label>MOTIVOS:</label>
+
+                                                    @*@Html.LabelFor(model => model.Motivos, new { htmlAttributes = new { @class = "form-control" } })<label>Selecionar</label>*@
+
+                                                    @Html.DropDownList("listadeMotivos", (SelectList)ViewBag.miListaEstados, "SELECCIONE MOTIVO", new { @class = "form-select", @id = "listadeMotivos" })
+                                                </div>
+
+
+                                            </div>
+                                            <br />
+                                            <br />
+                                            <div id="Adjunto" style="display:none">
+
+                                                <label for="exampleFormControlFile1">ADJUNTE LA DENUNCIA OIJ</label>
+                                                <input type="file" class="form-control-file" id="exampleFormControlFile1">
+
+                                            </div>
+
+
+                                        </div>
+
+                                        <br />
+
+                                    </section>
+
+
+                                    <h3>
+                                        <div class="media">
+                                            <div class="bd-wizard-step-icon"><i class="mdi mdi-account-outline"></i></div>
+                                            <div class="media-body">
+                                                <div class="bd-wizard-step-title">Información Básica</div>
+                                                <div class="bd-wizard-step-subtitle">Paso 2</div>
+                                            </div>
+                                        </div>
+                                    </h3>
+                                    <section>
+
+                                        <div class="row">
+
+                                            <h5 class="section-heading">SELECCIONE EL PROYECTO </h5>
+                                            <hr>
+                                            <div class="col-md-12">
+
+                                                <br>
+                                                @*@Html.Label("Seleccione Proyecto", new { htmlAttributes = new { @class = "form-control" } })<br />*@
+
+                                                <input type="radio" id="RbtnHospitales" name="DireccionSelect" value="1"> HOSPITALES &nbsp; &nbsp;
+                                                <input type="radio" id="RbtnClinicas" name="DireccionSelect" value="3"> EBAIS &nbsp; &nbsp;
+
+                                                <div id="LugarDeAtencionCargado" style="display:none">
+                                                    <br>
+                                                    <strong> @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } })</strong>
+                                                    <label style="color:red">*</label><br />
+                                                    @Html.DropDownList("listaDeLugaresDeAtencion", (SelectList)ViewBag.miListaDeLugaresDeAtencion, "SELECCIONE HOSPITAL", new { @class = "form-select", @id = "listaDeLugaresDeAtencion" })
+                                                </div>
+                                                <div id="LugarDeAtencionCargado2" style="display:none">
+                                                    <br>
+                                                    <strong> @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } })</strong>
+                                                    <label style="color:red">*</label><br />
+                                                    @Html.DropDownList("listaDeLugaresDeAtencionE", (SelectList)ViewBag.miListaDeLugaresDeAtencionE, "SELECCIONE EBAIS", new { @class = "form-select", @id = "listaDeLugaresDeAtencionE" })
+                                                </div>
+
+
+                                            </div>
+
+
+                                        </div>
+                                        <br />
+                                        <br />
+
+
+
+                                        <br />
+                                        <br />
+
+                                        <div id="DivEquipos" style="display:none;" class="form-horizontal">
+                                            <div class="row">
+                                                <h5 class="section-heading">TIPOS INCIDENTES</h5>
+                                                <hr>
+
+
+                                                <div class="col-md-4">
+
+
+                                                    <label>TIPOS INCIDENTES:</label>
+
+                                                    @*@Html.LabelFor(model => model.Motivos, new { htmlAttributes = new { @class = "form-control" } })<label>Selecionar</label>*@
+
+                                                    @Html.DropDownList("listadeIncidentes", (SelectList)ViewBag.miListaEstadosTIPOS, "SELECCIONE INCIDENTE", new { @class = "form-select", @id = "listadeIncidentes" })
+                                                </div>
+
+                                            </div>
+                                            <br />
+                                            <br />
+
+                                            <div id="EquiposDañados" class="row g-3 align-items-center" style="display:none">
+                                                <h5 class="section-heading">Por favor ingrese la cantidad de equipos afectados</h5>
+                                                <hr>
+                                                <div class="col-auto">
+                                                    <label for="inputPassword6" class="col-form-label">Ingresar Cantidad:</label>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <input type="text" id="inputPassword6" class="form-control" aria-describedby="passwordHelpInline">
+                                                </div>
+
+                                            </div>
+
+
+                                    </section>
+
+
+
+                                    <h3>
+                                        <div class="media">
+                                            <div class="bd-wizard-step-icon"><i class="mdi mdi-account-outline"></i></div>
+                                            <div class="media-body">
+                                                <div class="bd-wizard-step-title">Datos Equipos</div>
+                                                <div class="bd-wizard-step-subtitle">Paso 3</div>
+                                            </div>
+                                        </div>
+                                    </h3>
+                                    <section>
+
+
+
+
+                                        <div id="DivEquipos" class="form-horizontal">
+
+
+                                            <div class="row" id="DATOS">
+
+
+
+                                                <form class="row gy-2 gx-3 align-items-center">
+
+
+
+
+                                                    <div class="col-md-12">
+
+                                                        <br>
+                                                        @*@Html.Label("Seleccione Proyecto", new { htmlAttributes = new { @class = "form-control" } })<br />*@
+
+                                                        <div class="col-auto" id="SERIEA">
+                                                            <label>DIGITE EL ACTIVO O LA SERIE</label>
+                                                            <hr>
+                                                            <br />
+
+                                                            <input type="radio" id="Activo" name="Valor" value="1" checked> ACTIVO &nbsp; &nbsp;
+                                                            <input type="radio" id="Serie" name="Valor" value="2"> SERIE &nbsp; &nbsp;
+                                                            <br><br />
+
+                                                            <div class="col-lg-3">
+                                                            </div>
+                                                            <div class="row g-3 align-items-center">
+
+                                                                <div class="col-auto">
+                                                                    <input type="text" class="form-control" id="Valor_A_Buscar">
+                                                                </div>
+                                                                <div class="col-auto">
+                                                                    <button type="button" id="Buscar_ElEquipo" class="btn btn-success" title="Buscar"><i class="fa fa-search"></i></button>
+                                                                    <button type="button" id="Limpiar_ElEquipo" class="btn btn-primary" title="Limpiar"><i class="fa fa-eraser"></i></button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+
+                                                        <div class="col-auto" id="OCULTAR">
+                                                            <br />
+
+                                                            <label> SIN ACCESO AL ACTIVO O SERIE </label>
+                                                            <input type="checkbox" id="Bloquear" value="1">&nbsp; &nbsp;
+
+                                                        </div>
+                                                    </div>
+
+                                                </form>
+
+                                            </div>
+
+
+
+
+                                            <div class="row" id="EQUIPOS" style="display:none">
+                                                <div class="row" id="SERIEACTIVO" style="display:none">
+                                                    <div class="col-md-4">
+                                                        <br>
+                                                        @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })<label style="color:red">*</label><br />
+                                                        @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                                                        @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+
+                                                        @*@Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.DropDownList("listaDeSeries", (SelectList)ViewBag.miListaDeSeries, "SELECCIONE SERIE", new { @class = "form-control js-example-basic-single", @id = "listaDeSeries", style = "width: 265px;" })
+                    @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })*@
+
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <br>
+                                                        @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })<label style="color:red">*</label><br />
+                                                        @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                                                        @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+                                                        @*@Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.DropDownList("listaDeActivos", (SelectList)ViewBag.miListaDeActivos, "SELECCIONE ACTIVO", new { @class = "form-control js-example-basic-single", @id = "listaDeActivos", style = "width: 265px;" })
+                    @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })*@
+                                                        <br />
+                                                        @*
+                    <button type="button" class="btn btn-info" onclick="BuscarEquipo()">BUSCAR</button>*@
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+
+                                                        <br>
+                                                        @*@Html.LabelFor(model => model.*@
+                                                   
+                                                   
+                                                   
+                                                   @*, new { htmlAttributes = new { @class = "form-control" } })<br />
+                                                        @Html.EditorFor(model => model.Tipo_Equipo, new { htmlAttributes = new { @class = "form-control ", @id = "TipoDeEquipo", @style = "display:none" } })*@
+                                                        <div id="divTiposEquipo">
+                                                            @Html.DropDownListFor(model => model.Tipo_Equipo, (SelectList)ViewBag.miListaDeTiposEquipos, "SELECCIONE", new { @class = "form-select", @id = "listaDeTipos" })
+
+                                                        </div>
+
+                                                        @Html.ValidationMessageFor(model => model.Tipo_Equipo, "", new { @class = "text-danger" })
+
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <br />
+                                                        @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "section-heading mb-6" } })<label style="color:red">*</label><br />
+
+                                                        @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control ", @id = "DescripcionDeEquipo" } })
+                                                        <!--familia-->
+                                                        @*<div id="divFamilia">
+                        @Html.DropDownListFor(model => model.DescripcionEquipo, (SelectList)ViewBag.miListaDeFamilias, "SELECCIONE UNA FAMILIA", new { @class = "form-control js-example-basic-single", @id = "listaDeFamilias", style = "width: 300px;" })
+                        <select id="listaDeFamilias" class="form-control js-example-basic-single">
+                            <option selected="selected">SELECCIONE</option>
+
+                        </select>
+                    </div>*@
+                                                        @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <br />
+                                                        @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })<label style="color:red">*</label><br />
+                                                        @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "ModeloDeEquipo" } })
+                                                        <!--<div id="divModelos">-->
+                                                        @* @Html.DropDownList("listaDeModelos", (SelectList)ViewBag.miListaDeModelos, "SELECCIONE MODELO", new { @class = "form-control js-example-basic-single", @id = "listaDeModelos", style = "width: 300px;" })*@
+                                                        <!--<select id="listaDeModelos" class="form-control js-example-basic-single">
+                        <option selected="selected">SELECCIONE</option>
+
+                    </select>
+                </div>-->
+                                                        @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                            <br />
+                                            
+                                            <div class="row" id="UBICACION" style="display:none">
+                                                <h5 class="section-heading">UBICACIÓN DEL EQUIPO</h5>
+                                                <hr>
+                                                <div class="col-md-4">
+
+                                                    <br />
+                                                    @Html.LabelFor(model => model.Piso, new { htmlAttributes = new { @class = "form-control" } })<label style="color:red">*</label><br />
+                                                    @Html.EditorFor(model => model.Piso, new { htmlAttributes = new { @class = "form-control", @id = "Piso" } })
+                                                    <!--<div id="divModelos">-->
+                                                    @* @Html.DropDownList("listaDeModelos", (SelectList)ViewBag.miListaDeModelos, "SELECCIONE MODELO", new { @class = "form-control js-example-basic-single", @id = "listaDeModelos", style = "width: 300px;" })*@
+                                                    <!--<select id="listaDeModelos" class="form-control js-example-basic-single">
+                <option selected="selected">SELECCIONE</option>
+
+            </select>
+        </div>-->
+                                                    @Html.ValidationMessageFor(model => model.Piso, "", new { @class = "text-danger" })
+
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <br />
+                                                    @Html.LabelFor(model => model.Sala, new { htmlAttributes = new { @class = "section-heading mb-6" } })<label style="color:red">*</label><br />
+                                                    @Html.EditorFor(model => model.Sala, new { htmlAttributes = new { @class = "form-control", @id = "Sala" } })
+                                                    <!--<div id="divModelos">-->
+                                                    @* @Html.DropDownList("listaDeModelos", (SelectList)ViewBag.miListaDeModelos, "SELECCIONE MODELO", new { @class = "form-control js-example-basic-single", @id = "listaDeModelos", style = "width: 300px;" })*@
+                                                    <!--<select id="listaDeModelos" class="form-control js-example-basic-single">
+                <option selected="selected">SELECCIONE</option>
+
+            </select>
+        </div>-->
+                                                    @Html.ValidationMessageFor(model => model.Sala, "", new { @class = "text-danger" })
+
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <br />
+                                                    @Html.LabelFor(model => model.Rack, new { htmlAttributes = new { @class = "section-heading mb-6" } })
+                                                    @Html.EditorFor(model => model.Rack, new { htmlAttributes = new { @class = "form-control", @id = "Rack" } })
+                                                    <!--<div id="divModelos">-->
+                                                    @* @Html.DropDownList("listaDeModelos", (SelectList)ViewBag.miListaDeModelos, "SELECCIONE MODELO", new { @class = "form-control js-example-basic-single", @id = "listaDeModelos", style = "width: 300px;" })*@
+                                                    <!--<select id="listaDeModelos" class="form-control js-example-basic-single">
+                <option selected="selected">SELECCIONE</option>
+
+            </select>
+        </div>-->
+                                                    @Html.ValidationMessageFor(model => model.Rack, "", new { @class = "text-danger" })
+
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <br />
+                                            <br />
+                                            <h5 class="section-heading">DETALLE AVERÍA </h5>
+                                            <hr>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <label>DESCRIPCIÓN DE AVERÍA</label>
+                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <br />
+
+                                    </section>
+
+
+
+                                    <h3>
+                                        <div class="media">
+                                            <div class="bd-wizard-step-icon"><i class="mdi mdi-account-check-outline"></i></div>
+                                            <div class="media-body">
+                                                <div class="bd-wizard-step-title">Información del Solicitante</div>
+                                                <div class="bd-wizard-step-subtitle">Paso 3</div>
+                                            </div>
+                                        </div>
+                                    </h3>
+                                    <section>
+                                        <h5 class="section-heading">INDIQUE INFORMACIÓN DE CONTACTO </h5>
+                                        <hr />
+                                        <div id="cliente">
+                                            <form action="" method="POST">
+                                                <div class="row">
+                                                    <div id="estado" class="alert alert-warning">Digitar Correo Electrónico</div>
+                                                    <br />
+                                                    <br />
+                                                    <div class="col-md-6">
+                                                        <label>CORREO ELECTRÓNICO</label>
+                                                        <input type="email" id="correo" class="form-control">
+                                                    </div>
+
+
+
+                                                </div>
+                                                <br />
+                                                <div class="row" id="INFO" style="display:none">
+                                                    <div class="col-md-4">
+                                                        <label>NOMBRE DEL FUNCIONARIO CCSS</label>
+                                                        <input type="text" id="nombre" name="nombre" class="form-control" disabled>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label>TELÉFONO</label>
+                                                        <input type="text" id="telefono" name="telefono" maxlength="8" class="form-control" disabled>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <br />
+                                        <br />
+                                        <div class="row" id="CONTACTO" style="display:none">
+                                            <h5 class="section-heading">¿LA PERSONA QUE SOLICITA ES LA QUE RECIBIRÁ AL TÉCNICO?</h5>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-md-6">
+
+                                                    <input type="radio" id="TECNICOSI" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                    <input type="radio" id="TECNICONO" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                </div>
+                                            </div>
+
+                                            <br />
+                                            <br />
+
+                                            <div class="row" id="Confirmacion" style="display:none">
+                                                <div class="row">
+
+
+                                                    <div class="col-md-5">
+                                                        <label>NÚMERO TIQUETE CCSS </label>
+                                                        <input type="text" class="form-control" maxlength="10">
+                                                    </div>
+                                                    <div class="col-md-5">
+                                                        <label>OBSERVACIONES</label>
+                                                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-5" id="">
+                                                        <label>FECHA Y HORA DE ATENCIÓN DIFERIDA</label>
+                                                        <div class='input-group date'>
+                                                            <input id="FechaLimite" type="datetime-local" class="form-control">
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="row" id="Solicitante" style="display:none">
+                                                <h5 class="section-heading">INGRESE A INFORMACIÓN DEL FUNCIONARIO RESPONSABLE</h5>
+                                                <hr />
+                                                <br />
+
+
+                                                <div class="row">
+                                                    <div id="clienteS">
+                                                        <form action="" method="POST">
+                                                            <div class="row">
+                                                                <div id="estado2" class="alert alert-warning">Digitar Correo Electrónico</div>
+                                                                <br />
+                                                                <br />
+                                                                <div class="col-md-6">
+                                                                    <label>CORREO ELECTRÓNICO</label>
+                                                                    <input type="email" id="correo2" class="form-control">
+                                                                </div>
+
+
+
+                                                            </div>
+                                                            <br />
+                                                            <div class="row" id="INFO2" style="display:none">
+                                                                <div class="col-md-4">
+                                                                    <label>NOMBRE DEL FUNCIONARIO CCSS</label>
+                                                                    <input type="text" id="nombre2" name="nombre2" class="form-control">
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label>TELÉFONO</label>
+                                                                    <input type="text" id="telefono2" name="telefono2" maxlength="8" class="form-control">
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+
+                                                </div>
+                                                <div></div>
+                                                <br />
+                                                <br />
+                                                <br />
+                                                <div></div>
+                                                <div></div>
+
+                                                <div class="row" id="CONTACTO2" style="display:none">
+                                                    <div class="row">
+
+
+                                                        <div class="col-md-6">
+                                                            <label>NÚMERO TIQUETE CCSS </label>
+                                                            <input type="text" class="form-control" maxlength="10">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label>OBSERVACIONES</label>
+                                                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <label>FECHA Y HORA DE ATENCIÓN DIFERIDA</label>
+                                                            <input id="fecha2" type="datetime-local" class="form-control">
+                                                            <span class="input-group-addon">
+                                                                <span class="glyphicon glyphicon-calendar"></span>
+                                                            </span>
+                                                        </div>
+                                                       
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                    </section>
+
+                                    @*<h3>
+                                            <div class="media">
+                                                <div class="bd-wizard-step-icon"><i class="mdi mdi-emoticon-outline"></i></div>
+                                                <div class="media-body">
+                                                    <div class="bd-wizard-step-title">Formulario 3P</div>
+                                                    <div class="bd-wizard-step-subtitle">Paso 4</div>
+                                                </div>
+                                            </div>
+                                        </h3>*@
+                                    @*<section>
+                                            <div class="content-wrapper">
+
+
+                                                <div class="row">
+                                                    <h5 class="section-heading">MONITOR</h5>
+                                                    <hr />
+                                                    <div class="row">
+                                                        <h5 class="section-heading">TODOS los cables del equipo estan debidamente conectados entre sí y al toma eléctrico?</h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+                                                    <div id="respuestaNo" class="row" style="display:none">
+                                                        <div class="alert alert-info">
+                                                            <strong>Info!</strong> Conecte todos los cables y reinicie el proceso de validación
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">Emite luz de encedido e imagen?</h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">
+                                                            El Monitor está operando correctamente? (Imagen, Botones, Cámara, Sonido, Puertos USB)
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>Abrir reporte con Mesa de Servicio por Problemas de Monitor</strong>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>No generar reporte</strong>
+                                                        </div>
+                                                    </div>
+
+
+
+
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">
+                                                            Hay electricidad en el toma donde está conectado el Monitor?
+
+
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>Hacer Reporte</strong>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>
+                                                                Abrir reporte con Mesa de Servicio por problema con toma eléctrico.
+                                                            </strong>
+                                                        </div>
+                                                    </div>
+
+                                                    Abrir reporte con Mesa de Servicio por problema con toma eléctrico.
+
+
+
+                                                </div>
+                                            </div>
+
+                                            <div class="content-wrapper">
+
+
+                                                <div class="row">
+                                                    <h5 class="section-heading">CPU</h5>
+                                                    <hr />
+                                                    <div class="row">
+                                                        <h5 class="section-heading">
+                                                            TODOS los cables del equipo estan debidamente conectados entre sí y al toma eléctrico?
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+                                                    <div id="respuestaNo" class="row" style="display:none">
+                                                        <div class="alert alert-info">
+                                                            <strong>Info!</strong> Conecte todos los cables y reinicie el proceso de validación
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">
+                                                            Equipo Enciende?
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">
+                                                            Luego de reiniciar el equipo, inicia sesión y opera correctamente?
+
+
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>
+                                                                No generar reporte.
+                                                            </strong>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>
+                                                                Abrir reporte con Mesa de Servicio por Problemas de CPU
+                                                            </strong>
+                                                        </div>
+                                                    </div>
+
+
+
+
+
+                                                    <div class="row" style="display:none">
+                                                        <h5 class="section-heading">
+                                                            Hay electricidad en el toma donde está conectado el Monitor?
+
+
+                                                        </h5>
+
+                                                        <div class="col-md-6">
+
+                                                            <input type="radio" id="MonitorSi" name="DireccionSelect" value="1"> SÍ &nbsp; &nbsp;
+                                                            <input type="radio" id="MonitorNo" name="DireccionSelect" value="1"> NO &nbsp; &nbsp;
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>Hacer Reporte</strong>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="row" style="display:none">
+                                                        <div class="alert alert-warning">
+                                                            <strong>
+                                                                Abrir reporte con Mesa de Servicio por problema con toma eléctrico.
+                                                            </strong>
+                                                        </div>
+                                                    </div>
+
+                                                    Abrir reporte con Mesa de Servicio por problema con toma eléctrico.
+
+
+
+                                                </div>
+                                            </div>
+
+                                        </section>*@
+
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+@section Scripts{
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script src="~/assets/js/jquery.steps.min.js"></script>
+    <script src="~/assets/js/bd-wizard.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+
+    <script>
+        function gfg() {
+                swal({
+                        title: 'Atención',
+                        text: "¿La información de los equipos está correcta?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#DD6B55',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Sí, está correcta!',
+                        cancelButtonText: 'No, No es correcta!'
+                    }).then((result) => {
+                        Swal.fire({
+                            title: 'Información',
+                            type: 'info',
+                            text: "¡Ingresar los datos correctos!",
+                            showCloseButton: true,
+                            focusConfirm: false,
+                            confirmButtonText:
+                                '<i class="fa fa-thumbs-up"></i> OK!',
+                            confirmButtonAriaLabel: 'OK!'
+
+                        })
+                    });
+        }
+    </script>
+
+   
+    <script>
+
+        $(document).ready(function () {
+
+            var typingTimer;
+            var doneTypingInterval = 2000;
+
+            $("#correo").on("input", function () {
+
+                    window.clearTimeout(typingTimer);
+                    typingTimer = setTimeout(BuscarUsuario, doneTypingInterval);
+
+            });
+
+        });
+
+        function BuscarUsuario() {
+            var valor = $("#correo").val();
+            /* Si la longitud del valor es mayor a 2 caracteres.. */
+                           /* Si la longitud del valor es mayor a 2 caracteres.. */
+                if (valor.length >= 3) {
+
+                    /* Cambiamos el estado.. */
+                    $('#estado').html('Cargando datos de servidor...');
+
+                    /* Hacemos la consulta ajax */
+                    var consulta = $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("BuscarUsuarioCorreo", "Usuarios")',
+                        data: { correoEmpleado: valor },
+                        dataType: 'JSON',
+                        success: function (result) {
+
+                            $('#nombre').val(result.Nombre);
+                            $('#telefono').val(result.Telefono);
+                            console.log(result.Nombre)
+                        },
+                    });
+
+                    /* En caso de que se haya retornado bien.. */
+                    consulta.done(function (data) {
+                        if (data.error !== undefined) {
+                            $('#estado').html('Ha ocurrido un error: ' + data.error);
+                            return false;
+                        } else {
+                            //if (data.nombre !== undefined) { $('#cliente #nombre').val(data.nombre); }
+                            //if (data.telefono !== undefined) { $('#cliente #telefono').val(data.telefono); }
+
+                            if (data.Nombre == '' || data.Nombre == null) {
+                                $('#estado').html('Usuario no encontrado. Por favor llenar los datos!');
+                                $('#estado').addClass('alert alert-danger');
+                                $("#nombre").prop('disabled', false);
+                                $("#telefono").prop('disabled', false);
+                                $('#INFO').show();
+                                $('#CONTACTO').show();
+                            }
+                            else {
+                                $('#estado').html('Datos cargados..');
+                                $('#estado').addClass('alert alert-success');
+                                $("#nombre").prop('disabled', false);
+                                $("#telefono").prop('disabled', false);
+                                $('#INFO').show();
+                                $('#CONTACTO').show();
+                            }
+
+                            return true;
+                        }
+                    });
+
+                    /* Si la consulta ha fallado.. */
+                    consulta.fail(function () {
+                        $('#estado').html('Ha habido un error contactando el servidor.');
+                        return false;
+                    });
+
+                } else {
+                    /* Mostrar error */
+
+                }
+        };
+        $(document).ready(function () {
+       var typingTimer;
+            var doneTypingInterval = 2000;
+
+            $("#correo2").on("input", function () {
+
+                    window.clearTimeout(typingTimer);
+                    typingTimer = setTimeout(BuscarUsuarioC, doneTypingInterval);
+
+            });
+
+        });
+
+        function BuscarUsuarioC() {
+            var valor = $("#correo2").val();
+            /* Si la longitud del valor es mayor a 2 caracteres.. */
+                           /* Si la longitud del valor es mayor a 2 caracteres.. */
+                if (valor.length >= 3) {
+
+                    /* Cambiamos el estado.. */
+                    $('#estado2').html('Cargando datos de servidor...');
+
+                    /* Hacemos la consulta ajax */
+                    var consulta = $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("BuscarUsuarioCorreo", "Usuarios")',
+                        data: { correoEmpleado: valor },
+                        dataType: 'JSON',
+                        success: function (result) {
+
+                            $('#nombre2').val(result.Nombre);
+                            $('#telefono2').val(result.Telefono);
+                            console.log(result.Nombre)
+                        },
+                    });
+
+                    /* En caso de que se haya retornado bien.. */
+                    consulta.done(function (data) {
+                        if (data.error !== undefined) {
+                            $('#estado2').html('Ha ocurrido un error: ' + data.error);
+                            return false;
+                        } else {
+                            //if (data.nombre !== undefined) { $('#cliente #nombre').val(data.nombre); }
+                            //if (data.telefono !== undefined) { $('#cliente #telefono').val(data.telefono); }
+
+                            if (data.Nombre == '' || data.Nombre == null) {
+                                $('#estado2').html('Usuario no encontrado. Por favor llenar los datos!');
+                                $('#estado2').addClass('alert alert-danger');
+                                $("#nombre2").prop('disabled', false);
+                                $("#telefono2").prop('disabled', false);
+                                $('#INFO2').show();
+                                $('#CONTACTO2').show();
+                            
+                            }
+                            else {
+                                $('#estado').html('Datos cargados..');
+                                $('#estado').addClass('alert alert-success');
+                                $("#nombre").prop('disabled', false);
+                                $("#telefono").prop('disabled', false);
+                                $('#INFO2').show();
+                                $('#CONTACTO2').show();
+                             
+                            }
+
+                            return true;
+                        }
+                    });
+
+                    /* Si la consulta ha fallado.. */
+                    consulta.fail(function () {
+                        $('#estado2').html('Ha habido un error contactando el servidor.');
+                        return false;
+                    });
+
+                } else {
+                    /* Mostrar error */
+
+                }
+        };
+
+
+         @*$(function () {
+            /* Ponemos evento blur a la escucha sobre id nombre en id cliente. */
+            $('#clienteS').on('blur', '#correo2', function () {
+                /* Obtenemos el valor del campo */
+                var valor = this.value;
+                /* Si la longitud del valor es mayor a 2 caracteres.. */
+                if (valor.length >= 3) {
+
+                    /* Cambiamos el estado.. */
+                    $('#estado2').html('Cargando datos de servidor...');
+
+                    /* Hacemos la consulta ajax */
+                    var consulta = $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("BuscarUsuarioCorreo", "Usuarios")',
+                        data: { correoEmpleado: valor },
+                        dataType: 'JSON',
+                        success: function (result) {
+
+                            $('#nombre2').val(result.Nombre);
+                            $('#telefono2').val(result.Telefono);
+
+                        },
+                    });
+
+                    /* En caso de que se haya retornado bien.. */
+                    consulta.done(function (data) {
+                        if (data.error !== undefined) {
+                            $('#estado2').html('Ha ocurrido un error: ' + data.error);
+                            return false;
+                        } else {
+                            //if (data.nombre !== undefined) { $('#cliente #nombre').val(data.nombre); }
+                            //if (data.telefono !== undefined) { $('#cliente #telefono').val(data.telefono); }
+
+                            if (data.Nombre == '' || data.Nombre == null) {
+                                $('#estado2').html('Usuario no encontrado. Por favor llenar los datos!');
+                                $('#estado2').addClass('alert alert-danger');
+                                $("#nombre2").prop('disabled', false);
+                                $("#telefono2").prop('disabled', false);
+                                $('#INFO2').show();
+
+                            }
+                            else {
+                                $('#estado2').html('Datos cargados..');
+                                $('#estado2').addClass('alert alert-success');
+                                $("#nombre2").prop('disabled', false);
+                                $("#telefono2").prop('disabled', false);
+                                $('#INFO2').show();
+
+                            }
+
+                            return true;
+                        }
+                    });
+
+                    /* Si la consulta ha fallado.. */
+                    consulta.fail(function () {
+                        $('#estado2').html('Ha habido un error contactando el servidor.');
+                        return false;
+                    });
+
+                } else {
+                    /* Mostrar error */
+                    alert("INVÁLIDO");
+                    return false;
+                }
+            });
+        });*@
+        $("#cerrarModal").click(function () {
+            $("#TablaDe_Equipos tbody tr").remove();
+            $("#activo_ABuscar").val('');
+            $("#serie_ABuscar").val('');
+            });
+
+
+        $("#Buscar_ElEquipo").click(function () {
+         
+
+                var Activo = $("#Valor_A_Buscar").val();
+                var Serie = '';
+            
+            if (document.getElementById('Serie').checked)  {
+
+                var Serie = $("#Valor_A_Buscar").val();
+                var Activo = '';
+            }
+
+            if (document.getElementById('RbtnHospitales').checked) {
+
+                var Proyecto = 'MULTISERVICIOS FONT S.A';
+            }
+            else if(document.getElementById('RbtnClinicas').checked){
+                
+                var Proyecto = 'GRUPO FYC S.A.';
+            }
+
+
+                    $.ajax({
+                        url: '@Url.Action("Buscar_Equipo_Filtro", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie,Proyecto:Proyecto },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.ACTIVO == null) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+
+
+                            //esto va a ser cuando se ejecuto correctamente
+                            $('#EQUIPOS').show();
+                            $('#UBICACION').show();
+                            $('#SERIEACTIVO').show();
+                            $('#TipoDeEquipo').show();
+                            $('#listaDeTipos').hide();
+                            $('#SerieDeEquipo').val(result.SERIE);
+                            $('#NumeroDeActivo').val(result.ACTIVO);
+                            $('#TipoDeEquipo').val(result.TIPO);
+                            $('#DescripcionDeEquipo').val(result.FAMILIA);
+                            $('#ModeloDeEquipo').val(result.MODELO);
+                            $('#Piso').val(result.PISO);
+                            $('#Sala').val(result.SALA);
+                            $('#Rack').val(result.RACK);
+
+                            setTimeout(gfg, 3000);
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+
+
+        });
+
+        $("#Limpiar_ElEquipo").click(function () {
+
+            $('#EQUIPOS').show();
+            $('#UBICACION').show();
+            $('#SERIEACTIVO').show();
+            $('#TipoDeEquipo').show();
+            $('#listaDeTipos').hide();
+            $('#SerieDeEquipo').val('');
+            $('#NumeroDeActivo').val('');
+            $('#TipoDeEquipo').val('');
+            $('#DescripcionDeEquipo').val('');
+            $('#ModeloDeEquipo').val('');
+            $('#Piso').val('');
+            $('#Sala').val('');
+            $('#Rack').val('');
+            $("#Valor_A_Buscar").val('');
+
+                });
+
+
+    </script>
+    <script>
+                $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+                    $('.js-example-basic-single').select2();//BUSCA EN LUGAR DE ATENCION
+                    $('#date').datetimepicker();
+
+
+                    $(function () {
+                        $('#FechaDeLlegada').datetimepicker({
+                            stepping: 15
+                        });
+                    });
+
+                    var FechaDeLlegada = $('#FechaDeLlegadaAMesaDeServicio').val();
+                    var FechaDeLlegadaConFormato = moment(FechaDeLlegada, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+
+                        $('input[type="radio"]').on('click change', function (e) {
+                            if (RbtnHospitales.checked == true) {
+                                $('#LugarDeAtencionCargado2').hide();
+                                $('#LugarDeAtencionCargado').show();
+                                $('#DivEquipos').show();
+                            }
+                            else if (RbtnClinicas.checked == true) {
+                                $('#LugarDeAtencionCargado').hide();
+                                $('#LugarDeAtencionCargado2').show();
+                                $('#DivEquipos').show();
+                            }
+                            else if (RbtnHospitales.checked == false && RbtnClinicas.checked == false) {
+                                $('#LugarDeAtencionCargado').hide();
+                                $('#LugarDeAtencionCargado2').hide();
+                                $('#DivEquipos').hide();
+                            }
+
+                            if (TECNICOSI.checked == true) {
+                                $('#Confirmacion').show();
+                                $('#Solicitante').hide();
+
+                            } else if(TECNICONO.checked == true) {
+                                $('#Confirmacion').hide();
+                                $('#Solicitante').show();
+                            }
+
+
+                        });
+                $('input[type="checkbox"]').on('click change', function (e) {
+                    if (Bloquear.checked == true) {
+                        $('#SERIEA').hide();
+                        $('#SERIEACTIVO').hide();
+                        $('#EQUIPOS').show();
+                        $('#UBICACION').show();
+                   
+                    } else if (Bloquear.checked == false) {
+                        $('#SERIEA').show();
+                        $('#SERIEACTIVO').show();
+                    
+                    }
+                });
+
+                $('#listadeMotivos').change(function () {
+
+                    var valor = $("#listadeMotivos").val();
+
+                    if (valor == 2) {
+                        $('#Adjunto').show();
+                        $('#SERIEA').hide();
+                        $('#ACTIVOA').hide();
+                        $('#OCULTAR').hide();
+
+
+                    } else {
+                        $('#Adjunto').hide();
+                        $('#SERIEA').show();
+                        $('#ACTIVOA').show();
+                        $('#OCULTAR').show();
+                    }
+                });
+
+                    $('#listadeIncidentes').change(function () {
+
+                        var valor = $("#listadeIncidentes").val();
+
+                        if (valor == 4 ) {
+                            $('#DATOS').hide();
+                            $('#EQUIPOS').hide();
+                            $('#UBICACION').hide();
+                            $('#EquiposDañados').show();
+
+
+                        } else if (valor == 2) {
+                            $('#DATOS').hide();
+                            $('#EQUIPOS').hide();
+                            $('#UBICACION').hide();
+                            $('#EquiposDañados').hide();
+                        }
+
+                        else {
+                            $('#DATOS').show();
+
+                            $('#EquiposDañados').hide();
+                        }
+                    });
+
+                        $("#Agregar").click(function () {
+
+                                var chat = $.connection.notificacionHub;
+                                var NumeroDeCaso = $("#NumeroDeCaso").val();
+                                var NumeroDeContrato = $("#NumeroDeContrato").val();
+                                var NombreDelCliente = $("#NombreDelCliente").val();
+                                var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+                                var CorreoDelCliente = $("#EmailDelCliente").val();
+                                var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+                                var Extension = $("#ExtensionDelCliente").val();
+                                var Canal = $("#Canal").val();
+                                var TituloDelTiquete = $("#tituloDelTiquete").val();
+                                var TipoDePeticion = $("#TipoDePeticion").val();
+
+                                var TipoDeServicio = $("#TipoDeServicio").val();
+
+                                var PropridadDelTiquete = $("#PrioridadDelTiquete").val();
+
+                                if (Compania == 'FSE')
+                                {
+                                    var TiempoEstimado = 0;
+                                }
+                                else
+                                {
+                                    var TiempoEstimado = $("#tiempoEstimado").val();
+                                }
+
+                                var DetalleDelTiquete = $("#Detalle").val();
+                             //   var SerieDelEquipo = $("#listaDeSeries").val();
+                            var SerieDelEquipo = "";
+
+                                var ModeloDelEquipo = $("#ModeloDeEquipo").val();
+                                var MarcaDelEquipo = $("#MarcaDeEquipo").val();
+                                var DescripcionDeEquipo = $("#DescripcionDeEquipo").val();
+
+                                //valido vacios y los asigno
+                                if (ModeloDelEquipo =="" && MarcaDelEquipo=="" && DescripcionDeEquipo==""  ) {
+
+                                     var ModeloDelEquipo = $("#listaDeModelos").val();
+                                     var MarcaDelEquipo = $("#listaDeMarcas").val();
+                                     var DescripcionDeEquipo = $("#listaDeFamilias").val();
+                                }
+
+                                var IdDepartamento = $("#listaDeDepartamentos").val();
+                                var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+                            //var NumeroDeActivo = $("#listaDeActivos").val();
+                            var NumeroDeActivo = "";
+                                var CorreoElectronico = "@User.Identity.Name";
+                                var FechaDeLlegada = $('#FechaDeLlegadaAMesaDeServicio').val();
+                                var FechaDeLlegadaConFormato = moment(FechaDeLlegada, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+                                var selectRadio = $('input:radio[name=DireccionSelect]:checked').val();
+                                var Titulo = "ALERTA!";
+                            var Mensaje = "Se ha agregado un nuevo tiquete.";
+
+                            var Sucursal_Empresa = $("#listaDeSucursales").val();
+                            var FechaDeLimite = $('#FechaDeLimiteDeServicio').val();
+                            var FechaDeLimiteConFormato = moment(FechaDeLimite, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+                            //if ($('#seccionEquipo1').is(':hidden')) {
+                                SerieDelEquipo = $("#SerieDeEquipo").val();
+                                NumeroDeActivo = $("#NumeroDeActivo").val();
+                            //} else {
+                                //SerieDelEquipo = $("#listaDeSeries").val();
+                                //NumeroDeActivo = $("#listaDeActivos").val();
+                            //}
+                            var Tipo_Equipo= $("#listaDeTipos").val();
+                            if (Tipo_Equipo == "") {
+                                Tipo_Equipo = $("#TipoDeEquipo").val();
+                            }
+                                if (selectRadio == 1) {
+                                    var LugarDeAtencion = $("#listaDeLugaresDeAtencion").val();
+                                } else if (selectRadio == 2) {
+                                    var LugarDeAtencion = $("#LugarDeAtencion").val();
+                                }else if (selectRadio == 3) {
+                                    var LugarDeAtencion = $("#listaDeLugaresDeAtencionE").val();
+                                }
+
+                                console.log(TipoDePeticion)
+                                if (TiempoEstimado == "") {
+                                    TiempoEstimado = 0;
+                                }
+                                if (Canal=="") {
+                                    Canal = "CORREO ELECTRONICO";
+                                }
+                                console.log(Canal)
+                                if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                                    || NombreDeLaEmpresa == "" || TipoDePeticion == "" || TipoDeServicio == "" || PropridadDelTiquete == "" || IdDepartamento == ""|| FechaDeLlegadaConFormato=="Invalid date") {
+                                    Swal.fire({
+                                        title: 'INFORMACION',
+                                        type: 'info',
+                                        text: "Para poder registrar un tiquete, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa), Tiquete (Titulo, Detalle, Fecha de llegada), debe asegurarse de asignar una cola, prioridad, tipo de servicio y tipo de petición",
+                                        showCloseButton: true,
+                                        focusConfirm: false,
+                                        confirmButtonText:
+                                            '<i class="fa fa-thumbs-up"></i> OK!',
+                                        confirmButtonAriaLabel: 'OK!'
+
+                                    })
+                                } else {
+                                    var miObjeto = new Object();
+                                    miObjeto.NombreDeEmpresa = NombreDeLaEmpresa; miObjeto.NombreDelCliente= NombreDelCliente;
+                                    miObjeto.ApellidoDelCliente= ApellidoDelCliente; miObjeto.NumeroDeContrato= NumeroDeContrato;
+                                    miObjeto.CanalDeRecepcion= Canal; miObjeto.CorreoElectronico= CorreoDelCliente;
+                                    miObjeto.TelefonoEmpresa= TelefonoDelCliente; miObjeto.ExtensionEmpresa= Extension;
+                                    miObjeto.LugarDeAtencion= LugarDeAtencion; miObjeto.Titulo= TituloDelTiquete;
+                                    miObjeto.TipoDePeticion= TipoDePeticion; miObjeto.Prioridad= PropridadDelTiquete;
+                                    miObjeto.Detalle= DetalleDelTiquete; miObjeto.TipoDeServicio= TipoDeServicio;
+                                    miObjeto.TiempoEstimado= TiempoEstimado; miObjeto.SerieDeEquipo= SerieDelEquipo;
+                                    miObjeto.Marca= MarcaDelEquipo; miObjeto.Modelo= ModeloDelEquipo;
+                                    miObjeto.DescripcionEquipo = DescripcionDeEquipo; miObjeto.IdCola= IdDepartamento;
+                                    miObjeto.NumeroDeCaso= NumeroDeCaso; miObjeto.NumeroDeActivo= NumeroDeActivo;
+                                    miObjeto.CorreoElectronicoUsuario = CorreoElectronico; miObjeto.FechaDeLlegadaAMesa = FechaDeLlegadaConFormato;
+                                    miObjeto.Compania = Compania; miObjeto.Sucursal = Sucursal_Empresa; miObjeto.FechaLimite = FechaDeLimiteConFormato;
+                                    miObjeto.Tipo_Equipo = Tipo_Equipo;
+                                    swal({
+                                        title: 'AGREGAR',
+                                        text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                                        type: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#4caf50',
+                                        cancelButtonColor: '#d33',
+                                        confirmButtonText: 'SI AGREGAR',
+                                        cancelButtonText: 'CANCELAR'
+                                    }).then((result) => {
+
+                                        if (result.value) {
+                                            $.ajax({
+                                                url: '@Url.Action("AgregarTiquetePrueba", "Tiquetes")',
+                                                type: "POST",
+                                                data: miObjeto,
+                                                beforeSend: function () {
+                                                    //mientras carga
+                                                    swal({
+                                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                                        text: 'SE ESTÁ AGREGANDO SU TIQUETE!',
+                                                        onOpen: () => {
+                                                            swal.showLoading();
+                                                        }
+                                                    })
+                                                },
+                                                success: function (result) {
+                                                    //esto va a ser cuando se ejecuto correctamente
+                                                    if (result === "Exito") {
+                                                        swal({
+                                                            title: 'SE HA GUARDADO',
+                                                            text: "CON ÉXITO",
+                                                            type: 'success',
+                                                            showCancelButton: false,
+                                                            allowEscapeKey: false
+                                                        }).then((result) => {
+                                                            if (result.value) {
+                                                                $.connection.hub.start().done(function () {
+                                                                     //Call the Send method on the hub.
+                                                                    chat.server.send(Titulo, Mensaje, IdDepartamento);
+                                                                });
+
+                                                                    window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes")';
+
+
+                                                            }
+                                                        })
+                                                        $("#NumeroDeContrato").val("");
+                                                        $("#NombreDelCliente").val("");
+                                                        $("#ApellidoDelCliente").val("");
+                                                        $("#EmailDelCliente").val("");
+                                                        $("#TelefonoDelCliente").val("");
+                                                        $("#ExtensionDelCliente").val("");
+                                                        $("#Canal").val("");
+                                                        $("#LugarDeAtencion").val("");
+                                                        $("#tituloDelTiquete").val("");
+                                                        $("#TipoDePeticion").val("");
+                                                        $("#TipoDeServicio").val("");
+                                                        $("#PrioridadDelTiquete").val("");
+                                                        $("#tiempoEstimado").val("");
+                                                        $("#Detalle").val("");
+                                                        $("#SerieDeEquipo").val("");
+                                                        $("#ModeloDeEquipo").val("");
+                                                        $("#MarcaDeEquipo").val("");
+                                                        $("#DescripcionDeEquipo").val("");
+                                                        $("#NombreDeLaEmpresa").val("");
+                                                        $("NumeroDeCaso").val("");
+                                                        $("#CodigoJDE").val("");
+                                                        $("#NumeroDeActivo").val("");
+                                                        $("#NombreEquipo").val("");
+                                                       $("#TipoDeEquipo").val("");
+                                                    } else {
+                                                         Swal.fire({
+                                                        type: 'error',
+                                                        title: 'OOPS...',
+                                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                                    })
+                                                        console.log(result);
+                                                    }
+                                                },
+                                                error: function (result) {
+                                                    //hay error
+                                                    Swal.fire({
+                                                        type: 'error',
+                                                        title: 'OOPS...',
+                                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                                    })
+                                                    console.log(result);
+                                                    return false;
+                                                }
+                                            });
+                                        }
+
+                                    });
+                                }
+                        });
+                });
+
+    </script>
+}

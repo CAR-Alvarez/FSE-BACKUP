@@ -1,0 +1,209 @@
+﻿
+@{
+    ViewBag.Title = "BuscarAdjuntosClientes";
+    Layout = "~/Views/Shared/_LayoutClientes.cshtml";
+}
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+<!--***********************************-->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+<h2>  Búsqueda de adjuntos del cliente.</h2>
+    </br>
+</br>
+</br>
+<div>
+
+    <div class="row">
+        <div class="col-lg-3">
+
+            <div class="input-group">
+                <label>SIGA:</label>
+                <input type="text" class="form-control" id="SIGA">
+
+            </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+
+        <div class="col-lg-3">
+            @*<div class="col-lg-12">*@
+            <div class="input-group">
+                <br />
+                <button type="button" id="BuscarSiga" class="btn btn-success">BUSCAR</button>
+
+            </div><!-- /input-group -->
+            <!--</div>-->
+        </div>
+    </div><!-- /.row -->
+
+    <div style="text-align:center">
+        <br />
+
+    </div>
+
+    <br />
+
+    <br />
+
+    <div class="table-responsive">
+
+        <table class="table text-left table-striped table-hover" id="TablaDeAdjuntos">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        <label style="text-align:center">ID</label>
+                    </th>
+                    <th>
+                        <label style="text-align:center">SIGA</label>
+                    </th>
+                    <th>
+                        <label style="text-align:center">OBSERVACION</label>
+                    </th>
+
+                    <th>
+                        <label style="text-align:center">NOMBRE ADJUNTO</label>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody></tbody>
+
+        </table>
+    </div>
+
+    <div id="dvjson"></div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+<script src="~/signalr/hubs"></script>
+<script src="~/Scripts/PushJs/push.min.js"></script>
+<script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+@* --------------------------------------------------------------------- *@
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+<script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+@Scripts.Render("~/bundles/jqueryval")
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+<script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+
+<script>
+
+     $("#BuscarSiga").click(function () {
+                var Siga = $("#SIGA").val();
+
+                $("#TablaDeAdjuntos tbody tr").remove();
+
+                if (Siga !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaAdjuntosClientes", "AdjuntosClientes")',
+                        type: "POST",
+                        data: { SIGA: Siga},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return DescargarAdjunto('+result[i].Id+')"><button id=" btnDescargarAjunto" class="btn btn-info" data-toggle="tooltip" data-placement="top" title="Descargar"><i class="glyphicon glyphicon-download-alt"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].Id + '</td>' +
+                                    '<td>' + result[i].Siga + '</td>' +
+                                    '<td>' + result[i].Observacion + '</td>' +
+                                    '<td>' + result[i].Nombre + '</td>' +
+
+                                    '<tr>';
+                                $("#TablaDeAdjuntos tbody").append(html);
+
+                                 var NewData = [{
+                                    "0": result[i].Id,
+                                    "1": result[i].Siga,
+                                    "2": result[i].Observacion,
+                                    "3": result[i].Nombre
+
+
+                                }];
+
+
+
+                            }
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+
+                });
+
+</script>
+
+
+<script type="">
+    function DescargarAdjunto(Id) {
+
+        $.ajax({
+                url: '@Url.Action("GetArchive", "AdjuntosClientes")' + '?id=' + Id
+
+            });
+
+
+    }
+
+
+</script>

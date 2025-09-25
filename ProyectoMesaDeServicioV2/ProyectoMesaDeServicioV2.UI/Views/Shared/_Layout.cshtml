@@ -1,0 +1,2604 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporación Font - SGS</title>
+
+    @*  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">*@
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/proyecto_css/sideBar.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="~/Imagenes/Iconos/Font/ICONO C FONT.png">
+
+    @*--------------------*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/js/select2.min.js"></script>
+    @* --------------------- *@
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+
+    @{
+        ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS(); UsuarioLogueado.IDUSER = User.Identity.Name;
+        String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+    }
+
+
+
+</head>
+<body>
+
+    <style>
+
+        .table-striped > tbody > tr:nth-child(odd) > td,
+        .table-striped > tbody > tr:nth-child(odd) > th {
+            background-color: gainsboro;
+        }
+
+        .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+            background-color: lightcyan;
+        }
+
+        table.dataTable tbody tr.selected {
+            color: firebrick !important;
+        }
+    </style>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="BuscadorGeneral" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <p style="color:grey; font-family:Calibri">
+                        Esta es una búsqueda general que permite indagar por tiquete, cliente, caso externo, línea de conectividad,
+                        serie y activo.
+                    </p>
+
+                </div>
+                <div class="modal-body">
+                    <label id="idServicio" style="display:none;"></label>
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="input-group">
+
+                                <label>Tipo:</label>
+                                <select id="tipoParametro" required="required" style="height:38px">
+                                    <option selected="selected">Seleccione</option>
+                                    <option>Tiquete</option>
+                                    <option>Caso externo</option>
+                                    <option>Cliente</option>
+                                    <option>Linea de Conectividad</option>
+                                    <option>Serie</option>
+                                    <option>Activo</option>
+                                </select>
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-2 -->
+
+                        <div class="col-lg-2">
+
+                            <div class="input-group">
+                                <label id="labelValorB">Valor:</label>
+                                <input type="text" class="form-control" id="valorABuscar" />
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+                        <div class="col-lg-2">
+
+                            <label id="labelFecha1">Fecha Inicial</label>
+                            <div class='input-group date' id='fecha1'>
+                                <input type='text' class="form-control" id="fechaIni" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-2">
+
+                            <label id="labelFecha2">Fecha Final</label>
+                            <div class='input-group date' id='fecha2'>
+                                <input type='text' class="form-control" id="fechaFin" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="input-group">
+                                <label id="labelMes" hidden>Mes:</label>
+                                <select id="mesParametro" required="required" style="height:38px" hidden>
+                                    <option selected="selected">Seleccione</option>
+                                    <option value="1">ENERO</option>
+                                    <option value="2">FEBRERO</option>
+                                    <option value="3">MARZO</option>
+                                    <option value="4">ABRIL</option>
+                                    <option value="5">MAYO</option>
+                                    <option value="6">JUNIO</option>
+                                    <option value="7">JULIO</option>
+                                    <option value="8">AGOSTO</option>
+                                    <option value="9">SETIEMBRE</option>
+                                    <option value="10">OCTUBRE</option>
+                                    <option value="11">NOVIEMBRE</option>
+                                    <option value="12">DICIEMBRE</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <label id="labelClientes" hidden>Clientes:</label>
+                                <select id="select-cliente" required="required" style="height:38px" hidden>
+                                    <option selected="selected">Seleccione</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-10">
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <br />
+                                    <button type="button" id="BuscarElTiquete" class="btn btn-success">BUSCAR</button>
+                                </div><!-- /input-group -->
+                            </div>
+
+
+                            <div class="input-group">
+                                <br />
+                                <button type="button" class="btn btn-danger" onclick="BuscarExcelBuscadorGeneral()">EXCEL</button>
+                            </div><!-- /input-group -->
+                        </div>
+
+                    </div><!-- /.row -->
+
+                    <div style="text-align:center">
+                        <br />
+
+                    </div>
+
+                    <br />
+                    <ol class="breadcrumb">
+                        <li style="cursor: pointer" role="presentation" id="btnDetallesTiqueteBuscado">DETALLES</li>
+                    </ol>
+                    <br />
+
+                    <div class="table-responsive">
+                        <table class="table text-left table-striped table-hover" id="TablaDeTiquetes">
+
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label>TIQUETE</label>
+                                    </th>
+                                    <th>
+                                        <label>CASO EXTERNO</label>
+                                    </th>
+                                    <th>
+                                        <label>CLIENTE</label>
+                                    </th>
+                                    <th>
+                                        <label>COLA</label>
+                                    </th>
+                                    <th>
+                                        <label>ESTADO</label>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>  @*FIN MODAL*@
+    <div class="modal fade" id="BuscadorInventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <p style="color:grey; font-family:Calibri">
+                        Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                    </p>
+                    <ol class="breadcrumb">
+                        <li style="cursor: pointer" role="presentation" class="active" id="btnConsolidado" onclick="ObtenerConsolidado()">OBTENER CONSOLIDADO</li>
+                    </ol>
+
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Serie:</label>
+                                <input type="text" class="form-control" id="serieABuscar">
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Activo:</label>
+                                <input type="text" class="form-control" id="activoABuscar">
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Nombre de equipo:</label>
+                                <input type="text" class="form-control" id="NomEquipoABuscar">
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+                        <div class="col-lg-3">
+                            <div class="input-group">
+
+                                <label>Tipo Equipo:</label>
+                                <select id="tipoEquipo" required="required" style="height:38px">
+                                    <option selected="selected">Seleccione</option>
+                                    <option>Access Point</option>
+                                    <option>Climatización</option>
+                                    <option>Computadora</option>
+                                    <option>Controladora</option>
+                                    <option>Impresora</option>
+                                    <option>Planta</option>
+                                    <option>Portatil</option>
+                                    <option>Respaldo Electrico</option>
+                                    <option>Servidor</option>
+                                    <option>Switch</option>
+                                    <option>UPS</option>
+                                    <option>Hand Held</option>
+                                    <option>Scanner</option>
+                                    <option>VMU</option>
+                                </select>
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-2 -->
+
+
+                        <div class="col-lg-2">
+                            <div class="input-group">
+                                <label>Lugar:</label>
+                                <select name="Lugar" id="ListaLugares" class="selected" required="required" style="height:38px;width:200px">
+                                    <option selected="selected">Seleccione</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="col-lg-12">
+                            <div class="col-lg-12">
+                                <div class="input-group">
+                                    <br />
+                                    <button type="button" id="BuscarElEquipo" class="btn btn-success">BUSCAR</button>
+
+                                </div><!-- /input-group -->
+
+                            </div>
+                        </div>
+                    </div><!-- /.row -->
+
+
+
+
+
+                    <div style="text-align:center">
+                        <br />
+
+                    </div>
+
+                    <br />
+                    <ol class="breadcrumb">
+                        <li style="cursor: pointer" role="presentation" id="btnDetalleEquipoBuscado">DETALLES</li>
+                    </ol>
+                    <br />
+
+                    <div class="table-responsive">
+
+                        <table class="table text-left table-striped table-hover" id="TablaDeEquipos">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label style="text-align:center">PROYECTO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">EDIFICIO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">PISO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">SALA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">RACK</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">TIPO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">MARCA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FAMILIA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">MODELO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">NOMBRE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">IP_INTERNA1</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">SERIE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ACTIVO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">MONITOREABLE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FECHA ENTREGA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">UNIDAD PROGRAMATICA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ORDEN SERVICIO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">NUMERO ACTA</label>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>  @*FIN MODAL*@
+    @*INICIO MODAL EQUIPOS ENTRANTES Y SALIENTES*@
+    <div class="modal fade" id="BuscadorTiposEntradas" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false" style="display:none">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <p style="color:grey; font-family:Calibri">
+                        Esta es una búsqueda en de equipos entrantes y salientes.
+                    </p>
+
+
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Serie:</label>
+                                <input type="text" class="form-control" id="serieABuscar">
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Activo:</label>
+                                <input type="text" class="form-control" id="activoABuscar">
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+                        <div class="col-lg-12">
+                            <div class="col-lg-12">
+                                <div class="input-group">
+                                    <br />
+                                    <button type="button" id="BuscarElEquipo" class="btn btn-success">BUSCAR</button>
+
+                                </div><!-- /input-group -->
+
+                            </div>
+                        </div>
+                    </div><!-- /.row -->
+
+
+                    <br />
+
+                    <div class="table-responsive">
+
+                        <table class="table text-left table-striped table-hover" id="TablaDeEquipos">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label style="text-align:center">SIGA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">TICKET</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">CLIENTE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">LUGAR</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">EQUIPO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FALLO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ACTIVO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FECHA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">TECNICO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ESTADO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">OBSERVACION</label>
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>  @*FIN MODAL*@
+    @*INICIO MODAL NOTAS INTERNAS*@
+    <div class="modal fade" id="VerNotasInternas" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">BÚSQUEDA DE NOTAS INTERNAS</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <p style="color:grey; font-family:Calibri">
+                        Esta es una búsqueda de notas internas de un tiquete.
+                    </p>
+
+
+                </div>
+                <div class="modal-body">
+
+                    @*<div class="row">
+                            <div class="col-lg-3">
+
+                                <div class="input-group">
+                                    <label>Tiquete:</label>
+                                    <input type="text" class="form-control" id="serieABuscar">
+
+                                </div><!-- /input-group -->
+                            </div><!-- /.col-lg-6 -->
+
+                            <div class="col-lg-3">
+                                <div class="col-lg-3">
+                                    <div class="input-group">
+                                        <br />
+                                        <button type="button" id="BuscarNota" class="btn btn-success">BUSCAR</button>
+
+                                    </div><!-- /input-group -->
+
+                                </div>
+                            </div>
+                        </div><!-- /.row -->*@
+
+
+                    <br />
+
+                    <div class="table-responsive">
+
+                        <table class="table text-left table-striped table-hover" id="TablaDeNotas">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label style="text-align:center">TIQUETE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">USUARIO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">DETALLE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FECHA DE REGISTRO</label>
+                                    </th>
+
+
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>  @*FIN MODAL*@
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-2">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <img src="~/Imagenes/Logos barra/Logo Corporación Font Blanco.png" id="miImagen" />
+            </div>
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2">
+
+                <ul class="nav navbar-nav">
+                    @if (Request.IsAuthenticated)
+                    {
+                        <li></li>
+                        <li> <a class="nav-link" href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)">Mapa del Sitio</a></li>
+                        <li><a class="nav-link" href="@Url.Action("Dashboard", "Home", UsuarioLogueado)">Dashboard</a></li>
+
+                        <li><a class="nav-link" href="@Url.Action("VerTodosLosClientes", "Clientes" )">Clientes</a></li>
+
+                        <li><a class="nav-link" href="@Url.Action("VerTodosLosTecnicos", "Tecnicos" , new {CorreoElectronico = UsuarioLogueado.IDUSER  })">Agenda</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Organización <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+
+                                <li><a class="dropdown-item" href="@Url.Action("ObtenerTodasLasColas", "Cola", new {CorreoElectronico = UsuarioLogueado.IDUSER  })">Colas</a></li>
+                                <li>  <a class="dropdown-item" href="@Url.Action("VerTodosLosTecnicos", "Tecnicos", new {CorreoElectronico = UsuarioLogueado.IDUSER  })">Tecnicos</a></li>
+                                <li>  <a class="dropdown-item" href="@Url.Action("Registrar", "Usuarios",UsuarioLogueado)">Mantenimiento de usuarios</a></li>
+                                <li>  <a class="dropdown-item" href="@Url.Action("VerTodosLosUsuarios", "Usuarios", UsuarioLogueado)">Listado de usuarios</a></li>
+                            </ul>
+                        </li>
+
+                        <li><a class="nav-link" href="#" data-toggle="modal" data-target="#BuscadorGeneral" title="Buscador General"><img src="~/Imagenes/Iconos/BuscadorGeneral.png" width="20px" alt="" /></a></li>
+                        <li><a class="nav-link" href="#" data-toggle="modal" data-target="#BuscadorInventario" title="Buscar Equipo"><img src="~/Imagenes/Iconos/30537.png" width="30px" alt="" /></a></li>
+                        <li id="Notas"><a class="nav-link" href="#" data-toggle="modal" data-target="#BuscadorTiposEntradas" title="Buscar Entrantes y Salientes"><img src="~/Imagenes/Iconos/EntranteSaliente.png" width="28px;" alt="" /></a></li>
+
+                    }
+                </ul>
+                @Html.Partial("_LoginPartial")
+
+            </div>
+
+
+        </div>
+    </nav>
+
+    <div class="body-content">
+        @if (Request.IsAuthenticated)
+        {
+            <div id="wrapper" class="d-flex">
+
+                <!-- Sidebar -->
+
+                <div id="sidebar-wrapper">
+                    <ul class="sidebar-nav">
+                        <li class="sidebar-brand">
+                            <a href="#">
+                                FAVORITOS
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item" href="@Url.Action("AgregarTiquete", "Tiquetes", UsuarioLogueado)">CREAR TIQUETE</a></li>
+                        @*<li><a class="dropdown-item" href="@Url.Action("RegistrosSinAtender", "Contactenos", UsuarioLogueado)">CONTACTENOS</a></li>*@
+                        <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetesNuevos", "Tiquetes", UsuarioLogueado)">SOLICITUDES</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetes", "Tiquetes", UsuarioLogueado)">SIN ASIGNAR<span id="spanNotificacion" class="bubble">@Session["SinAsignar"]</span></a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetesEnAtencion", "Tiquetes", UsuarioLogueado)">EN EJECUCION</a></li>
+                        @if (Compania != "FSE")
+                        {
+                            <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetesEnColaAdministrativa", "Tiquetes", UsuarioLogueado)">ADMINISTRATIVA</a></li>
+}
+
+                        <li><a class="dropdown-item" href="@Url.Action("VerTiquetesTerminados", "Tiquetes", UsuarioLogueado)">TERMINADOS</a></li>
+
+                        @if (Compania != "FSE")
+                        {
+                            <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetesDiferidos", "Tiquetes", UsuarioLogueado)">DIFERIDOS<span id="spanNotificacion" class="bubble">@Session["Diferidos"]</span></a></li>
+                        }
+                        <li><a class="dropdown-item" href="@Url.Action("VerTodosLosTiquetesCancelados", "Tiquetes", UsuarioLogueado)">CANCELADOS</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("VerTiquetesCerrados", "Tiquetes", UsuarioLogueado)">CERRADOS</a></li>
+                        @if (Compania != "FSE")
+                        {
+                            <li><a class="dropdown-item" href="@Url.Action("VerTiquetesPausados", "Tiquetes", UsuarioLogueado)">PAUSADOS</a></li>
+                        }
+                       @* <li><a class="dropdown-item" href="@Url.Action("VerLosTiquetes", "Tiquetes", UsuarioLogueado)">GENERAL</a></li>*@
+                        @*<li><a class="dropdown-item" href="#" onclick="MostrarNotasInternas()" data-toggle="modal" data-target="#VerNotasInternas">NOTAS INTERNAS<span id="spanNotificacion" class="bubble">@Session["NotasInternas"]</span></a></li>*@
+
+                        @*<li><a class="dropdown-item" href="@Url.Action("VerMapa", "Mapa", UsuarioLogueado)">MAPA</a></li>*@
+
+
+                    </ul>
+                </div>
+                <!-- /#sidebar-wrapper -->
+                <!-- Page Content -->
+                <div id="page-content-wrapper">
+
+                    @RenderBody()
+                </div>
+                <!-- /#page-content-wrapper -->
+                <hr />
+                <footer>
+                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+                </footer>
+            </div>
+        }
+        else
+        {
+            <div class="container body-content">
+                @RenderBody()
+                <hr />
+                <footer>
+                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+                </footer>
+            </div>
+
+        }
+
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "form", id = "form" }))
+        {
+            @Html.AntiForgeryToken()
+
+        }
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="~/Scripts/PushJs/push.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+    @* --------------------------------------------------------------------- *@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    @* -------------------------------------------------------------------- *@
+    <script type="text/javascript">
+            $("#cerrarModal").click(function () {
+                $("#TablaDeTiquetes tbody tr").remove();
+            });
+
+            $("select#tipoParametro").change(function () {
+                var tipoParametro = document.getElementById('tipoParametro').value;
+
+                if (tipoParametro == 'Tiquete') {
+                    $("#fechaIni").prop("disabled", false);
+                    $("#fechaIni").val("");
+                    $("#fechaFin").prop("disabled", false);
+                    $("#fechaFin").val("");
+
+                    $("#labelValorB").show();
+                    $("#valorABuscar").show();
+
+                    $("#mesParametro").hide();
+                    $("#labelMes").hide();
+                }
+            });
+
+            $("select#tipoParametro").change(function () {
+                var tipoParametro = document.getElementById('tipoParametro').value;
+
+                if (tipoParametro == 'Cliente') {
+                    $("#select-cliente").show();
+                    $("#labelClientes").show();
+
+                    $("#fechaIni").prop("disabled", false);
+                    $("#fechaIni").val("");
+                    $("#fechaFin").prop("disabled", false);
+                    $("#fechaFin").val("");
+
+                    $("#valorABuscar").prop("disabled", true);
+                    $("#mesParametro").hide();
+                    $("#labelMes").hide();
+
+                } else {
+                    $("#select-cliente").hide();
+                    $("#labelClientes").hide();
+                    $("#valorABuscar").prop("disabled", false);
+                }
+            });
+
+            $("select#tipoParametro").change(function () {
+                var tipoParametro = document.getElementById('tipoParametro').value;
+
+                if (tipoParametro == 'Linea de Conectividad') {
+                    $("#fechaIni").prop("disabled", false);
+                    $("#fechaIni").val("");
+                    $("#fechaFin").prop("disabled", false);
+                    $("#fechaFin").val("");
+
+                    $("#mesParametro").hide();
+                    $("#labelMes").hide();
+                }
+            });
+
+            $("select#tipoParametro").change(function () {
+                var tipoParametro = document.getElementById('tipoParametro').value;
+
+                if (tipoParametro == 'Activo' || tipoParametro == 'Serie') {
+                    $("#fechaIni").prop("disabled", true);
+                    $("#fechaIni").val("");
+                    $("#fechaFin").prop("disabled", true);
+                    $("#fechaFin").val("");
+
+                    $("#mesParametro").show();
+                    $("#labelMes").show();
+                }
+            });
+
+            $("select#tipoParametro").change(function () {
+                var tipoParametro = document.getElementById('tipoParametro').value;
+
+                if (tipoParametro == 'Caso externo') {
+                    $("#fechaIni").prop("disabled", true);
+                    $("#fechaIni").val("");
+                    $("#fechaFin").prop("disabled", true);
+                    $("#fechaFin").val("");
+
+                    $("#mesParametro").hide();
+                    $("#labelMes").hide();
+                }
+            });
+
+            $("#BuscarElTiquete").click(function () {
+                var Patron = $("#valorABuscar").val();
+                var tipoParametro = document.getElementById('tipoParametro').value;
+                var cliente = document.getElementById('select-cliente').value;
+                var mesParametro = document.getElementById('mesParametro').value;
+                var fecha1 = $('#fechaIni').val();
+                var fechaIniFormateada = fecha1;
+                var fecha2 = $('#fechaFin').val();
+                var fechaFinFormateada = fecha2;
+
+
+                $("#TablaDeTiquetes tbody tr").remove();
+
+                if (tipoParametro == 'Serie' || tipoParametro == 'Activo') {
+
+                    if (tipoParametro !== 'Seleccione' && mesParametro !== 'Seleccione' && Patron !== '') {
+                        $.ajax({
+                            url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                            type: "POST",
+                            data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: mesParametro, fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal.close();
+                                var html = "";
+                                for (i = 0; i < result.length; i++) {
+
+
+                                    html = '<tr>' +
+                                        '<td>' + result[i].Id + '</td>' +
+                                        '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                        '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                        '<td>' + result[i].Cola + '</td>' +
+                                        '<td>' + result[i].Estado + '</td>' +
+                                        '<tr>';
+                                    $("#TablaDeTiquetes tbody").append(html);
+                                }
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    } else {
+                        Swal.fire({
+                            type: 'error',
+                            title: 'VERIFIQUE',
+                            text: 'DEBE SELECCIONAR UN TIPO, UN VALOR EN EL CAMPO Y UN MES'
+                        })
+                    }
+
+                } else {
+
+                    if (tipoParametro == 'Tiquete' && fecha1 != '' && fecha2 != '') {
+                        if (tipoParametro != 'Seleccione') {
+                            $.ajax({
+                                url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                    for (i = 0; i < result.length; i++) {
+
+
+                                        html = '<tr>' +
+                                            '<td>' + result[i].Id + '</td>' +
+                                            '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                            '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                            '<td>' + result[i].Cola + '</td>' +
+                                            '<td>' + result[i].Estado + '</td>' +
+                                            '<tr>';
+                                        $("#TablaDeTiquetes tbody").append(html);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO E INGRESAR UN VALOR EN EL CAMPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Tiquete' && fecha1 == '' && fecha2 == '') {
+                        if (tipoParametro != 'Seleccione') {
+
+                            $.ajax({
+                                url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                    for (i = 0; i < result.length; i++) {
+
+
+                                        html = '<tr>' +
+                                            '<td>' + result[i].Id + '</td>' +
+                                            '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                            '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                            '<td>' + result[i].Cola + '</td>' +
+                                            '<td>' + result[i].Estado + '</td>' +
+                                            '<tr>';
+                                        $("#TablaDeTiquetes tbody").append(html);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Caso externo') {
+                        if (tipoParametro !== 'Seleccione' && Patron !== '') {
+                            $.ajax({
+                                url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                    for (i = 0; i < result.length; i++) {
+
+
+                                        html = '<tr>' +
+                                            '<td>' + result[i].Id + '</td>' +
+                                            '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                            '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                            '<td>' + result[i].Cola + '</td>' +
+                                            '<td>' + result[i].Estado + '</td>' +
+                                            '<tr>';
+                                        $("#TablaDeTiquetes tbody").append(html);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                        else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE INGRESAR UN VALOR EN EL CAMPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Cliente') {
+                        if (tipoParametro != 'Seleccione' && cliente != 'Seleccione' && fecha1 != "" && fecha2 != "") {
+                            $.ajax({
+                                url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: cliente, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                    for (i = 0; i < result.length; i++) {
+
+
+                                        html = '<tr>' +
+                                            '<td>' + result[i].Id + '</td>' +
+                                            '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                            '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                            '<td>' + result[i].Cola + '</td>' +
+                                            '<td>' + result[i].Estado + '</td>' +
+                                            '<tr>';
+                                        $("#TablaDeTiquetes tbody").append(html);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO, CLIENTE Y AMBAS FECHAS'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Linea de Conectividad') {
+                        if (tipoParametro != 'Seleccione' && Patron != '' && fecha1 != '' && fecha2 != '') {
+                            $.ajax({
+                                url: '@Url.Action("BusquedaGeneralDeTiquetes", "Tiquetes")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                    for (i = 0; i < result.length; i++) {
+
+
+                                        html = '<tr>' +
+                                            '<td>' + result[i].Id + '</td>' +
+                                            '<td>' + result[i].NumeroDeCaso + '</td>' +
+                                            '<td>' + result[i].NombreDeEmpresa + '</td>' +
+                                            '<td>' + result[i].Cola + '</td>' +
+                                            '<td>' + result[i].Estado + '</td>' +
+                                            '<tr>';
+                                        $("#TablaDeTiquetes tbody").append(html);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO, INGRESAR UN VALOR Y AMBAS FECHAS'
+                            })
+                        }
+                    }
+
+                }
+
+            });
+
+            function BuscarExcelBuscadorGeneral() {
+                var Id = "1";
+                var Patron = $("#valorABuscar").val();
+                var tipoParametro = document.getElementById('tipoParametro').value;
+                var cliente = document.getElementById('select-cliente').value;
+                var mesParametro = document.getElementById('mesParametro').value;
+                var fecha1 = $('#fechaIni').val();
+                var fechaIniFormateada = fecha1;
+                var fecha2 = $('#fechaFin').val();
+                var fechaFinFormateada = fecha2;
+
+                if (tipoParametro == 'Serie' || tipoParametro == 'Activo') {
+
+                    if (tipoParametro !== 'Seleccione' && mesParametro !== 'Seleccione' && Patron !== '') {
+                        $.ajax({
+                            url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                            type: "POST",
+                            data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: mesParametro, fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                if (result.NombreDeEmpresa == "") {
+                                    swal({
+                                        title: 'DATOS NO ENCONTRADOS',
+                                        type: 'info',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    })
+                                } else {
+                                    swal.close();
+                                    $("#dvjson").excelexportjs({
+                                        containerid: "dvjson",
+                                        datatype: 'json',
+                                        dataset: result,
+                                        columns: getColumns(result)
+                                    });
+
+                                }
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    } else {
+                        Swal.fire({
+                            type: 'error',
+                            title: 'VERIFIQUE',
+                            text: 'DEBE SELECCIONAR UN TIPO, UN VALOR EN EL CAMPO Y UN MES'
+                        })
+                    }
+
+                } else {
+
+                    if (tipoParametro == 'Tiquete' && fecha1 != '' && fecha2 != '') {
+                        if (tipoParametro != 'Seleccione') {
+                            $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    if (result.NombreDeEmpresa == "") {
+                                        swal({
+                                            title: 'DATOS NO ENCONTRADOS',
+                                            type: 'info',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        })
+                                    } else {
+                                        swal.close();
+                                        $("#dvjson").excelexportjs({
+                                            containerid: "dvjson",
+                                            datatype: 'json',
+                                            dataset: result,
+                                            columns: getColumns(result)
+                                        });
+
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO E INGRESAR UN VALOR EN EL CAMPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Tiquete' && fecha1 == '' && fecha2 == '') {
+                        if (tipoParametro != 'Seleccione') {
+
+                            $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    if (result.NombreDeEmpresa == "") {
+                                        swal({
+                                            title: 'DATOS NO ENCONTRADOS',
+                                            type: 'info',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        })
+                                    } else {
+                                        swal.close();
+                                        $("#dvjson").excelexportjs({
+                                            containerid: "dvjson",
+                                            datatype: 'json',
+                                            dataset: result,
+                                            columns: getColumns(result)
+                                        });
+
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Caso externo') {
+                        if (tipoParametro !== 'Seleccione' && Patron !== '') {
+                            $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: '2020-08-01', fechaFinal: '2020-08-01' },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    if (result.NombreDeEmpresa == "") {
+                                        swal({
+                                            title: 'DATOS NO ENCONTRADOS',
+                                            type: 'info',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        })
+                                    } else {
+                                        swal.close();
+                                        $("#dvjson").excelexportjs({
+                                            containerid: "dvjson",
+                                            datatype: 'json',
+                                            dataset: result,
+                                            columns: getColumns(result)
+                                        });
+
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                        else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE INGRESAR UN VALOR EN EL CAMPO'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Cliente') {
+                        if (tipoParametro != 'Seleccione' && cliente != 'Seleccione' && fecha1 != "" && fecha2 != "") {
+                            $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: cliente, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    if (result.NombreDeEmpresa == "") {
+                                        swal({
+                                            title: 'DATOS NO ENCONTRADOS',
+                                            type: 'info',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        })
+                                    } else {
+                                        swal.close();
+                                        $("#dvjson").excelexportjs({
+                                            containerid: "dvjson",
+                                            datatype: 'json',
+                                            dataset: result,
+                                            columns: getColumns(result)
+                                        });
+
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO, CLIENTE Y AMBAS FECHAS'
+                            })
+                        }
+                    }
+
+                    if (tipoParametro == 'Linea de Conectividad') {
+                        if (tipoParametro != 'Seleccione' && Patron != '' && fecha1 != '' && fecha2 != '') {
+                            $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesBuscadorGeneral", "Excel")',
+                                type: "POST",
+                                data: { tipoParametro: tipoParametro, valorABuscar: Patron, mes: '0', fechaInicio: fechaIniFormateada, fechaFinal: fechaFinFormateada },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    if (result.NombreDeEmpresa == "") {
+                                        swal({
+                                            title: 'DATOS NO ENCONTRADOS',
+                                            type: 'info',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        })
+                                    } else {
+                                        swal.close();
+                                        $("#dvjson").excelexportjs({
+                                            containerid: "dvjson",
+                                            datatype: 'json',
+                                            dataset: result,
+                                            columns: getColumns(result)
+                                        });
+
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                type: 'error',
+                                title: 'VERIFIQUE',
+                                text: 'DEBE SELECCIONAR UN TIPO, INGRESAR UN VALOR Y AMBAS FECHAS'
+                            })
+                        }
+                    }
+
+                }
+
+            }
+
+
+            $(document).ready(function () {
+                $('#fecha1').datetimepicker({
+                    format: 'MM/DD/YYYY'
+                });
+                $('#fecha2').datetimepicker({
+                    useCurrent: false, //Important! See issue #1075
+                    format: 'MM/DD/YYYY'
+                });
+                $("#fecha1").on("dp.change", function (e) {
+                    $('#fecha2').data("DateTimePicker").minDate(e.date);
+                });
+                $("#fecha2").on("dp.change", function (e) {
+                    $('#fecha1').data("DateTimePicker").maxDate(e.date);
+                });
+                $("#datetimepicker").on("dp.change", function (e) {
+                    $('#fecha1').data("DateTimePicker").maxDate(e.date);
+                });
+                $("#fecha2").on("dp.change", function (e) {
+                    $('#fecha1').data("DateTimePicker").maxDate(e.date);
+                });
+
+                $('#TablaDeTiquetes tbody').on('click', 'tr', function () {
+                    if ($(this).hasClass('selected')) {
+                        $(this).removeClass('selected');
+                        var btnDetalles = document.getElementById('btnDetallesTiqueteBuscado');
+
+                        btnDetalles.innerHTML = "DETALLES";
+
+                        btnDetalles.classList.add("active");
+                    }
+                    else {
+                        $(this).addClass('selected');
+                        var idLinea = $(this).find('td:nth-child(1)').html();
+                        var id = idLinea.replace(/ /g, "");
+
+                        var btnDetalles = document.getElementById('btnDetallesTiqueteBuscado');
+
+                        var hrefDetalles = "/Tiquetes/Detalles?id=" + id;
+                        btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+
+                        btnDetalles.classList.remove("active");
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("VerTodosLosClientesBuscador", "Clientes")',
+                    type: "POST",
+                    dataType: 'json',
+                    success: function (response) {
+                        var $select = $('#select-cliente');
+                        $.each(response, function (i, value) {
+                            $("#select-cliente").append("<option value=" + value.NombreCliente + ">" + value.NombreCliente + "</option>");
+                        });
+                    }
+                });
+
+            });
+
+    </script>
+    <script>
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se cargue haga esto
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").toggleClass("toggled");
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#BuscadorGeneral').hide();
+            $('.modal-backdrop').hide();
+        });
+    </script>
+
+
+    @* INICIA LÓGICA DE LA BUSQUEDA DE EQUIPOS *@
+
+    <script>
+            $("#cerrarModal").click(function () {
+                $("#TablaDeEquipos tbody tr").remove();
+            });
+
+
+            $("#BuscarElEquipo").click(function () {
+                var Activo = $("#activoABuscar").val();
+                var Serie = $("#serieABuscar").val();
+                var tipoParametro = document.getElementById('tipoEquipo').value;
+                var lugar = document.getElementById('ListaLugares').value;
+                var nombreEquipo = document.getElementById('NomEquipoABuscar').value;
+
+
+                $("#TablaDeEquipos tbody tr").remove();
+
+
+                if (tipoParametro !== 'Seleccione' && Activo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                        type: "POST",
+                        data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                } else {
+                    if (tipoParametro == 'Seleccione' && Activo !== '') {
+                        $.ajax({
+                            url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                            type: "POST",
+                            data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal.close();
+                                var html = "";
+                                for (i = 0; i < result.length; i++) {
+
+
+
+
+                                    html = '<tr>' +
+                                        '<td>' + result[i].PROYECTO + '</td>' +
+                                        '<td>' + result[i].EDIFICIO + '</td>' +
+                                        '<td>' + result[i].PISO + '</td>' +
+                                        '<td>' + result[i].SALA + '</td>' +
+                                        '<td>' + result[i].RACK + '</td>' +
+                                        '<td>' + result[i].TIPO + '</td>' +
+                                        '<td>' + result[i].MARCA + '</td>' +
+                                        '<td>' + result[i].FAMILIA + '</td>' +
+                                        '<td>' + result[i].MODELO + '</td>' +
+                                        '<td>' + result[i].NOMBRE + '</td>' +
+                                        '<td>' + result[i].IP_INTERNA + '</td>' +
+                                        '<td>' + result[i].SERIE + '</td>' +
+                                        '<td>' + result[i].ACTIVO + '</td>' +
+                                        '<td>' + result[i].MONITOREABLE + '</td>' +
+                                        '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                        '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                        '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                        '<td>' + result[i].NUMEROACTA + '</td>' +
+                                        '<tr>';
+                                    $("#TablaDeEquipos tbody").append(html);
+
+                                    var NewData = [{
+                                        "0": result[i].PROYECTO,
+                                        "1": result[i].EDIFICIO,
+                                        "2": result[i].PISO,
+                                        "3": result[i].SALA,
+                                        "4": result[i].RACK,
+                                        "5": result[i].TIPO,
+                                        "6": result[i].MARCA,
+                                        "7": result[i].FAMILIA,
+                                        "8": result[i].MODELO,
+                                        "9": result[i].NOMBRE,
+                                        "10": result[i].IP_INTERNA,
+                                        "11": result[i].SERIE,
+                                        "12": result[i].ACTIVO,
+                                        "13": result[i].MONITOREABLE,
+                                        "14": result[i].FECHAENTREGA,
+                                        "15": result[i].UNIDADPROGRAMATICA,
+                                        "16": result[i].ORDENSERVICIO,
+                                        "17": result[i].NUMEROACTA
+                                    }];
+
+                                    $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                                }
+                                //$("#dvjson").excelexportjs({
+                                //    containerid: "dvjson",
+                                //    datatype: 'json',
+                                //    dataset: result,
+                                //    columns: getColumns(result)
+                                //});
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+
+                    }
+                }
+                if (tipoParametro !== 'Seleccione' && Serie !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                        type: "POST",
+                        data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+
+                                html = '<tr>' +
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                } else {
+                    if (Serie !== '') {
+
+                        $.ajax({
+                            url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                            type: "POST",
+                            data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal.close();
+                                var html = "";
+                                for (i = 0; i < result.length; i++) {
+
+
+
+
+                                    html = '<tr>' +
+                                        '<td>' + result[i].PROYECTO + '</td>' +
+                                        '<td>' + result[i].EDIFICIO + '</td>' +
+                                        '<td>' + result[i].PISO + '</td>' +
+                                        '<td>' + result[i].SALA + '</td>' +
+                                        '<td>' + result[i].RACK + '</td>' +
+                                        '<td>' + result[i].TIPO + '</td>' +
+                                        '<td>' + result[i].MARCA + '</td>' +
+                                        '<td>' + result[i].FAMILIA + '</td>' +
+                                        '<td>' + result[i].MODELO + '</td>' +
+                                        '<td>' + result[i].NOMBRE + '</td>' +
+                                        '<td>' + result[i].IP_INTERNA + '</td>' +
+                                        '<td>' + result[i].SERIE + '</td>' +
+                                        '<td>' + result[i].ACTIVO + '</td>' +
+                                        '<td>' + result[i].MONITOREABLE + '</td>' +
+                                        '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                        '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                        '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                        '<td>' + result[i].NUMEROACTA + '</td>' +
+                                        '<tr>';
+                                    $("#TablaDeEquipos tbody").append(html);
+
+                                    var NewData = [{
+                                        "0": result[i].PROYECTO,
+                                        "1": result[i].EDIFICIO,
+                                        "2": result[i].PISO,
+                                        "3": result[i].SALA,
+                                        "4": result[i].RACK,
+                                        "5": result[i].TIPO,
+                                        "6": result[i].MARCA,
+                                        "7": result[i].FAMILIA,
+                                        "8": result[i].MODELO,
+                                        "9": result[i].NOMBRE,
+                                        "10": result[i].IP_INTERNA,
+                                        "11": result[i].SERIE,
+                                        "12": result[i].ACTIVO,
+                                        "13": result[i].MONITOREABLE,
+                                        "14": result[i].FECHAENTREGA,
+                                        "15": result[i].UNIDADPROGRAMATICA,
+                                        "16": result[i].ORDENSERVICIO,
+                                        "17": result[i].NUMEROACTA
+                                    }];
+
+                                    $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                                }
+                                //$("#dvjson").excelexportjs({
+                                //    containerid: "dvjson",
+                                //    datatype: 'json',
+                                //    dataset: result,
+                                //    columns: getColumns(result)
+                                //});
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    }
+                }
+                //************************************************************
+                if (lugar !== 'Seleccione Lugar' && tipoParametro !== 'Seleccione') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                        type: "POST",
+                        data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie, Lugar: lugar },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+
+
+                                html = '<tr>' +
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                } else {
+                    if (lugar !== 'Seleccione Lugar' && tipoParametro == 'Seleccione') {
+                        $.ajax({
+                            url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                            type: "POST",
+                            data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie, Lugar: lugar },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal.close();
+                                var html = "";
+                                for (i = 0; i < result.length; i++) {
+
+
+
+
+                                    html = '<tr>' +
+                                        '<td>' + result[i].PROYECTO + '</td>' +
+                                        '<td>' + result[i].EDIFICIO + '</td>' +
+                                        '<td>' + result[i].PISO + '</td>' +
+                                        '<td>' + result[i].SALA + '</td>' +
+                                        '<td>' + result[i].RACK + '</td>' +
+                                        '<td>' + result[i].TIPO + '</td>' +
+                                        '<td>' + result[i].MARCA + '</td>' +
+                                        '<td>' + result[i].FAMILIA + '</td>' +
+                                        '<td>' + result[i].MODELO + '</td>' +
+                                        '<td>' + result[i].NOMBRE + '</td>' +
+                                        '<td>' + result[i].IP_INTERNA + '</td>' +
+                                        '<td>' + result[i].SERIE + '</td>' +
+                                        '<td>' + result[i].ACTIVO + '</td>' +
+                                        '<td>' + result[i].MONITOREABLE + '</td>' +
+                                        '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                        '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                        '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                        '<td>' + result[i].NUMEROACTA + '</td>' +
+                                        '<tr>';
+                                    $("#TablaDeEquipos tbody").append(html);
+
+                                    var NewData = [{
+                                        "0": result[i].PROYECTO,
+                                        "1": result[i].EDIFICIO,
+                                        "2": result[i].PISO,
+                                        "3": result[i].SALA,
+                                        "4": result[i].RACK,
+                                        "5": result[i].TIPO,
+                                        "6": result[i].MARCA,
+                                        "7": result[i].FAMILIA,
+                                        "8": result[i].MODELO,
+                                        "9": result[i].NOMBRE,
+                                        "10": result[i].IP_INTERNA,
+                                        "11": result[i].SERIE,
+                                        "12": result[i].ACTIVO,
+                                        "13": result[i].MONITOREABLE,
+                                        "14": result[i].FECHAENTREGA,
+                                        "15": result[i].UNIDADPROGRAMATICA,
+                                        "16": result[i].ORDENSERVICIO,
+                                        "17": result[i].NUMEROACTA
+                                    }];
+
+                                    $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                                }
+
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    }
+                }
+                //**************************************************************
+                if (tipoParametro !== 'Seleccione' && nombreEquipo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                        type: "POST",
+                        data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie, nombreEquipo: nombreEquipo },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+
+
+                                html = '<tr>' +
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                } else {
+                    if (nombreEquipo !== '') {
+                        $.ajax({
+                            url: '@Url.Action("BusquedaDeEquipos", "Equipos")',
+                            type: "POST",
+                            data: { tipoEquipo: tipoParametro, Activo: Activo, Serie: Serie, nombreEquipo: nombreEquipo },
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal.close();
+                                var html = "";
+                                for (i = 0; i < result.length; i++) {
+
+
+
+
+                                    html = '<tr>' +
+                                        '<td>' + result[i].PROYECTO + '</td>' +
+                                        '<td>' + result[i].EDIFICIO + '</td>' +
+                                        '<td>' + result[i].PISO + '</td>' +
+                                        '<td>' + result[i].SALA + '</td>' +
+                                        '<td>' + result[i].RACK + '</td>' +
+                                        '<td>' + result[i].TIPO + '</td>' +
+                                        '<td>' + result[i].MARCA + '</td>' +
+                                        '<td>' + result[i].FAMILIA + '</td>' +
+                                        '<td>' + result[i].MODELO + '</td>' +
+                                        '<td>' + result[i].NOMBRE + '</td>' +
+                                        '<td>' + result[i].IP_INTERNA + '</td>' +
+                                        '<td>' + result[i].SERIE + '</td>' +
+                                        '<td>' + result[i].ACTIVO + '</td>' +
+                                        '<td>' + result[i].MONITOREABLE + '</td>' +
+                                        '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                        '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                        '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                        '<td>' + result[i].NUMEROACTA + '</td>' +
+                                        '<tr>';
+                                    $("#TablaDeEquipos tbody").append(html);
+
+                                    var NewData = [{
+                                        "0": result[i].PROYECTO,
+                                        "1": result[i].EDIFICIO,
+                                        "2": result[i].PISO,
+                                        "3": result[i].SALA,
+                                        "4": result[i].RACK,
+                                        "5": result[i].TIPO,
+                                        "6": result[i].MARCA,
+                                        "7": result[i].FAMILIA,
+                                        "8": result[i].MODELO,
+                                        "9": result[i].NOMBRE,
+                                        "10": result[i].IP_INTERNA,
+                                        "11": result[i].SERIE,
+                                        "12": result[i].ACTIVO,
+                                        "13": result[i].MONITOREABLE,
+                                        "14": result[i].FECHAENTREGA,
+                                        "15": result[i].UNIDADPROGRAMATICA,
+                                        "16": result[i].ORDENSERVICIO,
+                                        "17": result[i].NUMEROACTA
+                                    }];
+
+                                    $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                                }
+
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    }
+                }
+
+            });
+
+
+    </script>
+    <script>
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se cargue haga esto
+            $("#menu-toggle").click(function (e) {
+                e.preventDefault();
+                $("#wrapper").toggleClass("toggled");
+            });
+
+
+        });
+
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#BuscadorInventario').hide();
+            ObtenerLugares();
+            $('.modal-backdrop').hide();
+        });
+    </script>
+    @* FIN LÓGICA DE LA BUSQUEDA DE EQUIPOS *@
+    <script>
+
+            function ObtenerLugares() {
+                $("#ListaLugares").empty();
+                $.ajax({
+                    url: '@Url.Action("ConsultarLugares", "Home")',
+                    type: "POST",
+                    success: function (result) {
+                        //esto va a ser cuando se ejecuto correctamente
+
+                        for (i = 0; i < result.length; i++) {
+                            $('#ListaLugares').append('<option value="' + result[i].EDIFICIO + '">' + result[i].EDIFICIO + '</option>');
+                        }
+
+                    },
+                    error: function (result) {
+                        //hay error
+                        Swal.fire({
+                            type: 'error',
+                            title: 'OOPS...',
+                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                        })
+                        console.log(result);
+                        return false;
+                    }
+                });
+            };
+
+    </script>
+    <script>
+
+    function ObtenerConsolidado() {
+
+          $.ajax({
+                        url: '@Url.Action("ObtenerConsolidado", "Equipos")',
+                        type: "POST",
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS, ESTE PROCESO PUEDE TARDAR UN POCO!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+
+                                  html = '<tr>' +
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+
+                            }
+
+                            createXLSXTable();
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+            };
+
+    </script>
+
+    <script>
+
+    function MostrarNotasInternas(){
+
+          $.ajax({
+                        url: '@Url.Action("VerTodasNotificacion", "Tiquetes")',
+                        type: "POST",
+
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+
+                                  html = '<tr>' +
+                                    '<td>' + result[i].IdTiquete + '</td>' +
+                                    '<td>' + result[i].NombreUsuario + '</td>' +
+                                    '<td>' + result[i].Detalle + '</td>' +
+                                    '<td>' + result[i].FechaDe_Registro + '</td>' +
+
+                                    '<tr>';
+
+                                 $("#TablaDeNotas tbody").append(html);
+
+                                var NewData = [{
+                                    "0": result[i].IdTiquete,
+                                    "1": result[i].NombreUsuario,
+                                    "2": result[i].Detalle,
+                                    "3": result[i].FechaDe_Registro
+
+                                }];
+
+                                $('#TablaDeNotas').dataTable().fnAddData(NewData);
+
+
+                            }
+
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+            };
+
+
+
+    </script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#TablaDeEquipos').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ],
+                language: {
+                    search: "Buscar:",
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en la tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ reigstros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(Filtrando un total de _MAX_ registros)",
+                    paginate: {
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                    },
+
+                    responsive: "true",
+
+                }
+            });
+        });
+    </script>
+
+    <script type="text/javascript" src="https://unpkg.com/xlsx/dist/shim.min.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/blob.js@1.0.1/Blob.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/file-saver@1.3.3/FileSaver.js"></script>
+
+    <script>
+
+        function createXLSXTable() {
+            var currentTime = new Date();
+            var dd = String(currentTime.getDate()).padStart(2, '0');
+            var mm = String(currentTime.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = currentTime.getFullYear();
+
+            currentTime = dd + '-' + mm + '-' + yyyy;
+
+            var fileType = "xlsx";
+
+            var table = document.getElementById('TablaDeEquipos');
+            var wb = XLSX.utils.table_to_book(table, { sheet: "Hoja 1" });
+            return XLSX.writeFile(wb, null || ('Consolidado' + ' ' + currentTime + '.' + (fileType.value || 'xlsx')));
+
+        }
+    </script>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#TablaDeNotas').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ],
+                language: {
+                    search: "Buscar:",
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en la tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ reigstros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(Filtrando un total de _MAX_ registros)",
+                    paginate: {
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                    },
+
+                    responsive: "true",
+
+                }
+            });
+        });
+    </script>
+</body>
+</html>

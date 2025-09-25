@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3ED8C8A6-B119-4E59-BC94-D92824AE25ED}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ProyectoMesaDeServicioV2.Models</RootNamespace>
+    <AssemblyName>ProyectoMesaDeServicioV2.Models</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdjuntoObservacion.cs" />
+    <Compile Include="AdjuntosCliente.cs" />
+    <Compile Include="AdjuntosComercial.cs" />
+    <Compile Include="AdjuntosDelTiquete.cs" />
+    <Compile Include="AgendaDelTecnico.cs" />
+    <Compile Include="AgendaDinamica.cs" />
+    <Compile Include="AgendaTecnicos.cs" />
+    <Compile Include="CentroDeCostos.cs" />
+    <Compile Include="Cliente.cs" />
+    <Compile Include="ColasAsociadasASolicitud.cs" />
+    <Compile Include="Contactenos.cs" />
+    <Compile Include="Contactos.cs" />
+    <Compile Include="Contrato.cs" />
+    <Compile Include="Cola.cs" />
+    <Compile Include="EdificiosSICOI.cs" />
+    <Compile Include="Email.cs" />
+    <Compile Include="Equipo.cs" />
+    <Compile Include="EstadoDeBitacoraEquipo.cs" />
+    <Compile Include="EstadoDeContactenos.cs" />
+    <Compile Include="EstadoDeLaAgenda.cs" />
+    <Compile Include="EstadoDeLaAsignacion.cs" />
+    <Compile Include="EstadoDelInforme.cs" />
+    <Compile Include="EstadoDelInventarioEquipo.cs" />
+    <Compile Include="EstadoDelTecnico.cs" />
+    <Compile Include="EstadoDelTiquete.cs" />
+    <Compile Include="EstadoDelUsuario.cs" />
+    <Compile Include="EstadoDeSolicitud.cs" />
+    <Compile Include="EstadoDeTiempoEjecucion.cs" />
+    <Compile Include="Estados.cs" />
+    <Compile Include="EstadosDelEquipoEdus.cs" />
+    <Compile Include="EstadosDelReemplazo.cs" />
+    <Compile Include="EstadosGenerales.cs" />
+    <Compile Include="FotosInforme.cs" />
+    <Compile Include="HistorialDeTiquete.cs" />
+    <Compile Include="HistorialTiquetesFSE.cs" />
+    <Compile Include="Historial\Acciones.cs" />
+    <Compile Include="Historial\HistorialDeSesiones.cs" />
+    <Compile Include="Historial\HistoricoDelTiquete.cs" />
+    <Compile Include="Historial\HistoricoVista.cs" />
+    <Compile Include="Historial\Tablas.cs" />
+    <Compile Include="InformeDelTecnico.cs" />
+    <Compile Include="InventarioDelEquipo.cs" />
+    <Compile Include="Inventario\BitacoraEquipo.cs" />
+    <Compile Include="Inventario\Equipos_Solicitados.cs" />
+    <Compile Include="Inventario\Familias.cs" />
+    <Compile Include="Inventario\InventarioSugerido.cs" />
+    <Compile Include="Inventario\Marcas.cs" />
+    <Compile Include="Inventario\Modelos.cs" />
+    <Compile Include="Inventario\InventarioEdus.cs" />
+    <Compile Include="Inventario\InventarioEdusVistaApi.cs" />
+    <Compile Include="Inventario\Tipos.cs" />
+    <Compile Include="Inventario\TiposDeAccionBitacora.cs" />
+    <Compile Include="MatrizDeAsignaciones\MatrizDeAsignaciones.cs" />
+    <Compile Include="Models_Estadisticas\CantidadDeTiquetesPorCliente.cs" />
+    <Compile Include="Models_Estadisticas\TiempoTranscurridoAlRegistrar.cs" />
+    <Compile Include="Models_Estadisticas\TiquetesPorTipoDePeticion.cs" />
+    <Compile Include="Models_TiquetesTerminados\TiquetesTerminados.cs" />
+    <Compile Include="NotificacionApp.cs" />
+    <Compile Include="NotificacionTiquete.cs" />
+    <Compile Include="ObservacionesDelTecnico.cs" />
+    <Compile Include="PisosSICOI.cs" />
+    <Compile Include="Proyecto.cs" />
+    <Compile Include="Inventario\ReemplazoEquipo.cs" />
+    <Compile Include="ProyectosSICOI.cs" />
+    <Compile Include="ReporteGeneralTiquete.cs" />
+    <Compile Include="Reporteria\Reporte_Kilometraje.cs" />
+    <Compile Include="Reporte_Encuesta.cs" />
+    <Compile Include="Reporte_Historial.cs" />
+    <Compile Include="Reporte_Mensual.cs" />
+    <Compile Include="Reporte_Productividad.cs" />
+    <Compile Include="Reporte_Seguimiento.cs" />
+    <Compile Include="Reporte_Tiquete.cs" />
+    <Compile Include="Roles.cs" />
+    <Compile Include="Servicio.cs" />
+    <Compile Include="ServiciosPreventa.cs" />
+    <Compile Include="Solicitud.cs" />
+    <Compile Include="SolicitudGeneral.cs" />
+    <Compile Include="Solicitud_Cliente.cs" />
+    <Compile Include="Solicitud_Preventa.cs" />
+    <Compile Include="Spaces.cs" />
+    <Compile Include="SubTiquetes\AsignacionDelSubtiquete.cs" />
+    <Compile Include="SubTiquetes\EstadoDelSubTiquete.cs" />
+    <Compile Include="SubTiquetes\ServiciosParaSubTiquetes.cs" />
+    <Compile Include="SubTiquetes\SubTiquete.cs" />
+    <Compile Include="Sucursales.cs" />
+    <Compile Include="Tecnico.cs" />
+    <Compile Include="TecnicoTiquete.cs" />
+    <Compile Include="TelefonosDeClientes.cs" />
+    <Compile Include="TiemposDeTraslado.cs" />
+    <Compile Include="TiemposEjecucion.cs" />
+    <Compile Include="TipoDeServicioSolicitud.cs" />
+    <Compile Include="Tiquete_CCSS.cs" />
+    <Compile Include="Tiquete.cs" />
+    <Compile Include="Token.cs" />
+    <Compile Include="Ubicacion.cs" />
+    <Compile Include="Usuarios.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UsuariosExternos.cs" />
+    <Compile Include="Zonas\LugarDeAtencion.cs" />
+    <Compile Include="Zonas\LugarGeografico.cs" />
+    <Compile Include="Zonas\Zonas.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

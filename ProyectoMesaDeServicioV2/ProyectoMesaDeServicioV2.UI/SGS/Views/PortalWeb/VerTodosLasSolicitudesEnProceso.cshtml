@@ -1,0 +1,216 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquetePortal>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    /**/
+
+    ViewBag.Title = "VerTodosLosTiquetesDelPortal";
+
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+
+    <h2>SOLICITUDES</h2>
+
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">DETALLES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnNotas">NOTAS</li>
+    </ol>
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+
+            <thead class="thead">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeTiquete)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeTiquete)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titulo)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaRegistro)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Estado)
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeTiquete)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+    <div id="dvjson"></div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script type="">
+         $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+            $('#tablaACambiar tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+
+
+                    btnDetalles.innerHTML = "DETALLES";
+                    btnNotas.innerHTML = "NOTAS";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(1)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'ConsultarDetallesSolicitudInterna?id='+id+'';
+                    var hrefNotas = 'VerNotasClienteDelTiquete?id=' + id + '';
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> VER DETALLES </a>";
+                    btnNotas.innerHTML = "<a href='" + hrefNotas + "'> AGREGAR NOTAS </a>";
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                }
+            });
+            $('.js-example-basic-single').select2();
+        });
+
+    </script>
+}

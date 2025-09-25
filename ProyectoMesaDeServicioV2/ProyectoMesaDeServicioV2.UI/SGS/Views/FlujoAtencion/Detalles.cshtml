@@ -1,0 +1,240 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
+
+
+@{
+    ViewBag.Title = "Detalles";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>DETALLES DEL TIQUETE #@Html.DisplayFor(model => model.Id)</h2>
+   
+    <hr />
+    <div class="row well well-lg">
+
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.NumeroDeCaso):</h5>
+            @Html.DisplayFor(model => model.NumeroDeCaso)
+        </div>
+
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.NombreDeEmpresa):</h5>
+            @Html.DisplayFor(model => model.NombreDeEmpresa)
+
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.NombreDelCliente):</h5>
+           
+            @Html.DisplayFor(model => model.NombreDelCliente)
+
+            @Html.DisplayFor(model => model.ApellidoDelCliente)
+
+        </div>
+
+    </div>
+
+    <div class="row well well-lg">
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.NumeroDeContrato):</h5>
+
+            @Html.DisplayFor(model => model.NumeroDeContrato)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.CanalDeRecepcion):</h5>
+            @Html.DisplayFor(model => model.CanalDeRecepcion)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.CorreoElectronico):</h5>
+
+            @Html.DisplayFor(model => model.CorreoElectronico)
+
+        </div>
+
+    </div>
+
+    <div class="row well well-lg">
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.TelefonoEmpresa):</h5>
+            @Html.DisplayFor(model => model.TelefonoEmpresa)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.ExtensionEmpresa):</h5>
+            @Html.DisplayFor(model => model.ExtensionEmpresa)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.LugarDeAtencion):</h5>
+            @Html.DisplayFor(model => model.LugarDeAtencion)
+
+        </div>
+
+    </div>
+
+    <div class="row well well-lg">
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.Titulo):</h5>
+            @Html.DisplayFor(model => model.Titulo)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.TipoDePeticion):</h5>
+
+            @Html.DisplayFor(model => model.TipoDePeticion)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.Detalle):</h5>
+            @Html.DisplayFor(model => model.Detalle)
+
+        </div>
+        
+    </div>
+
+    <div class="row well well-lg">
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.TipoDeServicio):</h5>
+            @Html.DisplayFor(model => model.TipoDeServicio)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.FechaDeLlegadaAMesa):</h5>
+            @Html.DisplayFor(model => model.FechaDeLlegadaAMesa)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.FechaRegistro):</h5>
+            @Html.DisplayFor(model => model.FechaRegistro)
+
+        </div>
+
+    </div>
+
+    <div class="row well well-lg">
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.FechaEstimada):</h5>
+            @Html.DisplayFor(model => model.FechaEstimada)
+
+        </div>
+
+        <div class="col-md-4">
+            <h5>@Html.DisplayNameFor(model => model.FechaCierre):</h5>
+            @if (Model.FechaCierre.ToString() == "1/1/1900 00:00:00")
+            {
+                <p style="color:red">NO HA SIDO CERRADO</p>
+            }
+            else
+            {
+               
+
+                @Html.DisplayFor(model => model.FechaCierre)
+
+            }
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.TiempoEstimado):</h5>
+            @Html.DisplayFor(model => model.TiempoEstimado)
+
+        </div>
+
+        
+
+    </div>
+
+    <div class="row well well-lg">
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.DetalleCierre):</h5>
+            @Html.DisplayFor(model => model.DetalleCierre)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.NumeroDeActivo):</h5>
+            @Html.DisplayFor(model => model.NumeroDeActivo)
+
+        </div>
+
+        <div class="col-md-4">
+
+
+            <h5>@Html.DisplayNameFor(model => model.SerieDeEquipo):</h5>
+            @Html.DisplayFor(model => model.SerieDeEquipo)
+
+        </div>
+
+       
+
+    </div>
+
+    <div class="row well well-lg">
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.Marca):</h5>
+            @Html.DisplayFor(model => model.Marca)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5>@Html.DisplayNameFor(model => model.Modelo):</h5>
+            @Html.DisplayFor(model => model.Modelo)
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h5> @Html.DisplayNameFor(model => model.DescripcionEquipo):</h5>
+            @Html.DisplayFor(model => model.DescripcionEquipo)
+
+        </div>
+
+    </div>
+
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

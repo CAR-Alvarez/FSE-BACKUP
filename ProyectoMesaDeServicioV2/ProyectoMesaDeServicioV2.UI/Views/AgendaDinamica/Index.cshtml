@@ -1,0 +1,38 @@
+﻿
+@{
+
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAgendaDinamica.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Vista</title>
+    <style>
+        /* Estilos para hacer el iframe responsive */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%; /* Establece el aspect ratio del iframe (4:3) */
+        }
+
+            .iframe-container iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0; /* Elimina el borde del iframe */
+            }
+    </style>
+</head>
+<body>
+
+    <div class="iframe-container">
+        <iframe src= @Session["Link"].ToString() width="800" height="600"></iframe>
+    </div>
+</body>
+</html>
+

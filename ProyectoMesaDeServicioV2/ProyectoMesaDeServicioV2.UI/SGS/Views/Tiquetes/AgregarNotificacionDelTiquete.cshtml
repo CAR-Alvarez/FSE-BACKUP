@@ -1,0 +1,124 @@
+﻿@model ProyectoMesaDeServicioV2.Models.NotificacionTiquete
+
+@{
+    ViewBag.Title = "AgregarNotificacionDelTiquete";
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>AGREGAR</h2>
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+@using (Html.BeginForm())
+{
+    if (Request.IsAuthenticated)
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>NOTAS INTERNAS</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdTiquete, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.IdTiquete, new { htmlAttributes = new { @class = "form-control", @id = "IDTiquete", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.IdTiquete, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <textarea class="form-control" rows="4" id="DetalleDeNotificacion" required></textarea>
+                @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <a id="Agregar" class="btn btn-success" href="#">AGREGAR</a>
+            </div>
+        </div>
+    </div>
+    }
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $("#Agregar").click(function () {
+
+                var Detalle = $("#DetalleDeNotificacion").val();
+                var IDTiquete = $("#IDTiquete").val();
+                var CorreoUsuario = "@CorreoUsuario";
+
+                swal({
+                    title: 'Agregar Notificación',
+                    text: "¿Estás seguro que deseas agregar notificacion?",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4caf50',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, agregar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: '@Url.Action("AgregarNotificacion", "Tiquetes")',
+                            type: "GET",
+                            data: { Detalle: Detalle, IDTiquete: IDTiquete, CorreoUsuario: CorreoUsuario},
+                            beforeSend: function () {
+                                //mientras carga
+                                swal({
+                                    title: 'Espere un momento por favor!',
+                                    text: 'Se está agregando!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                //esto va a ser cuando se ejecuto correctamente
+                                swal({
+                                    title: 'Se ha agregado',
+                                    text: "Con éxito",
+                                    type: 'success',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                                $("#DetalleDeNotificacion").val("");
+
+
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'Oops...',
+                                    text: 'Ha ocurrido un error!'
+                                })
+                                return false;
+                            }
+                        });
+                    }
+            });
+            });
+        });
+    </script>
+
+}

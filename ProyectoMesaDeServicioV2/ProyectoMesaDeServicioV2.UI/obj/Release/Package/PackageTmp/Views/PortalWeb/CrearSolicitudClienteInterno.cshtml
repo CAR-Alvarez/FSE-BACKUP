@@ -1,0 +1,695 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Solicitud_Preventa
+
+@{
+    /**/
+
+    ViewBag.Title = "CrearSolicitudClienteInterno";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/Checkboxs/pretty-checkbox.min.css" rel="stylesheet" />
+}
+
+
+<style>
+
+    .checkbox .btn,
+    .checkbox-inline .btn {
+        padding-left: 2em;
+        min-width: 7em;
+    }
+
+    .checkbox label,
+    .checkbox-inline label {
+        text-align: left;
+    }
+
+    [type="radio"]:checked,
+[type="radio"]:not(:checked) {
+    position: absolute;
+    left: -9999px;
+}
+[type="radio"]:checked + label,
+[type="radio"]:not(:checked) + la
+[type="radio"]:checked + label:before,
+[type="radio"]:not(:checked) + label:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #b1b1b1;
+    border-radius: 100%;
+    background: #fff;
+}
+[type="radio"]:checked + label:after,
+[type="radio"]:not(:checked) + label:after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: #05008c;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    border-radius: 100%;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+}
+[type="radio"]:not(:checked) + label:after {
+    opacity: 0;
+    -webkit-transform: scale(0);
+    transform: scale(0);
+}
+[type="radio"]:checked + label:after {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+}
+
+</style>
+
+<h2>Solicitud de Comercial</h2>
+
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { name = "form", id = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <hr />
+    <h4>DATOS DEL SOLICITANTE</h4>
+    <hr />
+
+
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @style = "display: none;" } })
+
+        @* PRIMER FILA *@
+        <div class="row">
+
+            <input type="radio" id="rPreventa" value="Preventa" name="radio-group" onclick="checkRadioSolicitudComercial(id)">
+            <label for="rPreventa">PREVENTA</label>
+
+            <input type="radio" id="rImplementacion" value="Implementación" name="radio-group" onclick="checkRadioSolicitudComercial(id)">
+            <label for="rImplementacion">IMPLEMENTACIÓN</label>
+
+        </div>
+
+        <div class="row">
+            <br />
+            <br />
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", @id = "tituloDelTiquete" } })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", @id = "tituloDelTiquete", required = true } })
+                @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TipoPreventa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                @Html.DropDownListFor(model => model.TipoPreventa, (SelectList)ViewBag.miListaDeDepartamentosView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePreventas" })
+                @Html.ValidationMessageFor(model => model.TipoPreventa, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+        <div class="row">
+            <br />
+            <div id="divContrato" style="display: none">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumCompra, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumCompra, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeCompra" } })
+                    @Html.ValidationMessageFor(model => model.NumCompra, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", placeholder = "Busque un contrato" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeContrato, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br />
+                    @Html.Label("   ")
+                    <div class="col-md-10">
+                        <button type="button" class="btn btn-info" onclick="BuscarClientePorContrato()">BUSCAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*<div class="row">
+            <div id="divNumCompra" style="display: none">
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumCompra, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumCompra, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeCompra" } })
+                    @Html.ValidationMessageFor(model => model.NumCompra, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>*@
+
+        <div class="row">
+            <br />
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NumeroDeProyecto, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeCaso" } })
+                @Html.EditorFor(model => model.NumeroDeProyecto, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeCaso", required = true } })
+                @Html.ValidationMessageFor(model => model.NumeroDeProyecto, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa" } })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", required = true } })
+                @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente" } })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row">
+            <br />
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente" } })
+                @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente" } })
+                @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente" } })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.ExtensionEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "ExtensionDelCliente" } })
+                @Html.EditorFor(model => model.ExtensionEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "ExtensionDelCliente" } })
+                @Html.ValidationMessageFor(model => model.ExtensionEmpresa, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row">
+            <br />
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente" } })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NombreConsultor, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelConsultor" } })
+                <label style="color:red">*</label>
+                @Html.DropDownListFor(model => model.NombreConsultor, (SelectList)ViewBag.miListaDeConsultoresView, "SELECCIONE",new { @class = "form-control js-example-basic-single", @id = "NombreDelConsultor"})
+                @Html.ValidationMessageFor(model => model.NombreConsultor, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row">
+            <br />
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.FechaPlaneadaEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                <div class='input-group date' id='FechaDeEmpresa'>
+                    <input id="fechaPlaneadaEmpresa" type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                @Html.ValidationMessageFor(model => model.FechaPlaneadaEmpresa, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.FechaPlaneadaCliente, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                <div class='input-group date' id='FechaDelCliente'>
+                    <input id="fechaPlaneadaCliente" type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                @Html.ValidationMessageFor(model => model.FechaPlaneadaCliente, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <br />
+            <br />
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", @id = "Detalle" } })
+                <label style="color:red">*</label>     <br />
+                <textarea cols="45" htmlattributes="{ class = form-control, id = Detalle, rows = 5 }" id="Detalle" name="Detalle" rows="5"></textarea>
+                @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control", @id = "LugarDeAtencion" } })
+                <label style="color:red">*</label><br />
+                <textarea cols="45" htmlattributes="{ class = form-control, id = LugarDeAtencion, rows = 5 }" id="LugarDeAtencion" name="LugarDeAtencion" rows="5"></textarea>
+                @Html.ValidationMessageFor(model => model.LugarDeAtencion, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+
+        <hr />
+        <h4>SERVICIOS Y TECNOLOGÍAS</h4>
+        <hr />
+        <div class="row">
+            <div class="col-md-5">
+                <div class="well well-sm" id="divLicitacion" style="display: none; width: 400px; background:white">
+                    <label style="text-align:center">TIPO DE SERVICIO</label>
+
+                    @foreach (var p in (IEnumerable<ProyectoMesaDeServicioV2.Models.Solicitud_Preventa>)ViewBag.listaDeLicitaciones)
+                    {
+                        <div class="pretty p-icon p-round p-pulse">
+
+                            <input type="checkbox" id="tipoServicio1" name="tipoServicioLicitacion[]" value="@p.TipoServicio" />
+
+                            <div class="state p-success">
+
+                                <i class="icon mdi mdi-check"></i>
+                                <label>@p.TipoServicio</label>
+
+                            </div>
+                        </div>
+
+                    }
+                </div>
+
+                <div class="well well-sm" id="divCorporativo" style="display: none;width: 400px; background:white">
+                    <label style="text-align:center">TIPO DE SERVICIO</label>
+
+                    @foreach (var p in (IEnumerable<ProyectoMesaDeServicioV2.Models.Solicitud_Preventa>)ViewBag.listaDeCorporativos)
+                    {
+                        <div class="pretty p-icon p-round p-pulse">
+
+                            <input type="checkbox" id="tipoServicio2" name="tipoServicioCorporativo[]" value="@p.TipoServicio" />
+
+                            <div class="state p-success">
+
+                                <i class="icon mdi mdi-check"></i>
+                                <label>@p.TipoServicio</label>
+
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="well well-sm" id="divTecnologias" style="display: none; width: 240px; height:280px; background:white">
+                    <label style="text-align:center">TECNOLOGÍAS</label>
+
+                    @foreach (var p in (IEnumerable<ProyectoMesaDeServicioV2.Models.Solicitud_Preventa>)ViewBag.listaDeTecnologias)
+                    {
+                        <div class="pretty p-icon p-round p-pulse">
+
+                            <input type="checkbox" id="tiposDeTecnologias" name="tiposDeTecnologias[]" value="@p.TipoTecnologia" />
+
+                            <div class="state p-success">
+
+                                <i class="icon mdi mdi-check"></i>
+                                <label>@p.TipoTecnologia</label>
+
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+
+        </div>
+
+
+        @*<div class="row">
+            <div class="col-md-4">
+                <div class="well well-sm">
+                    <label style="text-align:center">TIPO DE SERVICIO</label>
+                    @for (int i = 0; i < Model.Servicios.Count; i++)
+                    {
+                        <div class="checkbox">
+                            <label class="btn btn-default">
+                                @Html.CheckBoxFor(m => Model.Servicios[i].IsChecked)
+                                @Model.Servicios[i].TipoServicio
+                                @Html.HiddenFor(m => Model.Servicios[i].Valor)
+                                @Html.HiddenFor(m => Model.Servicios[i].TipoServicio)
+
+
+                            </label>
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>*@
+
+
+        <div class="form-group">
+            <br />
+            <div class="col-md-4">
+                <a id="Agregar" class="btn btn-success" href="#">GUARDAR</a>
+            </div>
+        </div>
+
+    </div>
+
+    }
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+
+
+        @* SCRIPTS DEL DATETIME PICKER *@
+        <script src="~/Scripts/DateTimePicker/moment.js"></script>
+        <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+
+        @* SCRIPTS DE HUBS *@
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+        <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+        <script src="~/signalr/hubs"></script>
+
+        <script>
+
+        function BuscarClientePorContrato() {
+            var NumeroDeContrato = $("#NumeroDeContrato").val();
+
+               $.ajax({
+                                url: '@Url.Action("ConsultarClientePorContrato", "Tiquetes")',
+                                type: "POST",
+                                data: {
+                                    NumeroDeContrato: NumeroDeContrato
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTA BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == null) {
+                                       swal({
+                                           title: 'CLIENTE NO ENCONTRADO',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#NombreDelCliente").val(result.Nombre);
+                                       $("#ApellidoDelCliente").val(result.Apellidos);
+                                       $("#EmailDelCliente").val(result.Correo);
+                                       $("#TelefonoDelCliente").val(result.TelefonoEmpresa);
+                                       $("#ExtensionDelCliente").val(result.Extension);
+                                       $("#tiempoEstimado").val(result.SLA);
+                                       $("#NombreDeLaEmpresa").val(result.NombreDeEmpresa);
+                                       $("#LugarDeAtencion").val(result.Direccion);
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'ERROR',
+                                        title: 'OOOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+               });
+        }
+
+        </script>
+
+        <script type="text/javascript">
+    $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+
+        $('.js-example-basic-single').select2();
+
+        ////////////////////////////////////////////////////
+
+        $('#TipoDePreventas').change(function () {
+
+            var comboPreventas = document.getElementById("TipoDePreventas");
+            var selectedPreventa = comboPreventas.options[comboPreventas.selectedIndex].text;
+
+            if (selectedPreventa == 'GOBIERNO') {
+                $('#divLicitacion').show();
+                $('#divCorporativo').hide();
+                $('#divTecnologias').show();
+
+                var marcardas1 = document.getElementsByName("tipoServicioCorporativo[]");
+                for (var i = 0; i < marcardas1.length; i++) {
+                    marcardas1[i].checked = false;
+                }
+
+            } else if (selectedPreventa == 'CORPORATIVO') {
+
+                $('#divCorporativo').show();
+                $('#divLicitacion').hide();
+                $('#divTecnologias').show();
+
+                var marcardas = document.getElementsByName("tipoServicioLicitacion[]");
+                for (var i = 0; i < marcardas.length; i++) {
+                    marcardas[i].checked = false;
+                }
+            }
+        });
+
+
+        $('#FechaDelCliente').datetimepicker();
+        $('#FechaDeEmpresa').datetimepicker();
+        $("#Agregar").click(function () {
+
+           
+            var radioPreventa = document.getElementById("rPreventa");
+            var radioImplementacion = document.getElementById("rImplementacion");
+
+            var comboPreventas = document.getElementById("TipoDePreventas");
+            var selectedPreventa = comboPreventas.options[comboPreventas.selectedIndex].text;
+
+            var comboConsultores = document.getElementById("NombreDelConsultor");
+            var selectedConsultor = comboConsultores.options[comboConsultores.selectedIndex].text;
+
+            var servicios = '';
+            var checks_Servicio = '';
+            var checkedServicio = false;
+
+            var checks_Servicio2 = '';
+            var checkedServicio2 = false;
+
+            var tecnologias = '';
+            var checks_Tecnologias = '';
+            var checkedTecnologias = false;
+
+            var tipoSComercial = '';
+
+            var arrayCorporativos = document.getElementsByName('tipoServicioCorporativo[]')
+            for (i = 0; i < arrayCorporativos.length; i++) {
+                if (arrayCorporativos[i].checked) {
+                    checkedServicio = true;
+                    checkedServicio2 = true;
+                    checkedServicio = checkedServicio + arrayCorporativos[i].value + ", ";
+                }
+            }
+            var arrayLicitaciones = document.getElementsByName('tipoServicioLicitacion[]')
+            for (i = 0; i < arrayLicitaciones.length; i++) {
+                if (arrayLicitaciones[i].checked) {
+                    checkedServicio2 = true;
+                    checks_Servicio2 = checks_Servicio2 + arrayLicitaciones[i].value + ", ";
+                }
+            }
+
+            servicios = checks_Servicio2;
+
+            var arrayTecnologias = document.getElementsByName('tiposDeTecnologias[]')
+            for (i = 0; i < arrayTecnologias.length; i++) {
+                if (arrayTecnologias[i].checked) {
+                    checkedTecnologias = true;
+                    checkedServicio = true;
+                    checks_Tecnologias = checks_Tecnologias + arrayTecnologias[i].value + ", ";
+                }
+            }
+
+            tecnologias = checks_Tecnologias;
+
+            if (radioPreventa.checked) {
+                tipoSComercial = radioPreventa.value;
+            } else if (radioImplementacion.checked) {
+                tipoSComercial = radioImplementacion.value;
+            }
+
+
+            var NumeroDeCaso = $("#NumeroDeCaso").val();
+            var NumeroDeContrato = $("#NumeroDeContrato").val();
+            var NombreDelCliente = $("#NombreDelCliente").val();
+            var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+            var CorreoDelCliente = $("#EmailDelCliente").val();
+            var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+            var Extension = $("#ExtensionDelCliente").val();
+            var NombreDelConsultor = selectedConsultor;
+            var LugarDeAtencion = $("#LugarDeAtencion").val();
+            var TituloDelTiquete = $("#tituloDelTiquete").val();
+            var TipoDePreventas = selectedPreventa;
+            var tipoServicio = servicios;
+            var DetalleDelTiquete = $("#Detalle").val();
+            var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+            var CorreoElectronico = "@User.Identity.Name";
+            var FechaPlaneadaConElCliente = $('#fechaPlaneadaCliente').val();
+            var FechaPlaneadaConElClienteConFormato = moment(FechaPlaneadaConElCliente, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+            var FechaPlaneadaEnEmpresa = $('#fechaPlaneadaEmpresa').val();
+            var FechaPlaneadaEnEmpresaConFormato = moment(FechaPlaneadaEnEmpresa, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+            var tipoDeTecnologias = tecnologias;
+            var NumeroDeCompra =  $('#NumeroDeCompra').val();
+            var SolicitudComercial = tipoSComercial;
+
+            var Titulo = "ALERTA!";
+            var Mensaje = "Se ha agregado un nuevo tiquete.";
+
+
+
+            if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                || NombreDeLaEmpresa == "" || FechaPlaneadaConElClienteConFormato == "Invalid date" || FechaPlaneadaEnEmpresaConFormato == "Invalid date" || NombreDelConsultor == "" || TipoDePreventas == "" || !checkedServicio || !checkedServicio2 || !checkedTecnologias) {
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar una solicitud, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa), Solicitud (Titulo, Detalle, Fecha con el cliente, Fecha con la empresa), debe asegurarse de escoger el tipo de preventa, tipo de servicio y tecnologia",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+                } else {
+                    var miObjeto = new Object();
+                    miObjeto.NumeroDeProyecto  = NumeroDeCaso;
+                    miObjeto.NombreDeEmpresa = NombreDeLaEmpresa;
+                    miObjeto.NombreDelCliente = NombreDelCliente;
+                    miObjeto.ApellidoDelCliente = ApellidoDelCliente;
+                    miObjeto.NumeroDeContrato = NumeroDeContrato;
+                    miObjeto.CorreoElectronico = CorreoDelCliente;
+                    miObjeto.TelefonoEmpresa = TelefonoDelCliente;
+                    miObjeto.ExtensionEmpresa = Extension;
+                    miObjeto.LugarDeAtencion = LugarDeAtencion;
+                    miObjeto.Titulo = TituloDelTiquete;
+                    miObjeto.Detalle = DetalleDelTiquete;
+                    miObjeto.NombreConsultor = NombreDelConsultor;
+                    miObjeto.FechaPlaneadaCliente = FechaPlaneadaConElClienteConFormato;
+                    miObjeto.FechaPlaneadaEmpresa = FechaPlaneadaEnEmpresaConFormato;
+                    miObjeto.TipoPreventa = TipoDePreventas;
+                    miObjeto.TipoServicio = tipoServicio;
+                    miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+                    miObjeto.TipoTecnologia = tipoDeTecnologias;
+                    miObjeto.NumCompra = NumeroDeCompra;
+                    miObjeto.SolicitudComercial = SolicitudComercial;
+
+
+                    swal({
+                        title: 'AGREGAR',
+                        text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI AGREGAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("CrearSolicitudClienteInternoPost", "PortalWeb")',
+                                type: "POST",
+                                data: miObjeto,
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTA AGREGANDO SU TIQUETE!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA GUARDADO',
+                                        text: "CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                             $.connection.hub.start().done(function () {
+                    // Call the Send method on the hub.
+                    //chat.server.send(Titulo, Mensaje, IdDepartamento);
+            });
+							window.location.href = '@Url.Action("VerTodasLasSolicitudesDelClienteInterno", "PortalWeb", new { CorreoElectronico = User.Identity.Name })';
+						}
+					})
+                                   $("#NumeroDeCaso").val("");
+                                   $("#NumeroDeContrato").val("");
+                                   $("#NombreDelCliente").val("");
+                                   $("#ApellidoDelCliente").val("");
+                                   $("#EmailDelCliente").val("");
+                                   $("#TelefonoDelCliente").val("");
+                                   $("#ExtensionDelCliente").val("");
+                                   $("#NombreDelConsultor").val("");
+                                   $("#LugarDeAtencion").val("");
+                                   $("#tituloDelTiquete").val("");
+                                   $("#TipoDePreventas").val("");
+                                   $("#tipoServicio").val("");
+                                   $("#tiempoEstimado").val("");
+                                   $("#Detalle").val("");
+                                   $("#NombreDeLaEmpresa").val("");
+                                   $('#FechaDelCliente').val("");
+                                   $('#FechaDeEmpresa').val("");
+                                   $('#NumeroDeCompra').val("");
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        });
+
+        </script>
+
+        <script type="text/javascript">
+            function checkRadioSolicitudComercial(id) {
+                if (id == "rPreventa") {
+                    // console.log("Choice: ", name);
+                    $("#divContrato").hide();
+                    $("#divNumCompra").hide();
+
+                } else if (id == "rImplementacion") {
+                    $("#divContrato").show();
+                    $("#divNumCompra").show();
+                }
+            }
+
+        </script>
+
+    }
+
+

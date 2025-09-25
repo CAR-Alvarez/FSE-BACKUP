@@ -1,0 +1,478 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiqueteAsignacion>
+
+<link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+<link href="~/Content/FullCalendar/main.css" rel="stylesheet" />
+<link href="~/Content/FullCalendar/daygrid/main.css" rel="stylesheet" />
+<link href="~/Content/FullCalendar/timegrid/main.css" rel="stylesheet" />
+<link href="~/Content/FullCalendar/list/main.css" rel="stylesheet" />
+
+<style>
+
+
+    body {
+        font-size: 14px;
+        font-family: Arial, Helvetica Neue, Helvetica, sans-serif;
+    }
+
+    #wrap {
+        width: 1100px;
+        margin: 0 auto;
+    }
+
+    #external-events {
+        float: left;
+        width: 150px;
+        padding: 0 10px;
+        border: 1px solid #ccc;
+        background: #eee;
+        text-align: left;
+    }
+
+        #external-events h4 {
+            font-size: 16px;
+            margin-top: 0;
+            padding-top: 1em;
+        }
+
+    div.scroll {
+        height: 300px;
+        overflow: auto;
+    }
+
+    #external-events .fc-event {
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    #external-events p {
+        margin: 1.5em 0;
+        font-size: 11px;
+        color: #666;
+    }
+
+        #external-events p input {
+            margin: 0;
+            vertical-align: middle;
+        }
+
+    #script-warning {
+        display: none;
+        background: #eee;
+        border-bottom: 1px solid #ddd;
+        padding: 0 10px;
+        line-height: 40px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 12px;
+        color: red;
+    }
+
+    #loading {
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+    #calendar {
+        float: right;
+        width: 900px;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerCalendarioDeTecnicos";
+    int IdTecnico = ViewBag.IdTecnico;
+    String CorreoElectronico = User.Identity.Name;
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+}
+@if (Request.IsAuthenticated)
+{
+    <h2 class="text-center">AGENDA DE @ViewBag.NombreTecnico</h2>
+    <br />
+    <div id='wrap'>
+        <div class="row">
+            <div class="col-md-4">
+                @Html.Label("ROL", htmlAttributes: new { @class = "control-label col-md" })
+                @Html.DropDownList("listaDePapeles", (SelectList)ViewBag.miListaDePapelesView, new { @class = "form-control js-example-basic-single", @id = "listaDePapeles", @disabled = "disabled" })
+            </div>
+        </div>
+        <br />
+        <div id='external-events'>
+            <h4>TIQUETES</h4>
+
+            <div id='external-events-list' class="scroll">
+                @foreach (var item in Model)
+                {
+
+                    <div class="fc-event" id="@item.Id">
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </div>
+
+                }
+            </div>
+        </div>
+
+        <div id='calendar'></div>
+
+        <div style='clear:both'></div>
+
+    </div>
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">ASIGNACION</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <label>TIQUETE</label>
+                    <input type="text" class="form-control" id="Titulo" readonly="readonly">
+
+                    <label>INICIO</label>
+                    @*  <input type="datetime" class="form-control" id="FechaInicio">*@
+                    <div class="row">
+                        <div class='col-sm-6'>
+                            <div class="form-group">
+                                <div class='input-group date' id='FechaInicio'>
+                                    <input type='text' class="form-control" id='FechaInicioInput' />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <label>FINAL</label>
+
+                    <div class="row">
+                        <div class='col-sm-6'>
+                            <div class="form-group">
+                                <div class='input-group date' id='FechaFin'>
+                                    <input type='text' class="form-control" id='FechaFinInput' />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="ActualizarFecha()">GUARDAR</button>
+                    <button type="button" class="btn btn-danger" onclick="EliminarAsignacion()">ELIMINAR</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">CANCELAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TINE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="~/Scripts/FullCalendar/main.js"></script>
+    <script src="~/Scripts/FullCalendar/interaction/main.js"></script>
+    <script src="~/Scripts/FullCalendar/daygrid/main.js"></script>
+    <script src="~/Scripts/FullCalendar/timegrid/main.js"></script>
+    <script src="~/Scripts/FullCalendar/list/main.js"></script>
+    <script>
+         $(function () {
+             $('#FechaInicio').datetimepicker();
+               $('#FechaFin').datetimepicker();
+                            });
+
+    document.addEventListener('DOMContentLoaded', function () {
+                var Calendar = FullCalendar.Calendar;
+                var Draggable = FullCalendarInteraction.Draggable
+
+                /* initialize the external events
+                -----------------------------------------------------------------*/
+                var Titulo = "";
+                var containerEl = document.getElementById('external-events-list');
+                new Draggable(containerEl, {
+                    itemSelector: '.fc-event',
+                    eventData: function (eventEl) {
+                        return {
+                            title: eventEl.innerText.trim()
+                        }
+                    }
+                });
+
+                /* initialize the calendar
+                -----------------------------------------------------------------*/
+                 var IdTecnico = "@IdTecnico";
+                var calendarEl = document.getElementById('calendar');
+                var calendar = new Calendar(calendarEl, {
+                    plugins: ['interaction', 'dayGrid', 'timeGrid', 'list', 'bootstrap'],
+                        themeSystem: 'bootstrap',
+                    header: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+                    },
+                    defaultView: 'timeGridWeek',
+                    default: true,
+                    defaultDate: '@ViewBag.FechaActual',
+                    timeFormat: 'h(:mm)t',
+                    navLinks: true, // can click day/week names to navigate views
+                    editable: false,
+                    droppable: true, // this allows things to be dropped onto the calendar
+                    businessHours: true, // display business hours
+                        weekNumbers: true,
+                    drop: function (arg) {
+
+                        var Fecha = arg.dateStr;
+                        var Id = arg.draggedEl.id;
+                        var IdTecnico = "@IdTecnico";
+                        var CorreoUsuario = "@User.Identity.Name";
+                        var PapelEnElEquipo = $("#listaDePapeles").val();
+                                    swal({
+                            title: 'AGREGAR',
+                            text: "¿ESTÁ SEGURO QUE DESEA AGREGAR ESTA ASIGNACIÓN?",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#4caf50',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'SI AGREGAR',
+                            cancelButtonText: 'CANCELAR'
+                        }).then((result) => {
+                            if (result.value) {
+                                $.ajax({
+                                    url: '@Url.Action("AgregarNuevaAsignacionDeAgenda", "Calendario")',
+                                    type: "GET",
+                                    data: {
+                                        Id: Id, Fecha: Fecha, IdTecnico: IdTecnico, IDTiquete: Id, PapelEnEquipo: PapelEnElEquipo, CorreoUsuario: CorreoUsuario
+                                    },
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                            text: 'SE ESTÁ AGREGANDO SU ASIGNACIÓN!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                    success: function (result) {
+                                        //esto va a ser cuando se ejecuto correctamente
+                                        swal({
+                                            title: 'SE HA GUARDADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes", Usuario)';
+                            }
+                        })
+                                     arg.draggedEl.parentNode.removeChild(arg.draggedEl);
+                                    },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'HA OCURRIDO UN ERROR! RECARGUE LA PÁGINA O CONSULTE AL ADMINISTRADOR'
+                                        })
+                                        console.log(result);
+                                        return false;
+                                    }
+                                });
+                            } else {
+
+                                window.location.href = '@Url.Action("VerCalendarioDeTecnicos", "Calendario", new { IdTecnico =IdTecnico })';
+                            }
+                        });
+                    }, events: {
+
+            url: '@Url.Action("VerFechasDeAsignacion", "Calendario", new {IdTecnico= IdTecnico })',
+            failure: function() {
+
+            }
+          },
+          loading: function(bool) {
+
+          },
+                    eventClick: function (event, jsEvent, view) {
+                        var fechaInicio = FullCalendar.formatDate(event.event.start, {
+                            month: '2-digit',
+                            year: 'numeric',
+                            day: 'numeric',
+                            timeZoneName: 'short',
+                            timeformat: 'h(:mm)t'
+
+                        });
+                        var fechaFinal = FullCalendar.formatDate(event.event.end, {
+                            month: '2-digit',
+                            year: 'numeric',
+                            day: 'numeric',
+                            timeZoneName: 'short',
+                              timeformat: 'h(:mm)t'
+                        });
+                        $('#Titulo').val(event.event.title);
+                        var nuevaCadenaInicio = fechaInicio.replace("GTM-6", "");
+                        var nuevaCadenaFin = fechaFinal.replace("GTM-6", "");
+                        $('#FechaInicio').data("DateTimePicker").date(moment(new Date ).format(nuevaCadenaInicio));
+                        $('#FechaFin').data("DateTimePicker").date(moment(new Date ).format(nuevaCadenaFin));
+               $('#exampleModal').modal('show');
+              // calendar.fullCalendar('unselect');
+            },
+                });
+                calendar.render();
+
+            });
+
+            function ActualizarFecha() {
+              var NumeroDeTiquete = $('#Titulo').val();
+              var FechaDeInicioSinFormato = $('#FechaInicioInput').val();
+              var FechaDeInicio = moment(FechaDeInicioSinFormato, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+              var FechaFinSinFormato = $('#FechaFinInput').val();
+              var FechaDeFinal = moment(FechaFinSinFormato, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+                var IdTecnico = "@IdTecnico";
+                var CorreoUsuario = "@User.Identity.Name";
+                                               swal({
+                            title: 'ACTUALIZAR',
+                            text: "¿ESTAS SEGURO QUE DESEAS CAMBIAR LA FECHA ESTA ASIGNACION?",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#4caf50',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'SI, ACTUALIZAR',
+                            cancelButtonText: 'CANCELAR'
+                        }).then((result) => {
+                            if (result.value) {
+                                $.ajax({
+                                    url: '@Url.Action("ActualizarFecha", "Calendario")',
+                                    type: "POST",
+                                    data: {
+                                        FechaInicio: FechaDeInicio, FechaFinal: FechaDeFinal, IdTecnico: IdTecnico, IDTiquete:  NumeroDeTiquete, CorreoUsuario: CorreoUsuario
+                                    },
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                            text: 'SE ESTÁ ACTUALIZANDO SU ASIGNACIÓN!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                    success: function (result) {
+                                        //esto va a ser cuando se ejecuto correctamente
+                                        swal({
+                                            title: 'SE HA GUARDADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                window.location.href = '@Url.Action("VerCalendarioDeTecnicos", "Calendario", new { IdTecnico =IdTecnico })';
+                            }
+                        })
+                                  },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'HA OCURRIDO UN ERROR! RECARGUE LA PÁGINA O CONSULTE AL ADMINISTRADOR' + result
+                                        })
+                                        return false;
+                                    }
+                                });
+                            }
+                        });
+                }
+
+
+          function EliminarAsignacion() {
+                var NumeroDeTiquete = $('#Titulo').val();
+                var IdTecnico = "@IdTecnico";
+                var CorreoUsuario = "@User.Identity.Name";
+                                               swal({
+                            title: 'ELIMINAR',
+                            text: "¿ESTAS SEGURO QUE DESEAS ELIMINAR ESTA ASIGNACION? RECUERDE QUE EL TECNICO PUEDE TENER UN ROL DE LIDER!",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#4caf50',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'SI, ELIMINAR',
+                            cancelButtonText: 'CANCELAR'
+                        }).then((result) => {
+                            if (result.value) {
+                                $.ajax({
+                                    url: '@Url.Action("EliminarAsignacion", "Calendario")',
+                                    type: "POST",
+                                    data: {
+                                        NumeroDeTiquete: NumeroDeTiquete, IdTecnico: IdTecnico, CorreoUsuario: CorreoUsuario
+                                    },
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                            text: 'SE ESTA ELIMINANDO SU ASIGNACION!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                    success: function (result) {
+                                        //esto va a ser cuando se ejecuto correctamente
+                                        if (result === "1") {
+                                            swal({
+                                                title: 'ALERTA',
+                                                text: "NO SE PUEDE ELIMINAR UNA ASIGNACIÓN QUE YA SE INICIO EL PROCESO DE ATENCION O SE ESTE ATENDIENDO!",
+                                                type: 'alert',
+                                                showCancelButton: false,
+                                                allowEscapeKey: false
+                                            })
+                                        } else if (result === "2") {
+                                             swal({
+                                            title: 'SE HA ELIMINADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                window.location.href = '@Url.Action("VerCalendarioDeTecnicos", "Calendario", new { IdTecnico =IdTecnico})';
+                            }
+                        })
+                                        }
+
+                                  },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'HA OCURRIDO UN ERROR! RECARGUE LA PÁGINA O CONSULTE AL ADMINISTRADOR ' + result
+                                        })
+                                        return false;
+                                    }
+                                });
+                            }
+                        });
+            }
+    </script>
+
+}

@@ -1,0 +1,983 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    String Estado = "";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>TIQUETES CERRADOS MENSUALES</h2>
+
+    <p>
+        <br />
+
+        <div class="alert alert-info" role="alert">
+            NOTA: LOS TIQUETES CERRADOS SE MUESTRAN POR MES, RECUERDE SELECCIONAR EL MES Y EL AÑO PARA DESCARGAR EL DOCUMENTO EN EXCEL O BUSCAR TIQUETES RESPECTIVOS!
+        </div>
+        <br />
+        <div class="row">
+            @Html.Label("SELECCIONE EL RANGO DE FECHAS", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-9">
+                <input type="date" id="FechaInicial"> &nbsp; &nbsp;
+                <input type="date" id="FechaFinal"> &nbsp; &nbsp;
+
+                <a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>
+                <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>
+            </div>
+        </div>
+    </p>
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnAsignaciones">ASIGNACIONES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnBoleta">BOLETA</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">DETALLES</li>
+        @*<li style="cursor: pointer" role="presentation" class="active" id="btnNotas">NOTAS</li>*@
+        <li style="cursor: pointer" role="presentation" class="active" id="btnAdjuntar">OBSERVACIONES</li>
+
+
+        <li style="cursor: pointer" role="presentation" class="active" id="btnInformes">INFORMES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnHistorial">HISTORIAL</li>
+    </ol>
+    <!-- Modal Boleta-->
+    <div class="modal fade" id="ModalBoleta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">REENVIO</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="alert alert-info" role="alert">
+                            NOTA: AGREGUE UN EMAIL AL CUAL REENVIAR LA BOLETA DE INFORME DE TRABAJO. (TÉCNICO ASIGNADO O JEFATURA)
+                        </div>
+                        <div class="form-group">
+                            <label>TIQUETE</label>
+                            <input type="text" class="form-control" id="TiqueteBoleta" readonly="readonly">
+                            <label>EMAIL</label>
+                            <input type="text" class="form-control" id="EmailAEnviar">
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="ObtenerAdjunto()" id="EnviarBoleta">ENVIAR</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    if (Compania == "FSE")
+    {
+        <div class="table-responsive">
+            <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+                <thead>
+                    <tr>
+
+                        <th>
+
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Duracion)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            <label>UNIDAD DE NEGOCIOS</label>
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Detalle)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ActivoDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarcaDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th><label>HORA DE REGISTRO</label></th>
+                        <th><label>FECHA ACTUAL</label></th>
+                        <th><label>HORA ACTUAL</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoTranscurrido)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cumplimiento_SLA)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nombre_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Apellido_Contacto)
+                        </th>
+                      
+                    </tr>
+                </thead>
+                @foreach (var item in Model)
+                {
+            <tr>
+
+                @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+                {
+            <td>
+
+                <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+            </td> }
+                                    else
+                                    {
+            <td>
+
+                <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+            </td>}
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Duracion)
+                </td>
+                <th>
+                    <label> TIPO DE SERVICIO</label>
+                </th>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Titulo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cola)
+                </td>
+
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.TecnicoLider)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Detalle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Prioridad)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ActivoDelEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SerieDelEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MarcaDeEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TiempoEstimado)
+                </td>
+                <td>
+                    @Convert.ToDateTime(item.FechaDeRegistro).ToString("dd/MM/yyyy")
+                </td>
+                <td>
+                    @Convert.ToDateTime(item.FechaDeRegistro).ToString("hh:mm:ss")
+                </td>
+                <td>
+                    @Convert.ToDateTime(item.FechaActual).ToString("dd/MM/yyyy")
+                </td>
+                <td>
+                    @Convert.ToDateTime(item.FechaActual).ToString("hh:mm:ss")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TiempoTranscurrido)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cumplimiento_SLA)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre_Contacto)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Apellido_Contacto)
+                </td>
+              
+            </tr>
+                }
+                <tfoot>
+                    <tr>
+
+                        <th>
+                            1
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            <label>UNIDAD DE NEGOCIOS</label>
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+
+                        <th>
+                            <label>TIPO DE SERVICIO</label>
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Detalle)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ActivoDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarcaDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th><label>HORA DE REGISTRO</label></th>
+                        <th><label>FECHA ACTUAL</label></th>
+                        <th><label>HORA ACTUAL</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoTranscurrido)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cumplimiento_SLA)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nombre_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Apellido_Contacto)
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+
+    else
+    {
+
+        <div class="table-responsive">
+            <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+                <thead>
+                    <tr>
+
+                        <th>
+
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cola)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Estado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumContrato)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                        </th>
+                    </tr>
+                </thead>
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                            </td>
+                        }
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Linea_Conectividad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titulo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cola)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Estado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Prioridad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TiempoEstimado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SerieDelEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TecnicoLider)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumContrato)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Tipo_Peticion)
+                        </td>
+                    </tr>
+                }
+                <tfoot>
+                    <tr>
+
+                        <th>1</th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cola)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Estado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumContrato)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                        </th>
+
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+
+    }
+    <div id="dvjson"></div>
+}
+else
+{
+
+    <br/>
+    <br/>
+    <h2> USUARIO NO AUTENTICADO</h2>
+
+    <h3> VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA! </h3>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+
+    <script>
+         function BuscarExcel() {
+
+             var fechaInicial = $("#FechaInicial").val();
+             var fechaFin = $("#FechaFinal").val();
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelCerrados", "Excel")',
+                                type: "POST",
+                                data: {
+                                    FechaBuscada: fechaInicial, FechaFin: fechaFin
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+    </script>
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiaCerrador tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaCerrador').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[50, 25, 50, 100, 500, 1000, -1], [50, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+             $('#tablaACambiaCerrador tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    var btnCerrar = document.getElementById('btnCerrar');
+                    var btnBoleta = document.getElementById('btnBoleta');
+
+
+                     btnDetalles.innerHTML = "DETALLES";
+                    //btnNotas.innerHTML = "NOTAS INTERNAS";
+                    btnAdjuntar.innerHTML = "OBSERVACIONES";
+                     btnAsignaciones.innerHTML = "ASIGNACIONES";
+                     btnInformes.innerHTML = "INFORMES";
+                     btnHistorial.innerHTML = "HISTORIAL";
+                     btnEditar.innerHTML = "EDITAR";
+                     if (Compania == "FSE") {
+                        btnCambiarCola.innerHTML = "CAMBIAR U/N";
+                    }
+                    else {
+                        btnCambiarCola.innerHTML = "CAMBIAR COLA";
+                    }
+                     btnCerrar.innerHTML = "CERRAR";
+                    btnBoleta.innerHTML = "BOLETA";
+
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAdjuntar.classList.add("active");
+                    btnAsignaciones.classList.add("active");
+                    btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    btnEditar.classList.add("active");
+                    btnCambiarCola.classList.add("active");
+                    btnCerrar.classList.add("active");
+                    btnBoleta.classList.add("active");
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                     var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                       var btnBoleta = document.getElementById('btnBoleta');
+
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+                    var hrefNotas = 'VerNotificacionDelTiqueteCerrados?id=' + id + '';
+                    //var hrefAdjuntos = 'VerAdjuntosDelTiquete?Id='+id+'';
+                     var hrefAdjuntos = 'AgregarObservacionesDelTiquete?Id='+id+'';
+                   // var hrefAsignaciones = 'VerAsignacionesDeTecnicosCerrados?id=' + id + '';
+                    var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes/'+id+'';
+                      var hrefAsignaciones = 'VerAsignacionesDeTecnicos?id=' + id + '';
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+                    btnAdjuntar.innerHTML = "<a href='" + hrefAdjuntos + "'> OBSERVACIONES </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> NOTAS INTERNAS </a>";
+                    btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> ASIGNACIONES </a>";
+                    btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> HISTORIAL </a>";
+                     btnBoleta.innerHTML = '<button onclick="MostrarModalEmail(' + id + ')" class="btn btn-link">BOLETA</button>';
+
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                    btnAdjuntar.classList.remove("active");
+
+                    btnInformes.classList.remove("active");
+                    btnHistorial.classList.remove("active");
+                    btnBoleta.classList.add("active");
+                       btnAsignaciones.classList.remove("active");
+
+                }
+             });
+                            $("#BuscarLista").click(function () {
+                    var idDepartamento = 1;
+                    var fechaInicial = $("#FechaInicial").val();
+                    var fechaFinal = $("#FechaFinal").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerTiquetesPorDepartamentoCerrado", "Tiquetes")',
+                        type: "GET",
+                        data: { IdDepartamento: idDepartamento, FechaAComparar: fechaInicial, FechaFin: fechaFinal },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaACambiaCerrador').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiaCerrador").html(result);
+                            $('#tablaACambiaCerrador tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaCerrador').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+             $('#tablaACambiaCerrador tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                  var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    var btnCerrar = document.getElementById('btnCerrar');
+                    var btnBoleta = document.getElementById('btnBoleta');
+
+                     btnDetalles.innerHTML = "DETALLES";
+                    //btnNotas.innerHTML = "NOTAS INTERNAS";
+                    btnAdjuntar.innerHTML = "OBSERVACIONES";
+                     btnAsignaciones.innerHTML = "ASIGNACIONES";
+                     btnInformes.innerHTML = "INFORMES";
+                     btnHistorial.innerHTML = "HISTORIAL";
+                     btnEditar.innerHTML = "EDITAR";
+                    if (Compania == "FSE") {
+                        btnCambiarCola.innerHTML = "CAMBIAR U/N";
+                    }
+                    else {
+                        btnCambiarCola.innerHTML = "CAMBIAR COLA";
+                    }
+                     btnCerrar.innerHTML = "CERRAR";
+                    btnBoleta.innerHTML = "BOLETA";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAdjuntar.classList.add("active");
+                    btnAsignaciones.classList.add("active");
+                    btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    btnEditar.classList.add("active");
+                    btnCambiarCola.classList.add("active");
+                    btnCerrar.classList.add("active");
+                     btnBoleta.classList.add("active");
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                     var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                     var btnBoleta = document.getElementById('btnBoleta');
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+                    var hrefNotas = 'VerNotificacionDelTiqueteCerrados?id=' + id + '';
+                    var hrefAdjuntos = 'AgregarObservacionesDelTiquete?Id='+id+'';
+                    var hrefAsignaciones = 'VerAsignacionesDeTecnicos?id=' + id + '';
+                    var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes/'+id+'';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+                    btnAdjuntar.innerHTML = "<a href='" + hrefAdjuntos + "'> OBSERVACIONES </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> NOTAS INTERNAS </a>";
+                    btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> ASIGNACIONES </a>";
+                    btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> HISTORIAL </a>";
+                      btnBoleta.innerHTML = '<button onclick="MostrarModalEmail(' + id + ')" class="btn btn-link">BOLETA</button>';
+
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                    btnAdjuntar.classList.remove("active");
+                    btnAsignaciones.classList.remove("active");
+                    btnInformes.classList.remove("active");
+                    btnHistorial.classList.remove("active");
+                       btnBoleta.classList.add("active");
+
+                }
+            });
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+                });
+            $('.js-example-basic-single').select2();
+        });
+    </script>
+
+    <script>
+        function MostrarModalEmail(ids) {
+            //var id = ids.replace(/ /g, "");
+            var target = '#ModalBoleta';
+            $('#TiqueteBoleta').val(ids);
+            console.log(target);
+            $(target).modal('show');
+        }
+    </script>
+    <script>
+        function ObtenerAdjunto() {
+
+            var idTiquete = $('#TiqueteBoleta').val();
+            var idEmail = $('#EmailAEnviar').val();
+            if (idEmail != "" && idEmail != null) {
+        $.ajax({
+                        url: '@Url.Action("Pdf", "PDF")',
+                        type: "GET",
+            data: { IdTiquete: idTiquete, Email: idEmail },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁ ENVIADO LA BOLETA!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA ENVIDADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    document.getElementById("EmailAEnviar").value = ""
+                                    $('#ModalBoleta').modal('hide');
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+        }
+
+        }
+    </script>
+
+}

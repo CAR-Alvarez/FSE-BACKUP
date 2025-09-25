@@ -1,0 +1,159 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.DetalleRegistroH>
+
+@{
+    ViewBag.Title = "History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>History</h2>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.GPS)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NUMERO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ADJUNTOS)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LATITUD)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LONGITUD)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CANT_ADJUNTOS)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.COD_EMPLEADO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CENTRO_COSTO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CLIENTE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OBJETIVO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ESTADO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NOMBRE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TIQUETE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FECHA_REGISTRO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VALOR_ACTUAL)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VALOR_ANTERIOR)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DETALLE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VALOR_REGISTRADO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.KM_RECORRIDO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.COSTO_TRASLADO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TIPO_REGISTRO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MINUTOS)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.OBSERVACION)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.GPS)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NUMERO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ADJUNTOS)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LATITUD)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LONGITUD)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CANT_ADJUNTOS)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.COD_EMPLEADO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CENTRO_COSTO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CLIENTE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OBJETIVO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ESTADO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NOMBRE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TIQUETE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FECHA_REGISTRO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VALOR_ACTUAL)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VALOR_ANTERIOR)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DETALLE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VALOR_REGISTRADO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.KM_RECORRIDO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.COSTO_TRASLADO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TIPO_REGISTRO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.MINUTOS)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OBSERVACION)
+        </td>
+  
+    </tr>
+}
+
+</table>

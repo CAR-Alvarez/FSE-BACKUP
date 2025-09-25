@@ -1,0 +1,192 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Contactenos>
+
+@{
+    ViewBag.Title = "RegistrosSinSerAtendidos";
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>REGISTROS SIN ATENDER</h2>
+    <br />
+    <a href="@Url.Action("RegistrosAtendidos", "Contactenos", new { Email = User.Identity.Name })" class="btn btn-info">Registros Atendidos</a>
+    <br />
+    <br />
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+            <thead class="thead-light">
+                <tr>
+                    <th>
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Empresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Apellidos)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CorreoElectronico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Telefono)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ciudad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Mensaje)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a onclick="Atender(@item.Id)" class="" data-toggle="tooltip" data-placement="top" title="Agenda">
+                            <span class="glyphicon glyphicon-check"></span>
+                        </a>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Empresa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Apellidos)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CorreoElectronico)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Telefono)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ciudad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Mensaje)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script type="">
+        $(document).ready(function () {
+
+             $('#tablaACambiar').DataTable({
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+
+        });
+
+    function Atender(id)
+    {
+  
+
+                    swal({
+                        title: 'ATENDIDO',
+                        text: "¿ESTA SEGURO DE QUERER REALIZAR ESTA ACCION? UNA VEZ REALIZADA NO SE PUEDE REVERTIR!",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("AtenderCliente", "Contactenos")',
+                                type: "POST",
+                                data: {id: id},
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTA CAMBIANDO EL ESTADO!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA CAMBIADO',
+                                        text: "CON EXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+
+							window.location.href = '@Url.Action("RegistrosSinAtender", "Contactenos", new { Email = User.Identity.Name })';
+						}
+					})
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                }
+            });
+    }
+    </script>
+}

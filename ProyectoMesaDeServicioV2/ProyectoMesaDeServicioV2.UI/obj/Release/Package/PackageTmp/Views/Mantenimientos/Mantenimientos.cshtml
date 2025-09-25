@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "Mantenimientos";
+    Layout = "~/Views/Shared/_LayoutMantenimientos.cshtml";
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    @*<link href="~/Content/Portafolio/styles.css" rel="stylesheet" />*@
+}
+
+@{
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    UsuarioLogueado.IDUSER = User.Identity.Name;
+}
+
+<h2>Mantenimientos</h2>
+<hr />
+<br />
+<br />
+<br />
+<body>
+    <!-- Portfolio Section-->
+    <section class="page-section portfolio" id="portfolio">
+
+        <div class="row text-center">
+            <div class="col-md-3">
+                <img src="~/Imagenes/Mantenimientos/Clientes.png" width="150px" />
+                <h3>Clientes</h3>
+                <p style="text-align:justify">Se ingresa al mantenimiento de clientes donde se puede agregar, editar o desactivar los clientes.</p>
+                <br />
+                <a class="btn btn-success" href="@Url.Action("Crear", "Clientes", UsuarioLogueado)" title="Crear"><i class="glyphicon glyphicon-plus"></i></a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodosLosClientesMantenimiento", "Clientes",UsuarioLogueado)" title="Consulta"><i class="glyphicon glyphicon-list-alt"></i></a>
+                <a class="btn btn-info" href="@Url.Action("VerTodosLosProyectos", "Clientes",UsuarioLogueado)" title="Consulta de Proyectos"><i class="glyphicon glyphicon-list-alt"></i></a>
+
+            </div>
+            @*<div class="col-md-3">
+                <img src="~/Imagenes/Mantenimientos/Tecnico.png" width="150px" />
+                <h3>Técnicos</h3>
+                <p style="text-align:justify">Se ingresa al mantenimiento de clientes donde se puede agregar, editar o desactivar los técnicos.</p>
+                <br />
+                <a class="btn btn-success" href="@Url.Action("Crear", "Tecnicos",UsuarioLogueado)" title="Crear"><i class="glyphicon glyphicon-plus"></i></a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodosLosTecnicosMantenimiento", "Tecnicos",UsuarioLogueado)" title="Consulta"><i class="glyphicon glyphicon-list-alt"></i></a>
+
+            </div>*@
+            <div class="col-md-3">
+                <img src="~/Imagenes/Mantenimientos/Usuarios.png" width="150px" />
+                <h3>Usuarios</h3>
+                <p style="text-align:justify">Se ingresa al mantenimiento de clientes donde se puede agregar, editar o desactivar los usuarios del sistema.</p>
+                <br />
+                <a class="btn btn-success" href="@Url.Action("Registrar", "Usuarios",UsuarioLogueado)" title="Crear"><i class="glyphicon glyphicon-plus"></i></a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodosLosUsuariosMantenimientos", "Usuarios",UsuarioLogueado)" title="Consulta"><i class="glyphicon glyphicon-list-alt"></i></a>
+            </div>
+            <div class="col-md-3">
+                <img src="~/Imagenes/Mantenimientos/CentroCostos.png" width="150px" />
+                <h3>Centro de Costos</h3>
+                <p style="text-align:justify">Se ingresa al mantenimiento de clientes donde se puede agregar, editar o desactivar los centro de costos.</p>
+                <br />
+                <a class="btn btn-success" href="@Url.Action("Crear", "CentrosDeCostos", UsuarioLogueado)" title="Crear"><i class="glyphicon glyphicon-plus"></i></a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodosLosCentrosDeCostos", "CentrosDeCostos", UsuarioLogueado)" title="Consultar"><i class="glyphicon glyphicon-list-alt"></i></a>
+
+            </div>
+        @*</div>
+        <br /><br />
+        <div class="row text-center">*@
+
+            <div class="col-md-3">
+                <img src="~/Imagenes/Mantenimientos/Contratos.png" width="150px" />
+                <h3>Contratos</h3>
+                <p style="text-align:justify">Se ingresa al mantenimiento de contratos donde se puede agregar, editar o desactivar los clientes.</p>
+                <br />
+                <a class="btn btn-success" href="@Url.Action("Crear", "Contratos", UsuarioLogueado)" title="Crear"><i class="glyphicon glyphicon-plus"></i></a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodosLosContratos", "Contratos",UsuarioLogueado)" title="Consulta"><i class="glyphicon glyphicon-list-alt"></i></a>
+
+            </div>
+
+        </div>
+
+    </section>
+</body>
+
+<br /><br /><br /><br /><br /><br /><br /><br />

@@ -1,0 +1,273 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloVerSolicitud>
+
+@{
+    ViewBag.Title = "VerTodasLasSolicitudesDelClienteInterno";
+    String Estado = "";
+    String TipoSolicitud = "";
+    String TipoPreventa = "";
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>SOLICITUDES</h2>
+
+    <table class="table" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consecutivo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consultor)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoSolicitud)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoPreventa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCorportativa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaConCliente)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Estado)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink("Detalles", "ConsultarDetallesSolicitudInterna", new { id = item.Consecutivo })
+                    </td>
+                    <td>
+                        @*<a class="btn-circle" onclick="(@item.Consecutivo)" title="Ver adjuntos de la solicitud"><i class="glyphicon glyphicon-paperclip" style="font-size:22px; color: darkgreen"></i></a>*@
+                        <a class="btn-circle" onclick="AgregarAdjuntosComercial(@item.Consecutivo)" title="Agregar Observaciones"><i class="glyphicon glyphicon-paperclip" style="font-size:22px; color: darkgreen"></i></a>
+
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Consecutivo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titulo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Consultor)
+                    </td>
+                    <td>
+                        @if (item.TipoSolicitud == "1")
+                        {
+                            TipoSolicitud = "PREVENTA";
+                            @TipoSolicitud
+                        }
+                        else if (item.TipoSolicitud == "2")
+                        {
+                            TipoSolicitud = "IMPLEMENTACIÓN";
+                            @TipoSolicitud
+                        }
+                    </td>
+                    <td>
+                        @if (item.TipoPreventa == "1")
+                        {
+                            TipoPreventa = "GOBIERNO";
+                            @TipoPreventa
+                        }
+                        else if (item.TipoPreventa == "2")
+                        {
+                            TipoPreventa = "CORPORATIVO";
+                            @TipoPreventa
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaRegistro)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaCorportativa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaConCliente)
+                    </td>
+                    <td>
+                        @if (item.Estado == 1)
+                        {
+                            Estado = "SOLICITADO";
+                            @Estado
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>1</th>
+                <th>1</th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consecutivo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Consultor)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoSolicitud)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoPreventa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCorportativa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaConCliente)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Estado)
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+
+
+    <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+        <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('#tablaACambiar tfoot th').each(function () {
+                    var title = $(this).text();
+
+                    if (title == "1") { $(this).html('<label></label>'); } else {
+                        $(this).html('<input type="text" />');
+                    }
+                });
+                var table = $('#tablaACambiar').DataTable({
+                    "scrollY": 300,
+                    "scrollX": true,
+                    "language": {
+                        "sProcessing": "PROCESANDO...",
+                        "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                        "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                        "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                        "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                        "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                        "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                        "sInfoPostFix": "",
+                        "sSearch": "BUSCAR:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "CARGANDO...",
+                        "oPaginate": {
+                            "sFirst": "PRIMERO",
+                            "sLast": "ULTIMO",
+                            "sNext": "SIGUIENTE",
+                            "sPrevious": "ANTERIOR"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+                });
+                // Apply the search
+                table.columns().every(function () {
+                    var that = this;
+
+                    $('input', this.footer()).on('keyup change', function () {
+                        if (that.search() !== this.value) {
+                            that
+                                .search(this.value)
+                                .draw();
+                        }
+                    });
+                });
+
+            });
+        </script>
+
+        <script>
+             function ObtenerAdjuntosComercial(Consecutivo) {
+        $.ajax({
+            url: '@Url.Action("BuscarAdjuntoSolicitud", "SolicitudesInternas")',
+            type: "POST",
+            data: { Consecutivo: Consecutivo },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                    text: 'SE ESTA REALIZANDO LA BÚSQUEDA!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+                swal.close();
+            },
+            success: function (result) {
+                if (result.length <= 0) {
+                    swal({
+                        title: 'ESTA SOLICITUD NO TIENE ADJUNTOS',
+                        type: 'info',
+                        showCancelButton: false,
+                        allowEscapeKey: false
+                    })
+                } else {
+
+
+                        location.href = '@Url.Action("ListaAdjuntoObservacionComercial", "AdjuntosComercial")?Consecutivo=' + Consecutivo;
+
+
+                }
+            }
+
+
+
+        });
+
+            }
+
+
+            function AgregarAdjuntosComercial(Consecutivo) {
+
+                var usuario = '@Usuario.IDUSER';
+
+                //location.href = '@Url.Action("AdjuntosComercial", "AdjuntosComercial")' + '?USER=' + usuario + '&NUMSOLICITUD=' + Consecutivo;
+                location.href = '@Url.Action("AgregarObservacionesDeSolicitud", "SolicitudesInternas")' + '?id=' + Consecutivo + '&TipoConsulta=' + 'Solicitud';
+
+            }
+        </script>
+    }
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

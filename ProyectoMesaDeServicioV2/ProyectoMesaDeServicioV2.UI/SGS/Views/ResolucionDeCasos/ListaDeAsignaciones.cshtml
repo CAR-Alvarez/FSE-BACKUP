@@ -1,0 +1,284 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Tiquete>
+
+@{
+    ViewBag.Title = "ListaDeAsignaciones";
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>MIS ASIGNACIONES</h2>
+
+    <table class="table" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th></th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayName("TIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaEstimada)
+                </th>
+
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a href="#" data-toggle="modal" data-target="#CerrarCaso" onclick="PasarIdModal(@item.Id,@item.Consecutivo,@item.Estado)">
+                        <span class="glyphicon glyphicon-remove-circle"></span>
+                    </a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Consecutivo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Detalle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaEstimada)
+                </td>
+
+            </tr>
+        }
+        <tfoot>
+            <tr>
+                <th>1</th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayName("TIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaEstimada)
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div>
+        <!-- Modal -->
+        <div class="modal fade" id="CerrarCaso" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+             data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">CONCLUIR CASO</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label id="idAsignacion" style="display:none;"></label>
+                        <label id="idTiquete" style="display:none;"></label>
+                        <label id="idConsecutivo" style="display:none;"></label>
+                        <div class="row">
+                            <div class="col-lg-10">
+                                <label>Detalle del Cierre</label>
+                                <br />
+                                <textarea style="max-width:700px" class="form-control" type="text" rows="8" cols="120" placeholder="DETALLE DEL CIERRE" id="detalleDelCierre"></textarea>
+                            </div><!-- /.col-lg-6 -->
+                        </div><!-- /.row -->
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="RellenarCampos()">CONCLUIR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+        <script src="~/Scripts/DateTimePicker/moment.js"></script>
+        <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+        <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+        <script type="text/javascript">
+         function PasarIdModal(idAsignacion,idTiquete,consecutivo)
+        {
+             $('#idAsignacion').text(idAsignacion);
+             $('#idTiquete').text(idTiquete);
+             $('#idConsecutivo').text(consecutivo);
+        }
+        function RellenarCampos() {
+
+            var detalle = $('#detalleDelCierre').val();
+            if ($.trim(detalle) !== "") {
+             var idAsignacion = $('#idAsignacion').text();
+             var idTiquete = $('#idTiquete').text();
+                var idConsecutivo = $('#idConsecutivo').text();
+                var miObjeto = new Object();
+                miObjeto.IdAsignacion = idAsignacion;
+                miObjeto.IdTiquete =idTiquete;
+                miObjeto.ConsecutivoSubTiquete =idConsecutivo;
+                miObjeto.IDUSER = '@User.Identity.Name';
+                miObjeto.Detalle = detalle;
+                swal({
+                        title: 'AGREGAR',
+                        text: "¿ESTAS SEGURO QUE DESEAS CONCLUIR EL TIQUETE?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI, CONCLUIR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("ResolverTiquete", "ResolucionDeCasos")',
+                                type: "POST",
+                                data: miObjeto,
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTA CONCLUYENDO SU TIQUETE!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA GUARDADO',
+                                        text: "CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href = '@Url.Action("ListaDeAsignaciones", "ResolucionDeCasos", Usuario)';
+                                        }
+                                    })
+                             = $('#detalleDelCierre').val("");
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+            } else {
+                Swal.fire({
+                    title: 'INFORMACION',
+                    type: 'info',
+                    text: "¡El detalle es requerido para cerrar el caso!",
+                    showCloseButton: true,
+                    focusConfirm: false,
+                    confirmButtonText:
+                        '<i class="fa fa-thumbs-up"></i> OK!',
+                    confirmButtonAriaLabel: 'OK!'
+                })
+            }
+        }
+          $(document).ready(function () {
+        $('#tablaACambiar tfoot th').each(function () {
+            var title = $(this).text();
+
+            if (title == "1") { $(this).html('<label></label>'); } else {
+                $(this).html('<input type="text" />');
+            }
+        });
+        var table = $('#tablaACambiar').DataTable({
+            "scrollY": 300,
+            "scrollX": true,
+            "language": {
+                "sProcessing": "PROCESANDO...",
+                "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                "sInfoPostFix": "",
+                "sSearch": "BUSCAR:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "CARGANDO...",
+                "oPaginate": {
+                    "sFirst": "PRIMERO",
+                    "sLast": "ULTIMO",
+                    "sNext": "SIGUIENTE",
+                    "sPrevious": "ANTERIOR"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+        });
+        // Apply the search
+        table.columns().every(function () {
+            var that = this;
+
+            $('input', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+    });
+        </script>
+    }
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

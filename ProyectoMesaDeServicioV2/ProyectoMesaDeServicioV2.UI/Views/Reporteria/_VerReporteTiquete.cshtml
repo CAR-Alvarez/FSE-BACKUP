@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Tiquete>
+
+@{
+    ViewBag.Title = "_VerHistorialTiquete";
+
+}
+
+
+<table class="table table-striped" id="tablaTiquete">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NOMBRE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AREA)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DURACION)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DIVISION)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ESTADO)
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NOMBRE)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AREA)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DURACION)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DIVISION)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ESTADO)
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

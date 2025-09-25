@@ -1,0 +1,177 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Cola>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "ObtenerTodasLasColas";
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>COLAS</h2>
+    <br />
+    <p>
+        @Html.ActionLink("AGREGAR", "Agregar", new { CorreoElectronico = User.Identity.Name }, new { @class = "btn btn-success" })
+    </p>
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+            <thead class="thead-light">
+                <tr>
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDelResponsable)
+                    </th>
+                    <th width="70px">
+                        @Html.DisplayNameFor(model => model.CentroDeCostos)
+                    </th>
+
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <ul class="navbar-nav mr-auto">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                    <img src="~/Imagenes/IconosCorrectos32x32/lupa40x40.png" />
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    &nbsp;
+                                    &nbsp;
+                                    &nbsp;&nbsp;&nbsp;
+                                    <a href="@Url.Action("ObtenerServiciosPorCola","Cola", new { id = item.Id,CorreoElectronico = User.Identity.Name })" class="" data-toggle="tooltip" data-placement="top" title="Servicios">
+                                        <img src="~/Imagenes/IconosCorrectos32x32/servicio.png" />
+                                    </a>
+
+                                    <a href="@Url.Action("ObtenerDetallesDeLaCola","Cola", new { id = item.Id ,CorreoElectronico = User.Identity.Name})" class="" data-toggle="tooltip" data-placement="top" title="Ver Cola">
+
+
+                                        <img src="~/Imagenes/IconosCorrectos32x32/detalles.png" />
+                                    </a>
+
+                                </div>
+                            </li>
+
+                        </ul>
+
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreDelResponsable)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CentroDeCostos)
+                    </td>
+
+
+                </tr>
+            }
+            <tfoot>
+                <tr>
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDelResponsable)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CentroDeCostos)
+                    </th>
+
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+        });
+    </script>
+}

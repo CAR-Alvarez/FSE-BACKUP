@@ -1,0 +1,95 @@
+﻿@{
+
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+}
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+
+    <h2 class="text-center">SISTEMA DE GESTIÓN DE SERVICIOS</h2>
+    <br />
+    <div class="jumbotron">
+        <div class="text-center">
+
+            @if (Compania == "FSE")
+            {
+                <img src="~/Imagenes/Iconos/Font/Font Servicios Electromecánicos.png" style="width:25%" />
+            }
+            else
+            {
+                <img src="~/Imagenes/Iconos/Font/LOGO TECNOLOGIA.png" style="width:25%" />
+            }
+        </div>
+        <br />
+        <p class="text-center">Ponemos a su disposición una plataforma para gestionar sus peticiones de servicio.</p>
+        <p class="text-center">¡Seleccione un módulo al cual desea acceder!</p>
+        <br />
+        <div class="btn-group-lg" style="text-align:center">
+
+
+            @if (Compania != "FSE")
+            {
+                <a href="@Url.Action("TiquetesPendientes", "Gerencial", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Gerencial"> <img src="~/Imagenes/Iconos/icono-gerencial.png" width="70px" /></button>
+                </a>
+
+                <a href="@Url.Action("Index", "SolicitudesInternas", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Comercial"> <img src="~/Imagenes/Iconos/icono-comercial.png" width="70px" /></button>
+                </a>
+
+                <a href="@Url.Action("Dashboard", "Home", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title=" Mesa de Servicio"> <img src="~/Imagenes/Iconos/icono-mesa.png" width="70px" /></button>
+                </a>
+
+                <a href="@Url.Action("ListaDeAsignaciones", "ResolucionDeCasos", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Asignaciones"> <img src="~/Imagenes/Iconos/icono-asignaciones.png" width="70px" /></button>
+                </a>
+
+                <a href="@Url.Action("NoAutenticado", "Main")">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Soporte Técnico"> <img src="~/Imagenes/Iconos/icono-soporte.png" width="70px" /></button>
+                </a>
+                <a href="@Url.Action("Mantenimientos", "Mantenimientos", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Mantenimientos"> <img src="~/Imagenes/Iconos/icono-mantenimiento-png-6 (1).png" width="75px" /></button>
+                </a>
+                <a href="@Url.Action("FlujoTiquetes", "FlujoAtencion" ,new {UsuarioLogueado = Usuario.IDUSER, Usuario = Usuario.IDUSER})">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Flujo Atención de Tiquetes"> <img src="~/Imagenes/Iconos/Atencion.png" width="75px" /></button>
+                </a>
+            }
+            else
+            {
+                if (@ViewBag.Rol != "2")
+                {
+                    <a href="@Url.Action("Mantenimientos", "Mantenimientos", Usuario)">
+                        <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Mantenimientos"> <img src="~/Imagenes/Iconos/icono-mantenimiento-png-6 (1).png" width="75px" /></button>
+                    </a>
+                    <a href="@Url.Action("Dashboard", "Home", Usuario)">
+                        <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title=" Mesa de Servicio"> <img src="~/Imagenes/Iconos/icono-mesa.png" width="70px" /></button>
+                    </a>
+                }
+                <a href="@Url.Action("RecepcionDeEquipos", "Mantenimientos", Usuario)">
+                    <button class="btn" style="display:none" data-toggle="tooltip" data-placement="top" title="Atención Local"> <img src="~/Imagenes/Iconos/recepcion.png" width="75px" /></button>
+                </a>
+                <a href="@Url.Action("FlujoTiquetes", "FlujoAtencion" ,new {UsuarioLogueado = Usuario.IDUSER, Usuario = Usuario.IDUSER})">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Flujo Atención de Tiquetes"> <img src="~/Imagenes/Iconos/Atencion.png" width="75px" /></button>
+                </a>
+                <a href="@Url.Action("Index", "Reporteria", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Reportería"> <img src="~/Imagenes/Iconos/Reportes.png" width="75px" /></button>
+                </a>
+                <a href="@Url.Action("Index", "AgendaDinamica", Usuario)">
+                    <button class="btn" style="background-color:transparent" data-toggle="tooltip" data-placement="top" title="Agenda Dinámica"> <img src="~/Imagenes/Iconos/agenda.png" width="75px" /></button>
+                </a>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>¡INICIE SESIÓN Y VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

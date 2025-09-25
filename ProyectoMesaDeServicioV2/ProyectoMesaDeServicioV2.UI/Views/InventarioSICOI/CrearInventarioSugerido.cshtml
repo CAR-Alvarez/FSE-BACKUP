@@ -1,0 +1,1034 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Inventario.InventarioSugerido
+
+
+
+@{
+
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+    ViewBag.Title = "CrearInventarioSugerido";
+    Layout = "~/Views/Shared/_LayoutPrincipal.cshtml";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+    <!--***********************************-->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+
+
+
+}
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+<h2>Registro del Inventario</h2>
+
+<div class="modal fade" id="BuscadorInventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+     data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <p style="color:grey; font-family:Calibri;font-size:medium" >
+                    Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                </p>
+                <br />
+                <p style="color:grey; font-family:Calibri">Búsqueda de equipo para agregar como:<b><span style="color:grey; font-family:Calibri">ENTRANTE</span></b> </p>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-lg-3">
+
+                        <div class="input-group">
+                            <label>Serie:</label>
+                            <input type="text" class="form-control" id="serieABuscar">
+
+                        </div><!-- /input-group -->
+                    </div><!-- /.col-lg-6 -->
+
+                    <div class="col-lg-3">
+
+                        <div class="input-group">
+                            <label>Activo:</label>
+                            <input type="text" class="form-control" id="activoABuscar">
+
+                        </div><!-- /input-group -->
+                    </div><!-- /.col-lg-6 -->
+
+
+
+                    <div class="col-lg-3">
+                        @*<div class="col-lg-12">*@
+                        <div class="input-group">
+                            <br />
+                            <button type="button" id="BuscarElEquipo" class="btn btn-success">BUSCAR</button>
+
+                        </div><!-- /input-group -->
+                        <!--</div>-->
+                    </div>
+                </div><!-- /.row -->
+
+                <div style="text-align:center">
+                    <br />
+
+                </div>
+
+                <br />
+
+                <br />
+
+                <div class="table-responsive">
+
+                    <table class="table text-left table-striped table-hover" id="TablaDeEquipos">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>
+                                    <label style="text-align:center">PROYECTO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">EDIFICIO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">PISO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">SALA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">RACK</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">TIPO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">MARCA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">FAMILIA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">MODELO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">NOMBRE</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">IP_INTERNA1</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">SERIE</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">ACTIVO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">MONITOREABLE</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">FECHA ENTREGA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">UNIDAD PROGRAMATICA</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">ORDEN SERVICIO</label>
+                                </th>
+                                <th>
+                                    <label style="text-align:center">NUMERO ACTA</label>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+
+                    </table>
+                </div>
+                <div id="dvjson"></div>
+
+            </div>
+
+        </div>
+    </div>
+</div>  @*FIN MODAL*@
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+
+    <div class="form-horizontal">
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @* @Html.EditorFor(model => model.ID_PISO, new { htmlAttributes = new { @class = "form-control", @id = "IdPiso", style = "display:none" } })*@
+        @Html.EditorFor(model => model.ID_MODELO, new { htmlAttributes = new { @class = "form-control", @id = "IdModelo", style = "display:none" } })
+        @Html.EditorFor(model => model.ID, new { htmlAttributes = new { @class = "form-control", @id = "Id", style = "display:none" } })
+
+        <div class="row">
+            <!-- 1 -->
+            <div class="col-md-3">
+
+                <label id="labelMes" class="control-label col-md">TIPO ENTRADA:</label> <label style="color:red">*</label>
+
+                @Html.EditorFor(model => model.ENTRADA, new { htmlAttributes = new { @class = "form-control", @id = "miListaTipoEntradas", @readonly = "readonly" } })
+            </div>
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.ACTIVO, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                @Html.EditorFor(model => model.ACTIVO, new { htmlAttributes = new { @class = "form-control", @id = "Activo", required = true, @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.ACTIVO, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.EDIFICIO, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @*@Html.EditorFor(model => model.EDIFICIO, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.EDIFICIO, "", new { @class = "text-danger" })*@
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI")
+                {
+                    @Html.DropDownListFor(model => model.EDIFICIO, (SelectList)ViewBag.miListaViewEdificios, new { @class = "form-control js-example-basic-single", @id = "MiEdificio", required = true, @readonly = "readonly" })
+          
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.EDIFICIO, (SelectList)ViewBag.miListaViewEdificios, new { @class = "form-control js-example-basic-single", @id = "MiEdificio", required = true })
+                }
+                @Html.ValidationMessageFor(model => model.EDIFICIO, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.ID_PROYECTO, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+
+                @*@Html.EditorFor(model => model.ID_PROYECTO, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ID_PROYECTO, "", new { @class = "text-danger" })*@
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.DropDownListFor(model => model.ID_PROYECTO, (SelectList)ViewBag.miListaViewProyectos, new { @class = "form-control js-example-basic-single", @id = "listaDeNombresDeDepartamentos", required = true, @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.ID_PROYECTO, (SelectList)ViewBag.miListaViewProyectos, new { @class = "form-control js-example-basic-single", @id = "listaDeNombresDeDepartamentos", required = true })
+                }
+                @Html.ValidationMessageFor(model => model.ID_PROYECTO, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- 2 -->
+
+            <div class="col-md-3">
+                @*@Html.EditorFor(model => model.PISO, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.PISO, "", new { @class = "text-danger" })*@
+                @Html.LabelFor(model => model.PISO, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    //@Html.DropDownListFor(model => model.PISO, (SelectList)ViewBag.miListaViewPisos, new { @class = "form-control js-example-basic-single", @id = "IdPiso", required = true, @readonly = "readonly" })
+                    @Html.EditorFor(model => model.PISO, new { htmlAttributes = new { @class = "form-control", disabled = "disabled" } })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.PISO, (SelectList)ViewBag.miListaViewPisos, new { @class = "form-control js-example-basic-single", @id = "IdPiso", required = true })
+                }
+                <div id="Seesconde">
+                    @* @Html.EditorFor(model => model.PISO, new { htmlAttributes = new { @class = "form-control", disabled = "disabled" } })*@
+                </div>
+                @*<div id="FrmPisos" hidden>
+                        <select name="Piso" id="miListaAMostrar" class="form-control js-example-basic-single"></select>
+                    </div>*@
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.MODELO, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.DropDownListFor(model => model.MODELO, (SelectList)ViewBag.miListaViewModelos, new { @class = "form-control js-example-basic-single", @id = "MiModelo", required = true, @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.MODELO, (SelectList)ViewBag.miListaViewModelos, new { @class = "form-control js-example-basic-single", @id = "MiModelo", required = true })
+                }
+                @Html.ValidationMessageFor(model => model.MODELO, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.SERIE, htmlAttributes: new { @class = "control-label col-md" })
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.SERIE, new { htmlAttributes = new { @class = "form-control", @id = "Serie", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.SERIE, new { htmlAttributes = new { @class = "form-control", @id = "Serie" } })
+                }
+                @Html.ValidationMessageFor(model => model.SERIE, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.RACK, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.RACK, new { htmlAttributes = new { @class = "form-control", @id = "Rack", required = true, @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.RACK, new { htmlAttributes = new { @class = "form-control", @id = "Rack", required = true } })
+                }
+                @Html.ValidationMessageFor(model => model.RACK, "", new { @class = "text-danger" })
+
+            </div>
+
+        </div>
+
+        <div class="row">
+            <!-- 3 -->
+
+            <div class="col-md-3" style="display:none">
+                @Html.LabelFor(model => model.MONITOREABLE, htmlAttributes: new { @class = "control-label col-md", style = "display:none" })
+
+                <div class="checkbox" style="margin-left: 30%;display: none">
+                    @Html.EditorFor(model => model.MONITOREABLE, new { htmlAttributes = new { @id = "Monitoreable", style = "display:none" } })
+                    @Html.ValidationMessageFor(model => model.MONITOREABLE, "", new { @class = "text-danger", style = "display:none" })
+                </div>
+
+            </div>
+            @if (Session["ES_AP"].ToString() == "1")
+            {
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.MACADDRESS, htmlAttributes: new { @class = "control-label col-md" })
+                    @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                    {
+                        @Html.EditorFor(model => model.MACADDRESS, new { htmlAttributes = new { @class = "form-control", @id = "Macaddress", @readonly = "readonly" } })
+                    }
+                    else
+                    {
+                        @Html.EditorFor(model => model.MACADDRESS, new { htmlAttributes = new { @class = "form-control", @id = "Macaddress" } })
+                    }
+                    @Html.ValidationMessageFor(model => model.MACADDRESS, "", new { @class = "text-danger" })
+
+                </div>
+            }
+
+            else
+            {
+                <div class="col-md-3" style="display:none">
+                    @Html.LabelFor(model => model.MACADDRESS, htmlAttributes: new { @class = "control-label col-md" })
+                    @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                    {
+                        @Html.EditorFor(model => model.MACADDRESS, new { htmlAttributes = new { @class = "form-control", @id = "Macaddress", @readonly = "readonly" } })
+                    }
+                    else
+                    {
+                        @Html.EditorFor(model => model.MACADDRESS, new { htmlAttributes = new { @class = "form-control", @id = "Macaddress" } })
+                    }
+                    @Html.ValidationMessageFor(model => model.MACADDRESS, "", new { @class = "text-danger" })
+
+                </div>
+            }
+            <div class="col-md-3">
+                <label id="Siga" class="control-label col-md">SIGA:</label> <label style="color:red">*</label>
+
+                @if (!string.IsNullOrEmpty(Session["Siga"].ToString()))
+                {
+                    <input type="text" name="SIGA" class="form-control" id="ValorSiga" value="@Session["Siga"].ToString()" disabled>
+                }
+                else
+                {
+                    <input type="text" name="SIGA" class="form-control" id="ValorSiga" required>
+                }
+
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.SALA, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.SALA, new { htmlAttributes = new { @class = "form-control", @id = "Sala", required = true, @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.SALA, new { htmlAttributes = new { @class = "form-control", @id = "Sala", required = true } })
+                }
+                @Html.ValidationMessageFor(model => model.SALA, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.NOMBRE, htmlAttributes: new { @class = "control-label col-md" }) <label style="color:red">*</label>
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.NOMBRE, new { htmlAttributes = new { @class = "form-control", @id = "Nombre", required = true, @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.NOMBRE, new { htmlAttributes = new { @class = "form-control", @id = "Nombre", required = true } })
+                }
+                @Html.ValidationMessageFor(model => model.NOMBRE, "", new { @class = "text-danger" })
+
+            </div>
+
+        </div>
+
+        <div class="row">
+            <!-- 4 -->
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.UNIDAD_PROGRAMATICA, htmlAttributes: new { @class = "control-label col-md", style = "display:none" }) @*<label style="color:red">*</label>*@
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.UNIDAD_PROGRAMATICA, new { htmlAttributes = new { @class = "form-control", @id = "UnidadProgramatica", required = true, style = "display:none" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.UNIDAD_PROGRAMATICA, new { htmlAttributes = new { @class = "form-control", @id = "UnidadProgramatica", required = true, style = "display:none" } })
+                    @Html.ValidationMessageFor(model => model.UNIDAD_PROGRAMATICA, "", new { @class = "text-danger", style = "display:none" })
+                }
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.FECHA_ENTREGA, htmlAttributes: new { @class = "control-label col-md", style = "display:none" }) @*<label style="color:red">*</label>*@
+                @Html.EditorFor(model => model.FECHA_ENTREGA, new { htmlAttributes = new { @class = "form-control", style = "display:none", @id = "FechaEntrega" } })
+
+                @*<div class='input-group date' id='Fecha_DeEntrega'>
+                        @Html.EditorFor(model => model.FECHA_ENTREGA, new { htmlAttributes = new { @class = "form-control", @id = "FechaEntrega", required = true } })
+                        <span class="input-group-addon">
+                            <span class="glyphicon glyphicon-calendar"></span>
+                        </span>
+                    </div>*@
+                @Html.ValidationMessageFor(model => model.FECHA_ENTREGA, "", new { @class = "text-danger", style = "display:none" })
+
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.NUMERO_ACTA, htmlAttributes: new { @class = "control-label col-md", style = "display:none" }) @*<label style="color:red">*</label>*@
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.NUMERO_ACTA, new { htmlAttributes = new { @class = "form-control", @id = "NumeroActa", required = true, style = "display:none" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.NUMERO_ACTA, new { htmlAttributes = new { @class = "form-control", @id = "NumeroActa", required = true, @readonly = "readonly", style = "display:none" } })
+                }
+                @Html.ValidationMessageFor(model => model.NUMERO_ACTA, "", new { @class = "text-danger", style = "display:none" })
+
+            </div>
+
+        </div>
+
+        <div class="row">
+            <!-- 5 -->
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.IP_INTERNA, htmlAttributes: new { @class = "control-label col-md" })
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.IP_INTERNA, new { htmlAttributes = new { @class = "form-control", @id = "IP_Interna", required = true, @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.IP_INTERNA, new { htmlAttributes = new { @class = "form-control", @id = "IP_Interna", required = true } })
+                }
+                @Html.ValidationMessageFor(model => model.IP_INTERNA, "", new { @class = "text-danger" })
+
+            </div>
+
+            @*<select name="TipoEntrada" id="miListaTipoEntradas" class="form-control js-example-basic-single">
+
+                    <option selected="selected">SELECCIONE</option>
+                    <option value="1">SALIENTE</option>
+                    <option value="2">ENTRANTE</option>
+
+                </select>*@
+
+        <div class="col-md-3">
+            @Html.LabelFor(model => model.PUERTO_ASOCIADO, htmlAttributes: new { @class = "control-label col-md" })
+            @if (Session["ENTRADA"].ToString() == "SALIENTE")
+            {
+                if (Session["MODIFICABLE"].ToString() == "SI" && Session["ENTRADA"].ToString() == "SALIENTE")
+                {
+                    @Html.EditorFor(model => model.PUERTO_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "PuertoAsociado" } })
+
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.PUERTO_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "PuertoAsociado", @readonly = "readonly" } })
+
+
+                }
+                //@Html.EditorFor(model => model.PUERTO_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "PuertoAsociado", @readonly = "readonly" } })
+            }
+            else
+            {
+                @Html.EditorFor(model => model.PUERTO_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "PuertoAsociado" } })
+            }
+
+
+            @Html.ValidationMessageFor(model => model.PUERTO_ASOCIADO, "", new { @class = "text-danger" })
+
+        </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.SWITCH_ASOCIADO, htmlAttributes: new { @class = "control-label col-md" })
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.SWITCH_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "SwitchAsociado", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.SWITCH_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "SwitchAsociado" } })
+                }
+                @Html.ValidationMessageFor(model => model.SWITCH_ASOCIADO, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.IP_SWITCH_ASOCIADO, htmlAttributes: new { @class = "control-label col-md" })
+                @if (Session["ENTRADA"].ToString() == "SALIENTE" || Session["MODIFICABLE"].ToString() == "SI" )
+                {
+                    @Html.EditorFor(model => model.IP_SWITCH_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "Ip_SwitchAsociado", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.IP_SWITCH_ASOCIADO, new { htmlAttributes = new { @class = "form-control", @id = "Ip_SwitchAsociado" } })
+                }
+                @Html.ValidationMessageFor(model => model.IP_SWITCH_ASOCIADO, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-3" style="display:none">
+
+                @Html.LabelFor(model => model.ORDEN_SERVICIO, htmlAttributes: new { @class = "control-label col-md" })
+                @Html.EditorFor(model => model.ORDEN_SERVICIO, new { htmlAttributes = new { @class = "form-control", @id = "OrdenServicio" } })
+                @Html.ValidationMessageFor(model => model.ORDEN_SERVICIO, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+
+
+    </div>
+    <input type="text" value="@Usuario.IDUSER" id="User" hidden />
+
+
+    <div class="form-horizontal">
+        <br />
+        <div class="row">
+            <div class="col-md-4">
+
+                <a id="Agregar" class="btn btn-success" href="#">GUARDAR</a>&nbsp;&nbsp;
+                <a id="Cancelar" class="btn btn-danger" href="#">CANCELAR</a>
+
+            </div>
+        </div>
+        <br />
+        <br />
+    </div>
+
+}
+@section Scripts {
+
+    @* SCRIPTS DE HUBS *@
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="~/signalr/hubs"></script>
+    @* --------------------------------------------------------------------- *@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+
+
+    <script>
+        $(document).ready(function () {
+            var value = $("#FechaEntrega").val(); //parameter value
+            if (value === "") {
+                $('#Fecha_DeEntrega').datetimepicker();
+            } else {
+
+            }
+
+        });
+    </script>
+
+    <script>
+
+   $("#MiEdificio").change(function ObtenerPisos() {
+    var value =$("#MiEdificio").val(); //parameter value
+       $("#IdPiso").empty();
+       $("#IdPiso").prop('selectedIndex' ,0);
+                   $.ajax({
+                        url: '@Url.Action("ConsultarPisos", "InventarioSICOI")',
+                        type: "POST",
+                        data: { Edificio: value},
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            $('#IdPiso').append('<option value="0">SELECCIONE PISO</option>');
+                            for (i = 0; i < result.length; i++) {
+                                $('#IdPiso').append('<option value="'+result[i].ID+'">'+result[i].NOMBRE+'</option>');
+                            }
+
+                                  if (result.length >=1) {
+                                      document.getElementById('FrmPisos').style.display = "block"
+                                       document.getElementById('Seesconde').style.display = "none"
+
+                            }
+                            else {
+                                document.getElementById('FrmPisos').style.display = "none"
+                                 document.getElementById('Seesconde').style.display = "block"
+                            }
+
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            document.getElementById('FrmPisos').style.display = "none"
+                            console.log(result);
+                            return false;
+                        }
+                    });
+             });
+    </script>
+
+
+
+    @* INICIO LOGICA DE INSERCIÓN AL INVENTARIO SICOI *@
+
+    <script>
+        $("#Agregar").click(function () {
+            //ASIGNACION DE VARIABLES
+            var IDPROYECTO = $("#listaDeNombresDeDepartamentos").val();
+            var IDPISO = $("#IdPiso").val();
+            var MODELO = $("#IdModelo").val();
+            var EDIFICIO = $("#MiEdificio").val();
+            var NOMBRE = $("#Nombre").val();
+            var SALA = $("#Sala").val();
+            var RACK = $("#Rack").val();
+            //var IDMODELO = $("#IdModelo").val();
+            var IPINTERNA = $("#IP_Interna").val();
+            var MONITOREABLE = $("#Monitoreable").val();
+            var FECHAENTREGA = $("#FechaEntrega").val();
+            var NUMACTA = $("#NumeroActa").val();
+            var UNIDADPROGRAMATICA = $("#UnidadProgramatica").val();
+            var ORDENSERVICIO = $("#OrdenServicio").val();
+            var ACTIVO = $("#Activo").val();
+            var SERIE = $("#Serie").val();
+            var MACADDRESS = $("#Macaddress").val();
+            var SWITCHASOCIADO = $("#SwitchAsociado").val();
+            var IPSWICTHASOCIADO = $("#Ip_SwitchAsociado").val();
+            var PUERTOASOCIADO = $("#PuertoAsociado").val();
+            var ID = $("#Id").val();
+            var SIGA = $("#ValorSiga").val();
+
+
+            var tipoEntrada = document.getElementById('miListaTipoEntradas').value;
+            //var Modificable = Session["MODIFICABLE"].ToString(); 
+            var UsuarioLogueado = document.getElementById('User').value;
+            var ElModelo = new Object();
+
+            //ASIGNACION AL MODELO
+            ElModelo.ID_PROYECTO = IDPROYECTO;
+            ElModelo.ID_PISO= IDPISO;
+            ElModelo.MODELO = MODELO;
+            ElModelo.EDIFICIO = EDIFICIO;
+            ElModelo.NOMBRE = NOMBRE;
+            ElModelo.SALA = SALA;
+            ElModelo.RACK = RACK;
+            ElModelo.IP_INTERNA = IPINTERNA;
+            ElModelo.MONITOREABLE = MONITOREABLE;
+            ElModelo.FECHA_ENTREGA = FECHAENTREGA;
+            ElModelo.NUMERO_ACTA = NUMACTA;
+            ElModelo.UNIDAD_PROGRAMATICA = UNIDADPROGRAMATICA;
+            ElModelo.ACTIVO = ACTIVO;
+            ElModelo.SERIE = SERIE;
+            ElModelo.MACADDRESS = MACADDRESS;
+            ElModelo.SWITCH_ASOCIADO = SWITCHASOCIADO;
+            ElModelo.IP_SWITCH_ASOCIADO = IPSWICTHASOCIADO;
+            ElModelo.PUERTO_ASOCIADO = PUERTOASOCIADO;
+            ElModelo.ID = ID;
+            ElModelo.ORDEN_SERVICIO = ORDENSERVICIO;
+
+            var MensajeMostrar = "";
+            var Tipo = "";
+            var MesajeFinal = "";
+            if (tipoEntrada == "SALIENTE") {
+                MensajeMostrar = "Está seguro que desea retirar este equipo";
+                Tipo = "Sí, retirar!";
+                MesajeFinal = "El equipo ha sido retirado"
+            } else if (tipoEntrada == "ENTRANTE") {
+                MensajeMostrar = "Está seguro que desea agregar este equipo al inventario?";
+                Tipo = "Sí, agregar!";
+                MesajeFinal = "El equipo ha sido agregado";
+            } else if (tipoEntrada == "ACTUALIZACIÓN") {
+                  MensajeMostrar = "Está seguro que desea modificar este dato del equipo?";
+                Tipo = "Sí, modificar!";
+                MesajeFinal = "El equipo ha sido modificado";
+            }
+
+             swal({
+
+                title: MensajeMostrar,
+                text: "Esta acción no se puede revertir!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: Tipo
+             }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("InsertarInventario", "InventarioSICOI")',
+                        type: "POST",
+                        data: {ElNuevoInventario: ElModelo,tipoEntrada: tipoEntrada, Usuario : UsuarioLogueado,SIGA:SIGA,},
+
+                        success: function (result) {
+                            if (result==="Exito") {
+                                   //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: MesajeFinal,
+                                text: "Con exito!",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                   //window.location.href = '@Url.Action("Index", "SolicitudesClientes", Usuario)';
+                                     $("#listaDeNombresDeDepartamentos").val("");
+                                        $("#IdPiso").val("");
+                                        $("#IdModelo").val("");
+                                        $("#MiEdificio").val("");
+                                        $("#Nombre").val("");
+                                        $("#Sala").val("");
+                                        $("#Rack").val("");
+                                        $("#IP_Interna").val("");
+                                        $("#Monitoreable").val("");
+                                        $("#FechaEntrega").val("");
+                                        $("#NumeroActa").val("");
+                                        $("#UnidadProgramatica").val("");
+                                        $("#OrdenServicio").val("");
+                                        $("#Activo").val("");
+                                        $("#Serie").val("");
+                                        $("#Macaddress").val("");
+                                        $("#SwitchAsociado").val("");
+                                        $("#Ip_SwitchAsociado").val("");
+                                        $("#PuertoAsociado").val("");
+                                        $("#Id").val("");
+                                        //$("#ValorSiga").val("");
+
+                                    var usuario = $("#User").val();
+                                        var siga = $("#ValorSiga").val();
+                                    if (tipoEntrada =="SALIENTE") {
+                                        $('#BuscadorInventario').modal('show');
+                                    } else {
+                                        var url = '@Url.Action("../AdjuntosClientes/AdjuntosClientes")' + '?USER=' + usuario +'&SIGA='+siga;
+                                      window.location.href = url;
+
+                                    }
+                                      @*swal({
+                                        title: 'Desea agregar un adjunto a este equipo?',
+                                        text: "Esta acción no se puede revertir!",
+                                        type: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#3085d6',
+                                        cancelButtonColor: '#d33',
+                                        confirmButtonText: 'Si, agregar!'
+                                     }).then((isConfirm) => {
+                                         if (isConfirm.value) {
+                                              var url = '@Url.Action("../AdjuntosClientes/AdjuntosClientes")' + '?USER=' + usuario +'&SIGA='+siga;
+                                         window.location.href = url;
+                                         } else {
+                                              window.location.href = '@Url.Action("Index", "SolicitudesClientes",Usuario)';
+                                         }
+
+                                       })*@
+                                }
+                            })
+
+                            }
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'Oops...',
+                                text: 'Ha ocurrido un error!',
+                            });
+                            return false;
+                        }
+                    });
+                }
+            })
+
+        });
+    </script>
+
+    <script>
+                    $("#Cancelar").click(function ()
+                    {
+                     window.location.href = '@Url.Action("Index", "SolicitudesClientes", Usuario)';
+                   });
+    </script>
+
+
+}
+
+@*<script src="~/Scripts/DataTable/jquery.dataTables.js"></script>*@
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script>
+            //$("#cerrarModal").click(function () {
+            //    $("#TablaDeEquipos tbody tr").remove();
+            //});
+
+
+            $("#BuscarElEquipo").click(function () {
+                var Activo = $("#activoABuscar").val();
+                var Serie = $("#serieABuscar").val();
+
+                $("#TablaDeEquipos tbody tr").remove();
+
+                if (Activo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return Editar(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Editar"><i class="fa fa-edit"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                 var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                else if (Serie !== '' && Activo =='') {
+                     $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return Editar(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Editar"><i class="fa fa-edit"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                 var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+
+                            }
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                });
+
+
+
+</script>
+
+<script type="">
+function Editar(ACTIVO,SERIE) {
+
+    var UsuarioLogueado = document.getElementById('User').value;
+    var url = '@Url.Action("../InventarioSICOI/CrearInventarioSugerido")' + '?ACTIVO=' + ACTIVO +'&SERIE='+SERIE +'&Usuario='+ UsuarioLogueado;
+    window.location.href = url;
+
+
+}
+</script>
+
+<script>
+    $("#MiEdificio").select2();
+</script>

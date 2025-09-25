@@ -1,0 +1,570 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Ubicacion
+
+<style>
+    #map {
+        height: 500px;
+        width: 100%;
+    }
+
+    #right-panel {
+        font-family: 'Roboto','sans-serif';
+        line-height: 30px;
+        padding-left: 10px;
+    }
+
+        #right-panel select, #right-panel input {
+            font-size: 15px;
+        }
+
+        #right-panel select {
+            width: 100%;
+        }
+
+        #right-panel i {
+            font-size: 12px;
+        }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #right-panel {
+        margin: 20px;
+        border-width: 2px;
+        width: 20%;
+        height: 400px;
+        float: left;
+        text-align: left;
+        padding-top: 0;
+    }
+
+    #directions-panel {
+        margin-top: 10px;
+        background-color: #FFEE77;
+        padding: 10px;
+        overflow: scroll;
+        height: 174px;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerMapa";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+}
+<br />
+<h2>Mapa de Técnicos</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @*<body onLoad="setInterval('initMap()',3000);">*@
+    <div class="form-horizontal">
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="row">
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.IdTiquete, new { htmlAttributes = new { @class = "form-control" } })<br />
+                @Html.DropDownList("listaDeTiquetes", (SelectList)ViewBag.miListaDeTiquetesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "listaDeTiquetes" })
+            </div>
+
+        </div>
+    </div>
+
+    @*</body>*@
+}
+
+
+<br />
+<br />
+<div id="map"></div>
+
+@section Scripts {
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script async defer
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAGMS-dcZHUKeqme8HVHWIzoH-x4yExEs0&callback=initMap">
+    </script>
+
+    @* <script>
+         function initMap() {
+             var service = new google.maps.DirectionsService;
+             var map = new google.maps.Map(document.getElementById('map'));
+
+             // list of points
+             var stations = [
+                       {
+             lat: 10.091108,
+             lng: -84.4756982,
+             name: 'Station 1'
+         },
+         {
+             lat: 10.091100515323125,
+             lng: -84.47650982743578,
+             name: 'Station 2'
+         },
+         {
+             lat: 10.092891735137373,
+             lng: -84.47689372686166,
+             name: 'Station 3'
+         },
+         {
+             lat: 10.094008120072651,
+             lng: -84.47836920596619,
+             name: 'Station 4'
+         },
+         {
+             lat: 10.095259488715703,
+             lng: -84.47970003206443,
+             name: 'Station 5'
+         },
+         {
+             lat: 10.097013132417983,
+             lng: -84.48030153026878,
+             name: 'Station 6'
+         },
+         {
+             lat: 10.09883169909045,
+             lng: -84.48042824883281,
+             name: 'Station 7'
+         },
+         {
+             lat: 10.100642905723001,
+             lng: -84.48006417319117,
+             name: 'Station 8'
+         },
+         {
+             lat: 10.101581182169758,
+             lng: -84.48170260584506,
+             name: 'Station 9'
+         },
+         {
+             lat: 10.102415,
+             lng: -84.4837035,
+             name: 'Station 10'
+         },
+         {
+             lat: 10.103426571311273,
+             lng: -84.48179490167824,
+             name: 'Station 11'
+         },
+         {
+             lat: 10.103762374501114,
+             lng: -84.4836793456556,
+             name: 'Station 12'
+         },
+         {
+             lat: 10.104907258361381,
+             lng: -84.48513597577868,
+             name:'Station 13'
+         },
+         {
+             lat: 10.105687077931618,
+             lng: -84.48688492065456,
+             name: 'Station 14'
+         },
+         {
+             lat: 10.107257134588174,
+             lng: -84.48585481663602,
+             name: 'Station 15'
+         },
+         {
+             lat: 10.109011430702274,
+             lng: -84.48516664900588,
+            name: 'Station 16'
+         },
+         {
+             lat: 10.110736448841786,
+             lng: -84.48590159489771,
+             name: 'Station 17'
+         },
+         {
+             lat: 10.112486858346424,
+             lng: -84.4853435325376,
+             name: 'Station 18'
+         },
+         {
+             lat: 10.114211781693212,
+             lng: -84.48597890969529,
+            name: 'Station 19'
+         },
+         {
+             lat: 10.115980769309191,
+             lng: -84.48552003394444,
+            name: 'Station 20'
+         },
+         {
+             lat: 10.117735718014538,
+             lng: -84.48610184351674,
+            name: 'Station 21'
+         },
+         {
+             lat: 10.118705565794198,
+             lng: -84.48453276930053,
+            name: 'Station 22'
+         },
+         {
+             lat: 10.120123383472764,
+             lng:-84.48334550011305,
+             name: 'Station 23'
+         },       {
+             lat: 10.121976583866006,
+             lng: -84.483178884421,
+             name: 'Station 24'
+         },
+         {
+             lat: 10.123713718352235,
+             lng: -84.48375164658498,
+             name: 'Station 25'
+         }, {
+             lat: 10.123343320069102,
+             lng: -84.48558552260802,
+             name: 'Station 26'
+         }
+        ,
+         {
+             lat: 10.124781413543921,
+             lng: -84.48676618692052,
+             name: 'Station 27'
+                 },
+                 {
+             lat: 10.125979424128266,
+             lng: -84.48816369345055,
+             name:'Station 28'
+         },
+         {
+             lat: 10.1378972,
+             lng: -84.5212,
+             name: 'Station 29'
+         }, {
+             lat: 10.137914351218992,
+             lng: -84.52117721982613,
+             name: 'Station 30'
+         },
+
+
+
+         {lat: 48.9812840, lng: 21.2171920, name: 'Station 1'},
+         {lat: 48.9832841, lng: 21.2176398, name: 'Station 2'},
+         {lat: 48.9856443, lng: 21.2209088, name: 'Station 3'},
+         {lat: 48.9861461, lng: 21.2261563, name: 'Station 4'},
+         {lat: 48.9874682, lng: 21.2294855, name: 'Station 5'},
+         {lat: 48.9909244, lng: 21.2295512, name: 'Station 6'},
+         {lat: 48.9928871, lng: 21.2292352, name: 'Station 7'},
+         {lat: 48.9921334, lng: 21.2246742, name: 'Station 8'},
+         {lat: 48.9943196, lng: 21.2234792, name: 'Station 9'},
+         {lat: 48.9966345, lng: 21.2221262, name: 'Station 10'},
+         {lat: 48.9981191, lng: 21.2271386, name: 'Station 11'},
+         {lat: 49.0009168, lng: 21.2359527, name: 'Station 12'},
+         {lat: 49.0017950, lng: 21.2392890, name: 'Station 13'},
+         {lat: 48.9991912, lng: 21.2398272, name: 'Station 14'},
+         {lat: 48.9959850, lng: 21.2418410, name: 'Station 15'},
+         {lat: 48.9931772, lng: 21.2453901, name: 'Station 16'},
+         {lat: 48.9963512, lng: 21.2525850, name: 'Station 17'},
+         {lat: 48.9985134, lng: 21.2508423, name: 'Station 18'},
+         {lat: 49.0085000, lng: 21.2508000, name: 'Station 19'},
+         {lat: 49.0093000, lng: 21.2528000, name: 'Station 20'},
+         {lat: 49.0103000, lng: 21.2560000, name: 'Station 21'},
+         {lat: 49.0112000, lng: 21.2590000, name: 'Station 22'},
+         {lat: 49.0124000, lng: 21.2620000, name: 'Station 23'},
+         {lat: 49.0135000, lng: 21.2650000, name: 'Station 24'},
+         {lat: 49.0149000, lng: 21.2680000, name: 'Station 25'},
+         {lat: 49.0171000, lng: 21.2710000, name: 'Station 26'},
+         {lat: 49.0198000, lng: 21.2740000, name: 'Station 27'},
+                 { lat: 49.0305000, lng: 21.3000000, name: 'Station 29' },
+                 { lat: 49.0304000, lng: 21.3000000, name: 'Station 30' },
+                 { lat: 49.0306000, lng: 21.3000000, name: 'Station 31' },
+                 { lat: 49.0309000, lng: 21.3000000, name: 'Station 32' },
+                                         {lat: 49.03010000, lng: 21.3000000, name: 'Station 33'},
+
+    // ... as many other stations as you need
+    ];
+
+    // Zoom and center map automatically by stations (each station will be in visible map area)
+    var lngs = stations.map(function (station) { return station.lng; });
+    var lats = stations.map(function (station) { return station.lat; });
+    map.fitBounds({
+    west: Math.min.apply(null, lngs),
+    east: Math.max.apply(null, lngs),
+    north: Math.min.apply(null, lats),
+    south: Math.max.apply(null, lats),
+    });
+
+    // Show stations on the map as markers
+    for (var i = 0; i < stations.length; i++) {
+    new google.maps.Marker({
+    position: stations[i],
+    map: map,
+    title: stations[i].name
+    });
+    }
+
+    // Divide route to several parts because max stations limit is 25 (23 waypoints + 1 origin + 1 destination)
+    for (var i = 0, parts = [], max = 25 - 1; i < stations.length; i = i + max)
+    parts.push(stations.slice(i, i + max + 1));
+
+    // Service callback to process service results
+    var service_callback = function (response, status) {
+    if (status != 'OK') {
+    console.log('Directions request failed due to ' + status);
+    return;
+    }
+    var renderer = new google.maps.DirectionsRenderer;
+    renderer.setMap(map);
+    renderer.setOptions({ suppressMarkers: true, preserveViewport: true });
+    renderer.setDirections(response);
+    };
+
+    // Send requests to service to get route (for stations count <= 25 only one request will be sent)
+    for (var i = 0; i < parts.length; i++) {
+    // Waypoints does not include first station (origin) and last station (destination)
+    var waypoints = [];
+    for (var j = 1; j < parts[i].length - 1; j++)
+    waypoints.push({ location: parts[i][j], stopover: false });
+    // Service options
+    var service_options = {
+    origin: parts[i][0],
+    destination: parts[i][parts[i].length - 1],
+    waypoints: waypoints,
+    travelMode: 'DRIVING'
+    };
+    // Send request
+    service.route(service_options, service_callback);
+    }
+    }
+    </script>*@
+    
+        <script type="text/javascript">
+
+
+            function initMap() {
+                var directionsService = new google.maps.DirectionsService;
+                var directionsDisplay = new google.maps.DirectionsRenderer;
+                var map = new google.maps.Map(document.getElementById('map'), {
+                    zoom: 12,
+                    center: { lat: 9.952876, lng: -84.109057 }
+                });
+                directionsDisplay.setMap(map);
+            }
+
+            $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+                $('.js-example-basic-single').select2();
+                $("#listaDeTiquetes").change(function () {
+
+
+                    var NumeroDeTiquete = $("#listaDeTiquetes").val();
+
+                    $.ajax({
+                        url: '/Mapa/ObtenerUbicaciones',
+                        type: "POST",
+                        data: {
+                            NumeroDeTiquete: NumeroDeTiquete
+                        },
+                        beforeSend: function () {
+
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            swal.close();
+                            var service = new google.maps.DirectionsService;
+                            var map = new google.maps.Map(document.getElementById('map'));
+
+                            // list of points
+                            var stations = [];
+                            var result = result.WayPoints;
+                            var contadorDeVector = 1;
+                            for (var i = 0; i < result.length; i++) {
+                                stations.push(
+                                    {
+                                        lat: parseFloat(result[i].lat),
+                                        lng: parseFloat(result[i].lng),
+                                        name: 'Station ' + contadorDeVector
+
+                                    }
+                                );
+                                      contadorDeVector++;
+                            }
+
+                            // Zoom and center map automatically by stations (each station will be in visible map area)
+                            var lngs = stations.map(function (station) { return parseFloat(station.lng); });
+                            var lats = stations.map(function (station) { return parseFloat(station.lat); });
+                            map.fitBounds({
+                                west: Math.min.apply(null, lngs),
+                                east: Math.max.apply(null, lngs),
+                                north: Math.min.apply(null, lats),
+                                south: Math.max.apply(null, lats),
+                            });
+
+                            // Show stations on the map as markers
+                            for (var i = 0; i < stations.length; i++) {
+                                new google.maps.Marker({
+                                    position: stations[i],
+                                    map: map,
+                                    title: stations[i].name
+                                });
+                            }
+
+                            // Divide route to several parts because max stations limit is 25 (23 waypoints + 1 origin + 1 destination)
+                            for (var i = 0, parts = [], max = 10 - 1; i < stations.length; i = i + max)
+                                parts.push(stations.slice(i, i + max + 1));
+
+                            // Service callback to process service results
+                            var service_callback = function (response, status) {
+                                if (status != 'OK') {
+                                    console.log('Directions request failed due to ' + status);
+                                    return;
+                                }
+                                var renderer = new google.maps.DirectionsRenderer;
+                                renderer.setMap(map);
+                                renderer.setOptions({ suppressMarkers: true, preserveViewport: true });
+                                renderer.setDirections(response);
+                            };
+
+                            // Send requests to service to get route (for stations count <= 25 only one request will be sent)
+                            for (var i = 0; i < parts.length; i++) {
+                                // Waypoints does not include first station (origin) and last station (destination)
+                                var waypoints = [];
+                                for (var j = 1; j < parts[i].length - 1; j++)
+                                    waypoints.push({ location: parts[i][j], stopover: false });
+                                // Service options
+                                var service_options = {
+                                    origin: parseFloat(parts[i][0]),
+                                    destination: parseFloat(parts[i][parts[i].length - 1]),
+                                    waypoints: waypoints,
+                                    travelMode: 'DRVING'
+                                };
+                                // Send request
+                                service.route(service_options, service_callback);
+                            }
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+
+
+
+                });
+            });
+
+
+        </script>
+        @*
+            <script type="text/javascript">
+
+                function initMap() {
+                    var directionsService = new google.maps.DirectionsService;
+                    var directionsDisplay = new google.maps.DirectionsRenderer;
+                    var map = new google.maps.Map(document.getElementById('map'), {
+                        zoom: 12,
+                        center: { lat: 9.952876, lng: -84.109057 }
+                    });
+                    directionsDisplay.setMap(map);
+                }
+
+                $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+                    $('.js-example-basic-single').select2();
+                    $("#listaDeTiquetes").change(function () {
+
+                        var directionsService = new google.maps.DirectionsService;
+                        var directionsDisplay = new google.maps.DirectionsRenderer;
+                        var map = new google.maps.Map(document.getElementById('map'), {
+                            zoom: 12,
+                            center: { lat: 9.952876, lng: -84.109057 }
+                        });
+                        directionsDisplay.setMap(map);
+
+                        var NumeroDeTiquete = $("#listaDeTiquetes").val();
+
+                        $.ajax({
+                            url: '/Mapa/ObtenerUbicaciones',
+                            type: "POST",
+                            data: {
+                                NumeroDeTiquete: NumeroDeTiquete
+                            },
+                            beforeSend: function () {
+
+                                //mientras carga
+                                swal({
+                                    title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                    text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                swal.close();
+
+                                var waypts = [];
+
+                                var checkboxArray = [];
+                                checkboxArray = result.WayPoints;
+                                var Array = result.WayPoints;
+                                for (var i = 0; i < checkboxArray.length; i++) {
+                                    if (checkboxArray[i].selected) {
+                                        waypts.push({
+                                            location: checkboxArray[i].value,
+                                            stopover: true
+                                        });
+                                    }
+                                }
+                                directionsService.route({
+                                    origin: result.LocationStart,
+                                    destination: result.LocationEnd,
+                                    waypoints: waypts,
+                                    optimizeWaypoints: false,
+                                    travelMode: 'DRIVING'
+                                }, function (response, status) {
+                                        if (status === 'OK') {
+                                            response.request.waypoints = Array;
+                                        directionsDisplay.setDirections(response);
+                                        var route = response.routes[0];
+
+                                    } else {
+                                        window.alert('Directions request failed due to ' + status);
+                                    }
+                                });
+                            },
+                            error: function (result) {
+                                //hay error
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR!'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+
+
+
+                    });
+                });
+
+
+            </script>
+            *@
+}

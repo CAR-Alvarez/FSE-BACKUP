@@ -1,0 +1,894 @@
+﻿<style>
+
+    .shadow {
+        box-shadow: 0 0 20px gray;
+    }
+
+    .panel-style {
+        max-width: 800px;
+    }
+
+
+    .morris-hover {
+        position: absolute;
+        z-index: 1000;
+    }
+
+        .morris-hover.morris-default-style {
+            border-radius: 10px;
+            padding: 6px;
+            color: #666;
+            background: rgba(255, 255, 255, 0.8);
+            border: solid 2px rgba(230, 230, 230, 0.8);
+            font-family: sans-serif;
+            font-size: 12px;
+            text-align: center;
+        }
+
+            .morris-hover.morris-default-style .morris-hover-row-label {
+                font-weight: bold;
+                margin: 0.25em 0;
+            }
+
+            .morris-hover.morris-default-style .morris-hover-point {
+                white-space: nowrap;
+                margin: 0.1em 0;
+            }
+
+    svg {
+        width: 100%;
+    }
+
+    img {
+        display: block;
+        margin: auto;
+    }
+</style>
+@{
+    ViewBag.Title = "DASHBOARD CORPORACION FONT";
+    @*<link href="~/Content/proyecto_css/font-awesome.css" rel="stylesheet" type="text/css" />
+            <link href="~/Content/proyecto_css/admin.css" rel="stylesheet" type="text/css" />
+        <link href="~/Content/Dashboard/main.css" rel="stylesheet" />*@
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/Dashboard/normalize.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+}
+
+@if (Request.IsAuthenticated)
+{
+
+
+    <div class="wrapper">
+        <h2 class="center">DASHBOARD DE TIQUETES</h2>
+        <br />
+    </div>
+    @*
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="panel panel-default panel-style shadow">
+                            <div class="panel-heading">TIQUETES SIN ASIGNAR</div>
+                            <div class="panel-body">
+                                <div id="graphDonutDiasTranscurridos">
+                                    <img id="LoagindSinAsignarIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="panel panel-default panel-style shadow">
+                            <div class="panel-heading">TIQUETE ASIGNADOS</div>
+                            <div class="panel-body">
+                                <div id="graphDonutDiasTranscurridos">
+                                    <img id="LoagindAsignadosIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="panel panel-default panel-style shadow">
+                            <div class="panel-heading">TIQUETES TERMINADOS</div>
+                            <div class="panel-body">
+                                <div id="graphDonutDiasTranscurridos">
+                                    <img id="LoagindTerminadosIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="row">
+                <div class="col-md-5">
+
+                    <div class="panel panel-default panel-style shadow">
+                        <div class="panel-heading">TIQUETES POR PETICIÓN</div>
+                        <div class="panel-body panel-style">
+                            <div class="container">
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaInicio'>
+                                            <input type='text' class="form-control" id="FechaInicioABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaFinal'>
+                                            <input type='text' class="form-control" id="FechaFinalABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="graphDonutPorPeticion" style="height: 450px; width: 450px;">
+                                <img id="LoagindPeticionIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="panel panel-default panel-style shadow">
+                        <div class="panel-heading">TIQUETES POR CLIENTE (TOP 10)</div>
+                        <div class="panel-body">
+                            <div class="container">
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaInicio'>
+                                            <input type='text' class="form-control" id="FechaInicioABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaFinal'>
+                                            <input type='text' class="form-control" id="FechaFinalABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="graphDonutTiqueteCliente" style="height: 450px; width: 650px;">
+                                <img id="LoagindPorClienteIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                @*
+                    <div class="col-md-5">
+                        <div class="panel panel-default panel-style shadow">
+                            <div class="panel-heading">DÍAS TRANSCURRIDOS AL CIERRE</div>
+                            <div class="panel-body">
+                                <div id="graphDonutDiasTranscurridos">
+                                    <img id="LoagindDiasIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="col-md-7">
+                    <div class="panel panel-default panel-style shadow">
+                        <div class="panel-heading">TIQUETES POR SERVICIO</div>
+                        <div class="panel-body panel-style">
+                            <div class="container">
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaInicio'>
+                                            <input type='text' class="form-control" id="FechaInicioABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class='col-md-3'>
+                                    <div class="form-group">
+                                        <div class='input-group date' id='fechaFinal'>
+                                            <input type='text' class="form-control" id="FechaFinalABuscar" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="graphDonutPorServicio" style="height: 450px; width: 650px;">
+                                <img id="LoagindServicioIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    *@
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">
+                REGISTRADOS POR MES
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>MES ACTUAL: @ViewBag.MesYAño</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label>SIN ASIGNAR: @ViewBag.TiquetesEnCola</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label>ASIGNADOS: @ViewBag.TiquetesEnAtencion</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label>TERMINADOS: @ViewBag.TiquetesTerminados</label>
+                    </div>
+                </div>
+                <div id="graph"></div>
+                <div id="graph2"></div>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">TIQUETES POR CLIENTE (TOP 10)</div>
+            <div class="panel-body">
+                <div class="container">
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaInicio'>
+                                <input type='text' class="form-control" id="FechaInicioABuscarClientes" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaFinal'>
+                                <input type='text' class="form-control" id="FechaFinalABuscarClientes" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <button class="btn btn-info" id="BuscarTopCliente">BUSCAR</button>
+                    </div>
+                </div>
+
+
+                <div id="graphDonutTiqueteCliente" style="height: 300px; width: 100%;">
+                    <img id="LoagindPorClienteIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">TIQUETES POR SERVICIO</div>
+            <div class="panel-body">
+                <div class="container">
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaInicio1'>
+                                <input type='text' class="form-control" id="FechaInicioABuscarServicio" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaFinal1'>
+                                <input type='text' class="form-control" id="FechaFinalABuscarServicio" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <button class="btn btn-info" id="BuscarServicio">BUSCAR</button>
+                    </div>
+                </div>
+                <div id="graphDonutPorServicio" style="height: 300px; width: 100%;">
+                    <img id="LoagindPorClienteIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">TIQUETES POR PETICION</div>
+            <div class="panel-body">
+                <div class="container">
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaInicio2'>
+                                <input type='text' class="form-control" id="FechaInicioABuscarPeticion" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaFinal2'>
+                                <input type='text' class="form-control" id="FechaFinalABuscarPeticion" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <button class="btn btn-info" id="BuscarPeticion">BUSCAR</button>
+                    </div>
+                </div>
+                <div id="graphDonutPorPeticion" style="height: 300px; width: 100%;">
+                    <img id="LoagindPorClienteIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">DIFERENCIA DE LLEGADA DE CASO AL REGISTRO</div>
+            <div class="panel-body">
+                <div class="container">
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaInicio3'>
+                                <input type='text' class="form-control" id="FechaInicioABuscarDiferencia" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='col-md-3'>
+                        <div class="form-group">
+                            <div class='input-group date' id='fechaFinal3'>
+                                <input type='text' class="form-control" id="FechaFinalABuscarDiferencia" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class='col-md-3'>
+                        <button class="btn btn-info" id="BuscarDiferencia">BUSCAR</button>
+                    </div>
+                </div>
+
+                <div id="chartContainer" style="height: 300px; width: 100%;">
+                    <img id="LoagindDiferenciaIMG" src="~/Imagenes/Loading/04de2e31234507.564a1d23645bf.gif" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+}
+else
+{
+
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+
+@section Scripts {
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="~/Scripts/proyecto_js/morris.min.js" type="text/javascript"></script>
+    <script src="~/Scripts/proyecto_js/raphael-min.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se cargue aga esto
+
+                var FechaInicio = '@ViewBag.PrimerDiaDeLaSemana';
+                var FechaFinal = '@ViewBag.FechaActual';
+
+
+               @* donutChartDiasTrasncurridos();*@
+                donutChartTiqueteCliente(FechaInicio,FechaFinal);
+                donutChartPorPeticion(FechaInicio,FechaFinal);
+                donutChartPorServicio(FechaInicio,FechaFinal);
+                barChart();
+                linealChart(FechaInicio, FechaFinal);
+
+                $("#BuscarTopCliente").click(function () {
+
+                    var FechaInicioBuscada = $('#FechaInicioABuscarClientes').val();
+                    var FechaFinBuscada = $('#FechaFinalABuscarClientes').val();
+                    if (FechaInicioBuscada === "" || FechaFinBuscada == "") {
+         Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "SELECCIONE UN RANGO DE FECHAS EN QUE DESEA VISUALIZAR LOS DATOS",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+
+                    } else {
+                        var FechaDeLlegadaConFormato = moment(FechaInicioBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+                        var FechaFinConFormato = moment(FechaFinBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+                        donutChartTiqueteCliente(FechaDeLlegadaConFormato, FechaFinConFormato);
+                    }
+                });
+
+
+                $("#BuscarPeticion").click(function () {
+                    var FechaInicioBuscada = $('#FechaInicioABuscarPeticion').val();
+                     var FechaFinBuscada = $('#FechaFinalABuscarPeticion').val();
+                    if (FechaInicioBuscada === "" || FechaFinBuscada == "") {
+                        Swal.fire({
+                            title: 'INFORMACION',
+                            type: 'info',
+                            text: "SELECCIONE UN RANGO DE FECHAS EN QUE DESEA VISUALIZAR LOS DATOS",
+                            showCloseButton: true,
+                            focusConfirm: false,
+                            confirmButtonText:
+                                '<i class="fa fa-thumbs-up"></i> OK!',
+                            confirmButtonAriaLabel: 'OK!'
+
+                        })
+
+                    } else {
+
+                        var FechaDeLlegadaConFormato = moment(FechaInicioBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+
+                        var FechaFinConFormato = moment(FechaFinBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+                        donutChartPorPeticion(FechaDeLlegadaConFormato, FechaFinConFormato);
+                    }
+                });
+
+
+                $("#BuscarServicio").click(function () {
+
+                    var FechaInicioBuscada = $('#FechaInicioABuscarServicio').val();
+                    var FechaFinBuscada = $('#FechaFinalABuscarServicio').val();
+
+                    if (FechaInicioBuscada === "" || FechaFinBuscada == "") {
+                        Swal.fire({
+                            title: 'INFORMACION',
+                            type: 'info',
+                            text: "SELECCIONE UN RANGO DE FECHAS EN QUE DESEA VISUALIZAR LOS DATOS",
+                            showCloseButton: true,
+                            focusConfirm: false,
+                            confirmButtonText:
+                                '<i class="fa fa-thumbs-up"></i> OK!',
+                            confirmButtonAriaLabel: 'OK!'
+
+                        })
+
+                    } else {
+
+                        var FechaDeLlegadaConFormato = moment(FechaInicioBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+
+                        var FechaFinConFormato = moment(FechaFinBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+                        donutChartPorServicio(FechaDeLlegadaConFormato, FechaFinConFormato);
+                    }
+                });
+
+
+                $("#BuscarDiferencia").click(function () {
+
+                    var FechaInicioBuscada = $('#FechaInicioABuscarDiferencia').val();
+                     var FechaFinBuscada = $('#FechaFinalABuscarDiferencia').val();
+                    if (FechaInicioBuscada === "" || FechaFinBuscada == "") {
+                        Swal.fire({
+                            title: 'INFORMACION',
+                            type: 'info',
+                            text: "SELECCIONE UN RANGO DE FECHAS EN QUE DESEA VISUALIZAR LOS DATOS",
+                            showCloseButton: true,
+                            focusConfirm: false,
+                            confirmButtonText:
+                                '<i class="fa fa-thumbs-up"></i> OK!',
+                            confirmButtonAriaLabel: 'OK!'
+
+                        })
+
+                    } else {
+
+                        var FechaDeLlegadaConFormato = moment(FechaInicioBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+
+                        var FechaFinConFormato = moment(FechaFinBuscada, "DD/MM/YYYY").format("YYYY-MM-DD");
+
+                        linealChart(FechaDeLlegadaConFormato, FechaFinConFormato);
+                    }
+
+                });
+                  $(window).resize(function() {
+                      window.barChart.redraw();
+                  });
+
+                $('#fechaInicio').datetimepicker({ format: 'DD/MM/YYYY' } );
+                $('#fechaFinal').datetimepicker({format: 'DD/MM/YYYY',useCurrent: false });
+
+        $("#fechaInicio").on("dp.change", function (e) {
+            $('#fechaFinal').data("DateTimePicker").minDate(e.date);
+        });
+        $("#fechaFinal").on("dp.change", function (e) {
+            $('#fechaInicio').data("DateTimePicker").maxDate(e.date);
+        });
+///////////////////////////////////////////////////////////////////////////
+           $('#fechaInicio1').datetimepicker({ format: 'DD/MM/YYYY' } );
+           $('#fechaFinal1').datetimepicker({format: 'DD/MM/YYYY',useCurrent: false });
+
+        $("#fechaInicio1").on("dp.change", function (e) {
+            $('#fechaFinal1').data("DateTimePicker").minDate(e.date);
+        });
+        $("#fechaFinal1").on("dp.change", function (e) {
+            $('#fechaInicio1').data("DateTimePicker").maxDate(e.date);
+        });
+//////////////////////////////////////////////////////////////////////////////////
+                $('#fechaInicio2').datetimepicker({ format: 'DD/MM/YYYY' } );
+                $('#fechaFinal2').datetimepicker({format: 'DD/MM/YYYY',useCurrent: false });
+
+        $("#fechaInicio2").on("dp.change", function (e) {
+            $('#fechaFinal2').data("DateTimePicker").minDate(e.date);
+        });
+        $("#fechaFinal2").on("dp.change", function (e) {
+            $('#fechaInicio2').data("DateTimePicker").maxDate(e.date);
+        });
+////////////////////////////////////////////////////////////////////////////////////////
+                 $('#fechaInicio3').datetimepicker({ format: 'DD/MM/YYYY' } );
+                $('#fechaFinal3').datetimepicker({format: 'DD/MM/YYYY',useCurrent: false });
+
+        $("#fechaInicio3").on("dp.change", function (e) {
+            $('#fechaFinal3').data("DateTimePicker").minDate(e.date);
+        });
+        $("#fechaFinal3").on("dp.change", function (e) {
+            $('#fechaInicio3').data("DateTimePicker").maxDate(e.date);
+        });
+////////////////////////////////////////////////////////////////////////////////////
+                $('.js-example-basic-single').select2();
+
+            });
+
+        function barChart() {
+              window.barChart = Morris.Bar({
+                element: 'graph',
+                data: [
+                    { x: 'OCT', y: @ViewBag.ColaOctubre, z: @ViewBag.AtencionOctubre, a: @ViewBag.TerminadosOctubre },
+                    { x: 'NOV', y: @ViewBag.ColaNoviembre, z: @ViewBag.AtencionNoviembre, a: @ViewBag.TerminadosNoviembre },
+                    { x: 'DIC', y: @ViewBag.ColaDiciembre, z: @ViewBag.AtencionDiciembre, a: @ViewBag.TerminadosDiciembre },
+                    { x: 'ENE', y:  @ViewBag.ColaEnero, z: @ViewBag.AtencionEnero, a: @ViewBag.TerminadosEnero },
+                    { x: 'FEB', y:  @ViewBag.ColaFebrero, z: @ViewBag.AtencionFebrero, a: @ViewBag.TerminadosFebrero },
+                    { x: 'MAR', y:  @ViewBag.ColaMarzo, z: @ViewBag.AtencionMarzo, a: @ViewBag.TerminadosMarzo },
+                    { x: 'ABR', y:  @ViewBag.ColaAbril, z: @ViewBag.AtencionAbril, a: @ViewBag.TerminadosAbril },
+                    { x: 'MAY', y:  @ViewBag.ColaMayo, z: @ViewBag.AtencionMayo, a: @ViewBag.TerminadosMayo },
+                    { x: 'JUN', y:  @ViewBag.ColaJunio, z: @ViewBag.AtencionJunio, a: @ViewBag.TerminadosJunio },
+                    { x: 'JUL', y:  @ViewBag.ColaJulio, z: @ViewBag.AtencionJulio, a: @ViewBag.TerminadosJulio },
+                    { x: 'AGO', y:  @ViewBag.ColaAgosto, z: @ViewBag.AtencionAgosto, a: @ViewBag.TerminadosAgosto },
+                    { x: 'SEP', y:  @ViewBag.ColaSeptiembre, z: @ViewBag.AtencionSeptiembre, a: @ViewBag.TerminadosSeptiembre }
+                ],
+                xkey: 'x',
+                ykeys: ['y', 'z', 'a'],
+                barColors: ['#F50707', '#33BEFF', '#28CD8E'],
+                labels: ['REGISTRADAS', 'ABIERTAS', 'TERMINADAS'],
+                resize: true,
+                redraw: true
+
+            }).on('click', function (i, row) {
+                $('#exampleModal').modal('toggle');
+
+            });
+        }
+
+        function donutChartPorPeticion(FechaInicial,FechaFinal) {
+             $.ajax({
+                url: '@Url.Action("ObtenerCantidadDeTiquetesPorPeticion", "Home")',
+                type: "POST",
+                data: { FechaInicial: FechaInicial, FechaFinal: FechaFinal },
+                 beforeSend: function () {
+                     	$('#LoagindPeticionIMG').show(); //muestro mediante id
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                $('#LoagindPeticionIMG').hide(); //oculto mediante id
+                                      var chart = new CanvasJS.Chart("graphDonutPorPeticion", {
+	theme: "light2", // "light1", "light2", "dark1", "dark2"
+	exportEnabled: true,
+	animationEnabled: true,
+	title: {
+		text: ""
+	},
+	data: [{
+		type: "pie",
+		startAngle: 25,
+		toolTipContent: "<b>{label}</b>: {y}",
+		showInLegend: "true",
+		legendText: "{label}",
+		indexLabelFontSize: 16,
+		indexLabel: "{label} - {y}",
+		dataPoints:result
+	}]
+});
+chart.render();
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+
+        function donutChartPorServicio(FechaInicial,FechaFinal) {
+              $.ajax({
+                url: '@Url.Action("ObtenerCantidadDeTiquetesPorServicio", "Home")',
+                type: "POST",
+                data: { FechaInicial: FechaInicial, FechaFinal: FechaFinal },
+                                beforeSend: function () {
+                                    //mientras carga
+                                $('#LoagindServicioIMG').show();
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                   $('#LoagindServicioIMG').hide();
+                                      var chart = new CanvasJS.Chart("graphDonutPorServicio", {
+	theme: "light2", // "light1", "light2", "dark1", "dark2"
+	exportEnabled: true,
+	animationEnabled: true,
+	title: {
+		text: ""
+	},
+	data: [{
+		type: "pie",
+		startAngle: 25,
+		toolTipContent: "<b>{label}</b>: {y}",
+		showInLegend: "true",
+		legendText: "{label}",
+		indexLabelFontSize: 16,
+		indexLabel: "{label} - {y}",
+		dataPoints:result
+	}]
+});
+chart.render();
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+        }
+
+
+        function donutChartDiasTrasncurridos() {
+
+ Morris.Donut({
+  element: 'graphDonutDiasTranscurridos',
+  data: [
+    {value: 70, label: 'foo'},
+    {value: 15, label: 'bar'},
+    {value: 10, label: 'baz'},
+    {value: 5, label: 'A really really long label'}
+  ],
+  backgroundColor: '#ccc',
+  labelColor: '#060',
+  colors: [
+    '#0BA462',
+    '#39B580',
+    '#67C69D',
+    '#95D7BB'
+  ],
+  formatter: function (x) { return x + "%"}
+});
+        }
+
+
+        function donutChartTiqueteCliente(FechaInicial,FechaFinal) {
+         $.ajax({
+                url: '@Url.Action("ObtenerCantidadDeTiquetesPorClientes", "Home")',
+                type: "POST",
+                data: { FechaInicial: FechaInicial, FechaFinal: FechaFinal },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    $('#LoagindPorClienteIMG').show();
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                     $('#LoagindPorClienteIMG').hide();
+                                      var chart = new CanvasJS.Chart("graphDonutTiqueteCliente", {
+	theme: "light2", // "light1", "light2", "dark1", "dark2"
+	exportEnabled: true,
+	animationEnabled: true,
+	title: {
+		text: ""
+	},
+	data: [{
+		type: "pie",
+		startAngle: 25,
+		toolTipContent: "<b>{label}</b>: {y}",
+		showInLegend: "true",
+		legendText: "{label}",
+		indexLabelFontSize: 16,
+		indexLabel: "{label} - {y}",
+		dataPoints:result
+	}]
+});
+chart.render();
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+        }
+
+        function linealChart(FechaInicial, FechaFinal) {
+                             $.ajax({
+                url: '@Url.Action("ObtenerTiemposDeRegistro", "Home")',
+                type: "POST",
+                data: { FechaInicial: FechaInicial, FechaFinal: FechaFinal },
+                                beforeSend: function () {
+                                     $('#LoagindDiferenciaIMG').show();
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    $('#LoagindDiferenciaIMG').hide();
+                                    var chart = new CanvasJS.Chart("chartContainer", {
+                                        animationEnabled: true,
+                                        	exportEnabled: true,
+	                                 title:{
+		                                    text: ""
+	                                                },
+	                                    axisY: {
+		                                        title: "TIEMPO TRANSCURRIDO",
+		                                        valueFormatString: "##,##",
+		                                        suffix: " Horas",
+		                                        stripLines: [{
+		                                    	value: 2.0,
+			                                    label: ""
+		                                                        }]
+	                                                },
+                                        data: [{
+                                            click: function (e) {
+                                                      Swal.fire({
+                                                         title: 'INFORMACION',
+                                                          type: 'info',
+                                                         html: '<table class="table">'+
+                                                         '<thead>'+
+                                                           ' <tr>'+
+                                                            '  <th scope="col"></th>'+
+                                                             ' <th scope="col"></th>'+
+                                                           ' </tr>'+
+                                                         ' </thead>'+
+                                                          '<tbody>'+
+                                                           '   <tr>'+
+                                                                  '<th scope="row">Tiquete:</th>'+
+                                                                  '<td>'+e.dataPoint.NumeroTiquete+'</td>'+
+                                                             ' </tr>'+
+                                                              '<tr>'+
+                                                                  '<th scope="row">Cliente:</th>'+
+                                                                  '<td>'+e.dataPoint.NombreDelCliente+'</td>'+
+                                                              '</tr>'+
+                                                              '<tr>'+
+                                                                  '<th scope="row">Fecha de Llegada:</th>'+
+                                                                  '<td>'+e.dataPoint.FechaDeLlegada+'</td>'+
+                                                              '</tr>'+
+                                                              '<tr>'+
+                                                                 ' <th scope="row">Fecha de Registro:</th>'+
+                                                                  '<td>'+e.dataPoint.FechaDeRegistro+'</td>'+
+                                                              '</tr>'+
+                                                               '<tr>'+
+                                                                 ' <th scope="row">Tiempo Transcurrido:</th>'+
+                                                                  '<td>'+e.dataPoint.Diferencia+'</td>'+
+                                                             ' </tr>'+
+                                                             ' <tr>'+
+                                                                 ' <th scope="row">Horario de Registro:</th>'+
+                                                                  '<td>'+e.dataPoint.Horario+'</td>'+
+                                                              '</tr>'+
+                                                          '</tbody>'+
+                                                                '</table>'
+                                                         ,
+                                                         showCloseButton: true,
+                                                         focusConfirm: false,
+                                                         confirmButtonText:
+                                               '<i class="fa fa-thumbs-up"></i> OK!',
+                                              confirmButtonAriaLabel: 'OK!'
+                                                       })
+                                         //alert(  e.dataSeries.type+ ", dataPoint { label:" + e.dataPoint.label + ", y: "+ e.dataPoint.y + " }" );
+                                                        },
+	                                              	yValueFormatString: "##.00 Horas",
+		                                            xValueFormatString: "YYYY-MM-DD",
+		                                            type: "spline",
+                                                dataPoints: result,
+	                                                                }]
+                                                                    });
+                               chart.render();
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+
+
+    </script>
+
+
+
+}

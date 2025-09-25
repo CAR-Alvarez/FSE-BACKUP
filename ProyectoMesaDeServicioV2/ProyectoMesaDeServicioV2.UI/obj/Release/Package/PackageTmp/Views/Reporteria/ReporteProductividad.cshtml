@@ -1,0 +1,643 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Productividad>
+
+@{ ViewBag.Title = "ReporteMensual";
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.10.25/b-1.7.1/b-colvis-1.7.1/b-html5-1.7.1/b-print-1.7.1/date-1.1.0/r-2.2.9/sc-2.0.4/sb-1.1.0/sp-1.3.0/datatables.min.css" />
+    <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.1.9/sweetalert2.min.css" integrity="sha512-cyIcYOviYhF0bHIhzXWJQ/7xnaBuIIOecYoPZBgJHQKFPo+TOBA+BY1EnTpmM8yKDU4ZdI3UGccNGCEUdfbBqw==" crossorigin="anonymous" referrerpolicy="no-referrer" /> }
+
+
+<style>
+
+    td.dt-nowrap {
+        white-space: nowrap
+    }
+
+    .btn {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+
+    .btn-app {
+        color: white;
+        box-shadow: none;
+        border-radius: 3px;
+        position: relative;
+        padding: 10px 15px;
+        margin: 0;
+        min-width: 60px;
+        max-width: 80px;
+        text-align: center;
+        border: 1px solid #ddd;
+        background-color: #f4f4f4;
+        font-size: 12px;
+        transition: all .2s;
+        background-color: steelblue !important;
+    }
+
+        .btn-app > .fa, .btn-app > .glyphicon, .btn-app > .ion {
+            font-size: 30px;
+            display: block;
+        }
+
+        .btn-app:hover {
+            border-color: #aaa;
+            transform: scale(1.1);
+        }
+
+    button.dt-button, div.dt-button, a.dt-button {
+        background-image: none;
+        color: white;
+    }
+
+    .pdf {
+        background-color: steelblue !important;
+    }
+
+    .excel {
+        background-color: steelblue !important;
+    }
+
+    .csv {
+        background-color: steelblue !important;
+    }
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #4682b4;
+        border-color: #4682b4;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #315f86;
+            border-color: #545b62;
+        }
+
+    button.dt-button:hover:not(.disabled),
+    div.dt-button:hover:not(.disabled),
+    a.dt-button:hover:not(.disabled) {
+        background-color: no;
+        background-image: none;
+        filter: none;
+    }
+
+    button.dt-button,
+    div.dt-button,
+    a.dt-button {
+        background-color: steelblue;
+        border: none;
+    }
+
+        button.dt-button:hover:not(.disabled),
+        div.dt-button:hover:not(.disabled),
+        a.dt-button:hover:not(.disabled) {
+            background-color: steelblue;
+        }
+
+    div.dt-button-collection {
+        padding: 0;
+        background-color: steelblue;
+    }
+</style>
+
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h4 class="m-0 font-weight-bold text-primary">Reporte Productividad</h4>
+        <a class="btn btn-default btn-circle sm" href="@Url.Action("Index", "Reporteria")" title="Volver a Principal"><i class="glyphicon glyphicon-arrow-left"></i></a>
+    </div>
+    <br />
+    <form>
+        <div class="row g-3">
+
+            <div class="col-md-3" style="padding-left: 20px; margin: 10px;">
+                <label class="form-label">Desde:</label>
+            </div>
+            <div class="col-md-3" style="padding-left: 20px; margin: 10px;">
+                <label class="form-label">Hasta:</label>
+            </div>
+            <div class="col-md-4 " style="padding-left: 20px; margin: 10px;">
+            </div>
+        </div>
+        <div class="row g-3">
+
+            <div class="col-md-3" style="padding-left: 20px; margin: 10px;">
+                <input class="form-control date-range-filter" data-date-format="dd-mm-yyyy" id="FechaInicial" type="date">
+
+
+            </div>
+            <div class="col-md-3" style="padding-left: 20px; margin: 10px;">
+                <input class="form-control date-range-filter" data-date-format="dd-mm-yyyy" id="FechaFinal" type="date">
+
+            </div>
+            <div class="col-md-4 " style="padding-left: 20px; margin: 10px;">
+
+                <a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>
+
+            </div>
+        </div>
+
+    </form>
+
+    <div class="card-body">
+
+        <table class="table table-striped" id="tablaMensual">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Usuario)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tiquetes_Procesados)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Duracion_Promedio)
+                    </th>
+
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Usuario)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Tiquetes_Procesados)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Duracion_Promedio)
+        </td>
+
+
+    </tr>}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js.map"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.10.25/b-1.7.1/b-colvis-1.7.1/b-html5-1.7.1/b-print-1.7.1/date-1.1.0/r-2.2.9/sc-2.0.4/sb-1.1.0/sp-1.3.0/datatables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.4/js/buttons.html5.min.js" crossorigin="anonymous"></script>
+    @*<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>*@
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+
+
+
+        $(document).ready(function () {
+         
+            var originalModal = $('#myModal').clone();
+            $(document).on('#myModal', 'hidden.bs.modal', function () {
+                $('#myModal').remove();
+                var myClone = originalModal.clone();
+                $('body').append(myClone);
+            });
+
+            $('#tablaMensual thead th').each(function () {
+                var title = $(this).text();
+                $(this).html(title + '</br>'  + ' <input type="text"  placeholder="Buscar.."/>');
+            });
+            $.fn.dataTable.render.ellipsis = function (cutoff, wordbreak, escapeHtml) {
+                var esc = function (t) {
+                    return t
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;');
+                };
+
+                return function (d, type, row) {
+                    // Order, search and type get the original data
+                    if (type !== 'display') {
+                        return d;
+                    }
+
+                    if (typeof d !== 'number' && typeof d !== 'string') {
+                        return d;
+                    }
+
+                    d = d.toString(); // cast numbers
+
+                    if (d.length < cutoff) {
+                        return d;
+                    }
+
+                    var shortened = d.substr(0, cutoff - 1);
+
+                    // Find the last white space character in the string
+                    if (wordbreak) {
+                        shortened = shortened.replace(/\s([^\s]*)$/, '');
+                    }
+
+                    // Protect against uncontrolled HTML input
+                    if (escapeHtml) {
+                        shortened = esc(shortened);
+                    }
+
+                    return '<span class="ellipsis" title="' + esc(d) + '">' + shortened + '&#8230;</span>';
+                };
+            };
+
+            var table = $('#tablaMensual').DataTable({
+
+                            "scrollX": true,
+                            "language": {
+                                "sProcessing": "PROCESANDO...",
+                                "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                                "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                                "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                                "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                                "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                                "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                                "sInfoPostFix": "",
+                                "sSearch": "BUSCAR:",
+                                "sUrl": "",
+                                "sInfoThousands": ",",
+                                "sLoadingRecords": "CARGANDO...",
+                                "oPaginate": {
+                                    "sFirst": "PRIMERO",
+                                    "sLast": "ULTIMO",
+                                    "sNext": "SIGUIENTE",
+                                    "sPrevious": "ANTERIOR"
+                                },
+                                "oAria": {
+                                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                },
+                                "buttons": {
+                                    "pageLength": 'Cantidad de filas a mostrar'
+                                }
+                            },
+
+
+                            dom: 'Bfrtip',
+
+
+                "fnCreatedRow": function (nRow, aData, iDataIndex) {
+                                    $(nRow).children("td").css("overflow", "hidden");
+                                    $(nRow).children("td").css("white-space", "nowrap");
+                                    $(nRow).children("td").css("text-overflow", "ellipsis");
+                                },
+                buttons: {
+                    dom: {
+                        container: {
+                            tag: 'div',
+                            className: 'flexcontent'
+                        },
+                        buttonLiner: {
+                            tag: null
+                        }
+                    },
+
+
+
+
+                    buttons: [
+
+                        {
+                            extend: 'copy',
+                            text: 'Copiar',
+                            title: 'Reporte Productividad',
+                            titleAttr: 'Copiar',
+                            className: 'btn btn-app export',
+                            exportOptions: { orthogonal: 'export' }
+
+                        },
+                        {
+                            extend: 'excel',
+                            text: '<i class="fa fa-file-excel-o"></i>Excel',
+                            title: 'Reporte Productividad',
+                            titleAttr: 'Excel',
+                            className: 'btn btn-app export excel',
+                            exportOptions: { orthogonal: 'export' }
+                        },
+                        {
+
+                            extend: 'pdf',
+                            text: '<i class="fa fa-file-pdf-o"></i>PDF',
+                            title: 'Reporte Productividad',
+                            className: 'btn btn-app export pdf',
+                            orientation: 'landscape',
+                            pageSize: 'LEGAL',
+                            exportOptions: { orthogonal: 'export' }
+
+                        },
+
+
+                        {
+                            extend: 'csv',
+                            charset: 'UTF-8',
+                            bom: true,
+                            text: '<i class="fa fa-file-text-o"></i>CSV',
+                            title: 'Reporte Productividad',
+                            titleAttr: 'CSV',
+                            className: 'btn btn-app export csv',
+                            exportOptions: { orthogonal: 'export' }
+                        },
+
+
+                        {
+                            extend: 'pageLength',
+                            //titleAttr: 'Registros a mostrar',
+                            className: 'selectTable'
+                        }
+                    ]
+
+
+
+                },
+
+                columnDefs: [{
+                    className: "dt-nowrap",
+                    targets: [0, 1, 2],
+                    render: $.fn.dataTable.render.ellipsis(50)
+                }],
+                select: true,
+                "order": [[0, "desc"]],
+
+
+
+                            "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+                "pageLength": 10
+
+
+            });
+
+            table.columns().every(function () {
+                var table = this;
+                $('input', this.header()).on('keyup change', function () {
+                    if (table.search() !== this.value) {
+                        table.search(this.value).draw();
+                    }
+                });
+            });
+            $('#tablaMensual tbody').on('dblclick', 'tr', function () {
+             
+                var data = table.row(this).data();
+                if (data[0] != null) {
+                    var nombre = data[0].toString();
+                    var nombreModificado = nombre.replace(' ', '_');
+                    var nombreModificado2 = nombreModificado.replace(' ', '_');
+                    var nombreModificado3 = nombreModificado2.replace(' ', '_');
+                    var url = '/Reporteria/Historial?fechaInicio=' + "2021-03-04" + '&fechaFin=' + "2021-03-04" + '&Filtro=' + nombreModificado3;
+
+                    $('.modal-body').load(url, function () {
+                        $('#myModal').modal({ show: true });
+                    });
+                } else {
+                    Swal.fire({
+                        type: 'error', title: 'Adjunto',
+                        text: 'Problemas para cargar Información, consulte con el Administrador!',
+                        showConfirmButton: false, timer: 2000
+                    })
+                }
+
+                //alert('You clicked on ' + data[0] + '\'s row');
+            });
+                        $("#BuscarLista").click(function () {
+                            var fechaInicial = $("#FechaInicial").val();
+                            var fechaFinal = $("#FechaFinal").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerReporteProductividad", "Reporteria")',
+                        type: "GET",
+                        data: { FechaInicio: fechaInicial, FechaFin: fechaFinal},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaMensual').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaMensual").html(result);
+                            $('#tablaMensual tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+                            });
+
+                            $('#tablaMensual thead th').each(function () {
+                                var title = $(this).text();
+                                $(this).html(title + '</br>' + ' <input type="text"  placeholder="Buscar.."/>');
+                            });
+
+                            var table = $('#tablaMensual').DataTable({
+
+
+                //"scrollY": 800,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    },
+                    "buttons": {
+                        "pageLength": 'Cantidad de filas a mostrar'
+                    }
+                },
+
+                dom: 'Bfrtip',
+
+
+                                "fnCreatedRow": function (nRow, aData, iDataIndex) {
+                                    $(nRow).children("td").css("overflow", "hidden");
+                                    $(nRow).children("td").css("white-space", "nowrap");
+                                    $(nRow).children("td").css("text-overflow", "ellipsis");
+                                },
+
+                                buttons: {
+                                    dom: {
+                                        container: {
+                                            tag: 'div',
+                                            className: 'flexcontent'
+                                        },
+                                        buttonLiner: {
+                                            tag: null
+                                        }
+                                    },
+
+
+
+
+                                    buttons: [
+
+                                        {
+                                            extend: 'copy',
+                                            text: 'Copiar',
+                                            title: 'Reporte Productividad',
+                                            titleAttr: 'Copiar',
+                                            className: 'btn btn-app export',
+                                            exportOptions: { orthogonal: 'export' }
+
+                                        },
+                                        {
+                                            extend: 'excel',
+                                            text: '<i class="fa fa-file-excel-o"></i>Excel',
+                                            title: 'Reporte Productividad',
+                                            titleAttr: 'Excel',
+                                            className: 'btn btn-app export excel',
+                                            exportOptions: { orthogonal: 'export' }
+                                        },
+                                        {
+
+                                            extend: 'pdf',
+                                            text: '<i class="fa fa-file-pdf-o"></i>PDF',
+                                            title: 'Reporte Productividad',
+                                            className: 'btn btn-app export pdf',
+                                            orientation: 'landscape',
+                                            pageSize: 'LEGAL',
+                                            exportOptions: { orthogonal: 'export' }
+
+                                        },
+
+
+                                        {
+                                            extend: 'csv',
+                                            charset: 'UTF-8',
+                                            bom: true,
+                                            text: '<i class="fa fa-file-text-o"></i>CSV',
+                                            title: 'Reporte Productividad',
+                                            titleAttr: 'CSV',
+                                            className: 'btn btn-app export csv',
+                                            exportOptions: { orthogonal: 'export' }
+                                        },
+
+
+                                        {
+                                            extend: 'pageLength',
+                                            //titleAttr: 'Registros a mostrar',
+                                            className: 'selectTable'
+                                        }
+                                    ]
+
+
+
+                                },
+
+                                columnDefs: [{
+                                    className: "dt-nowrap",
+                                    targets: [0, 1, 2],
+                                    render: $.fn.dataTable.render.ellipsis(50)
+                                }],
+
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+                                "pageLength": 10,
+
+
+
+
+            });
+
+
+                            table.columns().every(function () {
+                                var table = this;
+                                $('input', this.header()).on('keyup change', function () {
+                                    if (table.search() !== this.value) {
+                                        table.search(this.value).draw();
+                                    }
+                                });
+                            });
+                            $('#tablaMensual tbody').on('dblclick', 'tr', function () {
+                                var fechaInicial = $("#FechaInicial").val();
+                                var fechaFinal = $("#FechaFinal").val();
+                                var data = table.row(this).data();
+                                if (data[0] != null) {
+                                    var nombre = data[0].toString();
+                                    var nombreModificado = nombre.replace(' ', '_');
+                                    var nombreModificado2 = nombreModificado.replace(' ', '_');
+                                    var nombreModificado3 = nombreModificado2.replace(' ', '_');
+                                    var url = '/Reporteria/Historial?fechaInicio=' + fechaInicial + '&fechaFin=' + fechaFinal +'&Filtro=' + nombreModificado3;
+                                    
+                                    $('.modal-body').load(url, function () {
+                                        $('#myModal').modal({ show: true });
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        type: 'error', title: 'Adjunto',
+                                        text: 'Problemas para cargar Información, consulte con el Administrador!',
+                                        showConfirmButton: false, timer: 2000
+                                    })
+                                }
+
+                                //alert('You clicked on ' + data[0] + '\'s row');
+                            });
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+                        });
+
+                    });
+
+    </script>
+
+}
+

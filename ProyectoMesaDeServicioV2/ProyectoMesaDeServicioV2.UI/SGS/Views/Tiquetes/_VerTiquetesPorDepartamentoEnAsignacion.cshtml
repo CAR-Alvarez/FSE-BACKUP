@@ -1,0 +1,217 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+@{
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+}
+
+<table class="table text-left table-striped table-hover" id="tablaACambiar">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumeroDeCaso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Prioridad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TiempoEstimado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumeroDeActivo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Departamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+    <tr>
+        @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+        {
+            <td>
+
+                <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+            </td>
+        }
+        else
+        {
+            <td>
+
+                <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+            </td>
+        }
+        <td>
+            @Html.DisplayFor(modelItem => item.Id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.Titulo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Prioridad)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TiempoEstimado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NumeroDeActivo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Departamento)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Estado)
+        </td>
+        <td width="200">
+            <a href="@Url.Action("Detalles","Tiquetes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Detalles">
+
+                <img src="~/Imagenes/IconosCorrectos32x32/detalles.png" />
+            </a>
+            <a href="@Url.Action("VerNotificacionDelTiquete","Tiquetes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Notificaciones">
+                <img src="~/Imagenes/IconosCorrectos32x32/notificaciones.png" />
+            </a>
+            <a href="@Url.Action("VerAsignacionesDeTecnicos","Tiquetes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Asignaciones">
+                <img src="~/Imagenes/IconosCorrectos32x32/Asignaciones.png" />
+            </a>
+            <a href="@Url.Action("VerInformeDeTecnicos","Tiquetes", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Informes del Técnico">
+
+                <img src="~/Imagenes/IconosCorrectos32x32/informe.png" />
+            </a>
+            <a href="@Url.Action("ObtenerHistorialDeTiquetes","Historial", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Historial">
+                <img src="~/Imagenes/IconosCorrectos32x32/tecnicocontrato.png" />
+            </a>
+            <!-- Button trigger modal -->
+            <a href="#" data-toggle="modal" data-target="#item-@item.Id" data-placement="top" title="Cerrar Tiquete">
+
+                <img src="~/Imagenes/IconosCorrectos32x32/cierre.png" />
+            </a>
+
+            <!-- Modal -->
+            <div class="modal fade" id="item-@item.Id" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">CIERRE DE TIQUETE</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label>TIQUETE</label>
+                                    <input type="text" class="form-control" id="@item.Id" value="@item.Id" readonly="readonly">
+                                    <label>DETALLE DE CIERRE</label>
+                                    <input type="text" class="form-control" id="@item.Id cierre">
+                                </div>
+
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success" onclick="CerrarTiquete(@item.Id)" id="@item.Id">CERRAR</button>
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </td>
+    </tr>
+    }
+</table>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+
+    <script type="text/javascript">
+        function CerrarTiquete(idTiquete) {
+
+            var idDetalle = idTiquete + " cierre";
+            var DetalleDeCierre = document.getElementById(idDetalle).value;
+            var CorreoUsuario = "@CorreoUsuario";
+
+
+            swal({
+                title: '¿Estás seguro que deseas cerrar?',
+                text: "Una vez cerrada, no se permiten modificaciones",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, cerrar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CerrarTiqueteAdministrativo", "Tiquetes")',
+                        type: "GET",
+                        data: { Detalle: DetalleDeCierre, IdTiquete: idTiquete, CorreoUsuario: CorreoUsuario },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'Espere un momento por favor!',
+                                text: 'Se esta cerrando su tiquete!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'Se ha cerrado',
+                                text: "Con éxito",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href = '@Url.Action("VerTodosLosTiquetesEnAtencion", "Tiquetes")';
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'Oops...',
+                                text: 'Ha ocurrido un error!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+
+}

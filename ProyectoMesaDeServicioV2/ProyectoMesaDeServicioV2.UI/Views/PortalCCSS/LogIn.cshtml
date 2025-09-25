@@ -1,0 +1,74 @@
+﻿
+@{
+    ViewBag.Title = "LogIn";
+    Layout = "~/Views/Shared/_LoginPartialCCSS.cshtml";
+}
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portal CCSS - SGS </title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/assets/layout/css/bootstrap.css">
+    <link rel="stylesheet" href="~/assets/layout/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/assets/layout/css/app.css">
+    <link rel="stylesheet" href="~/assets/layout/css/pages/auth.css">
+</head>
+
+<div id="auth">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            <div id="auth-right">
+
+            </div>
+        </div>
+        <div class="col-lg-6 col-12">
+            <div class="text-center">
+                <br />
+                <br />
+                <img src="~/Imagenes/Iconos/Font/FT.png" alt="Logo">
+            </div>
+            <div id="auth-left">
+
+                <div class="text-center">
+                    <h4>Iniciar Sesión</h4>
+                    </div>
+                    <form action="@Url.Action("Index", "PortalCCSS")">
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="text" class="form-control form-control-xl" placeholder="Username">
+                            <div class="form-control-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+                        </div>
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="password" class="form-control form-control-xl" placeholder="Password">
+                            <div class="form-control-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
+                    </form>
+
+                </div>
+            </div>
+        <div class="col-lg-3 d-none d-lg-block">
+            <div id="auth-right">
+
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer clearfix mb-0 text-muted">
+            <div class="float-start">
+                <p>2021 &copy; Corporación Font</p>
+            </div>
+            <div class="float-end">
+                @*<p>
+                    Crafted with <span class="text-danger"><i class="bi bi-heart"></i></span> by <a href="http://ahmadsaugi.com">A. Saugi</a>
+                </p>*@
+            </div>
+        </div>
+    </footer>
+</div>
+

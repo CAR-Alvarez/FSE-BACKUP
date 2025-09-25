@@ -1,0 +1,132 @@
+﻿<link href="~/Content/Windows/main.css" rel="stylesheet" />
+
+<div class="jumbotron">
+    <h1 class="text-center">MESA DE SERVICIO</h1>
+    <h2 class="text-center">FONT TECNOLOGIA</h2>
+    <p>
+        Las empresas exitosas buscan continuamente la novedad, la mejora, el reconstruir lo ya creado añadiéndole algo nuevo y
+        transformándolo en busca de la excelencia. Corporación entiende el valor del tiempo para nuestros clientes, por lo que
+        comprometidos en apoyarles en la consecución de sus metas, ponemos a su disposición una plataforma para gestionar sus
+        peticiones de servicio. Si cuenta con un contrato activo y desea realizar una solicitud, una consulta, o reportar un incidente
+        puede acceder al menú de CLIENTES.
+    </p>
+
+    <div class="btn-group-lg">
+        <a href="@Url.Action("Index", "PortalWeb", new { CorreoElectronico = User.Identity.Name })" class="btn btn-primary">Clientes</a>
+        <a href="@Url.Action("Index", "Home", new { CorreoElectronico = User.Identity.Name })" class="btn btn-primary">Gestión Administrativa</a>
+        <a href="https://www.corporacionfont.com/" class="btn btn-primary">Sitio Oficial</a>
+        <a id="modal" data-toggle="modal" data-target="#exampleModal" class="btn btn-primary">Contactenos</a>
+    </div>
+</div>
+
+
+<div id="myCarousel" class="carousel slide" data-ride="carousel">
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+
+    <!-- Wrapper for slides -->
+    <div class="carousel-inner">
+        <div class="item active">
+            <img src="~/Imagenes/Carousel/1280.png" />
+        </div>
+
+        <div class="item">
+            <img src="~/Imagenes/Carousel/1280 tecno.png" />
+        </div>
+
+        <div class="item">
+            <img src="~/Imagenes/Carousel/Logo aqua soluciones.png" />
+        </div>
+    </div>
+
+    <!-- Left and right controls -->
+    <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+        <span class="glyphicon glyphicon-chevron-left"></span>
+        <span class="sr-only">SIGUIENTE</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" data-slide="next">
+        <span class="glyphicon glyphicon-chevron-right"></span>
+        <span class="sr-only">ANTERIOR</span>
+    </a>
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                @Html.Partial("~/Views/PortalWeb/_Contactenos.cshtml")
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer-bs">
+    <br />
+    <br />
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">ACERCA DE</h5>
+                    <p class="card-text">Breve descripción del software.</p>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Visualizar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal ACERCA DE -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">ACERCA DE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Un software multiplataforma que abarque las necesidades de gestión operativa
+                        de los contratos con los clientes, rendición de gastos, medición de la productividad,
+                        gestión de inventario, homologación de los procedimientos técnicos de atención que
+                        garantice mantener el conocimiento fundamental de la compañía.
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-info" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /////////////////////////////////////////-->
+        <div class="col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">CONTACTENOS</h5>
+                    <p class="card-text">
+                        <address>
+                            LA URUCA - SAN JOSE <br />
+                            FONT TECNOLOGIA<br />
+                            SOFTWARE E INNOVACION<br />
+                            <br />
+                            (506)-2296-9010
+                        </address>
+                        <address>
+                            <strong>Info:</strong>   <a href="#">info@font.co.cr</a><br />
+                        </address>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+}

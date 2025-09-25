@@ -1,0 +1,729 @@
+﻿ @model ProyectoMesaDeServicioV2.Models.Tiquete
+
+@{
+    ViewBag.Title = "BuscarDetallesDelTiqueteNuevo";
+    String CorreoCliente = ViewBag.CorreoCliente;
+    String LugarDeAtencion = ViewBag.LugarDeAtencion;
+    String Descripcion = ViewBag.Descripcion;
+    String Detalle = ViewBag.Detalle;
+    int numeroSolicitud = ViewBag.numeroSolicitud;
+    int tipoSolicitud = ViewBag.tipoSolicitud;
+    DateTime fechaCreacion = ViewBag.fechaCreacion;
+    Model.CorreoElectronicoUsuario = User.Identity.Name;
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+
+}
+<a class="button" href="@Url.Action("VerTodosLosTiquetesNuevos", "Tiquetes", Usuario)"><i class="fas fa-arrow-circle-left fa-2x"></i></a>
+<br />
+<h2>CREAR TIQUETE</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { name = "form", id = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>DATOS DEL CLIENTE @CorreoCliente</h4>
+    <br />
+    <h5>NUMERO DE SOLICITUD:  @ViewBag.numeroSolicitud</h5>
+    <h5 style="display:none">@Html.DisplayFor(model => model.TipoSolicitud)</h5>
+    @* <h5>@Html.DisplayFor(model => model.FechaRegistro)</h5>*@
+    <hr />
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+    @* PRIMER FILA *@
+    <div class="row">
+
+        <div class="col-md-4">
+            @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @style = "display: none;" } })
+            @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
+            <label style="color:red">*</label>
+            @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
+            @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato" } })
+            @Html.ValidationMessageFor(model => model.NumeroDeContrato, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa" } })
+            @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
+            <label style="color:red">*</label>
+            @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente" } })
+            @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente" } })
+            @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente", @value = CorreoCliente } })
+            @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+        </div>
+
+    </div>
+
+    @* SEGUNDA FILA *@
+    <div class="row">
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.TelefonoEmpresa, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente" } })
+            @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.ExtensionEmpresa, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.ExtensionEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "ExtensionDelCliente" } })
+            @Html.ValidationMessageFor(model => model.ExtensionEmpresa, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.LugarDeAtencion, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label><br />
+            <textarea cols="45" htmlattributes="{ class = form-control, id = LugarDeAtencion, rows = 5 }" id="LugarDeAtencion" name="LugarDeAtencion" rows="3">@LugarDeAtencion</textarea>
+            @Html.ValidationMessageFor(model => model.LugarDeAtencion, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    @*<div class="row">
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Fecha_Font, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.EditorFor(model => model.Fecha_Font, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Fecha_Font", @readonly = "readonly" } })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Fecha_Cliente, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.EditorFor(model => model.Fecha_Cliente, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Fecha_Cliente", @readonly = "readonly" } })
+        </div>
+
+
+    </div>*@
+    <br />
+    @*<div class="row">
+        <div class="col-md-4">
+            <label>TECNOLOGÍAS:</label>
+
+            <ul>
+                @foreach (var item in ViewBag.LaListaDeColas)
+                {
+                    <li>@item.Nombre</li>
+
+                }
+
+            </ul>
+
+        </div>
+        <div class="col-md-4">
+            <label>SERVICIOS:</label>
+            <ul>
+
+                @foreach (var item in ViewBag.LaListaDeServicios)
+                {
+                    <li>@item.Nombre</li>
+                }
+
+            </ul>
+        </div>
+
+    </div>*@
+
+
+    <hr />
+    <h4>TIQUETE</h4>
+    <hr />
+
+    @* TERCERA FILA *@
+    <div class="row">
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", @id = "tituloDelTiquete" } })
+            @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            <br />
+            <textarea cols="37" htmlattributes="{ class = form-control, id = Detalle, rows = 5 }" id="Detalle" name="Detalle" rows="5">@Detalle</textarea>
+            @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.TiempoEstimado, htmlAttributes: new { @class = "control-label" })<label style="color:red">*</label>
+            @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado" } })
+            @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
+
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } })
+            <label style="color:red">*</label>   <br />
+            @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
+            @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
+
+        </div>
+    </div>
+
+
+    <br />
+    <br />
+    @* CUARTA FILA *@
+    <div class="row">
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.IdCola, new { htmlAttributes = new { @class = "form-control" } })
+            <label style="color:red">*</label>   <br />
+            @Html.DropDownListFor(model => model.IdCola, (SelectList)ViewBag.miListaDeDepartamentosView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "listaDeDepartamentos" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.TipoDePeticion, new { htmlAttributes = new { @class = "form-control" } })
+            <label style="color:red">*</label><br />
+            @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
+            @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.TipoDeServicio, new { htmlAttributes = new { @class = "form-control" } })
+            <label style="color:red">*</label><br />
+            @Html.DropDownListFor(model => model.TipoDeServicio, (SelectList)ViewBag.miListaDeTipoDeServicioView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDeServicio" })
+            @Html.ValidationMessageFor(model => model.TipoDeServicio, "", new { @class = "text-danger" })
+
+        </div>
+
+    </div>
+
+    <hr />
+    <h4>EQUIPO</h4>
+    <hr />
+
+    @* QUINTA FILA *@
+    <div class="row">
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.SerieDeEquipo, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+            @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.NumeroDeActivo, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+            @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Marca, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "MarcaDeEquipo" } })
+            @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.Modelo, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "ModeloDeEquipo" } })
+            @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.LabelFor(model => model.DescripcionEquipo, htmlAttributes: new { @class = "control-label" })
+            @*<label style="color:red">*</label><br />*@
+            @*<textarea cols="45" htmlattributes="{ class = form-control, id = DescripcionDeEquipo, rows = 5 }" id="DescripcionDeEquipo" name="DescripcionEquipo" rows="3">@Descripcion</textarea>*@
+            @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
+
+            @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+        </div>
+
+    </div>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-2">
+            <br />
+            <a id="Agregar" class="btn btn-success" href="#">GUARDAR</a>
+        </div>
+
+        @if (tipoSolicitud == 5)
+        {
+            <div class="col-md-2" style="display:none">
+                <br />
+                <a id="CerrarSolicitud" class="btn btn-danger" href="#">CERRAR</a>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-2">
+                <br />
+                <a id="CerrarSolicitud" class="btn btn-danger" href="#">CERRAR</a>
+            </div>
+        }
+
+    </div>
+    @*  }*@
+</div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script type="text/javascript">
+            $(function () { $('#FechaFin').datetimepicker({ format: 'YYYY-MM-DD' }); });
+            function cambioCheck() {
+                let Checked = null;
+                //The class name can vary
+                for (let CheckBox of document.getElementsByClassName('only-one')) {
+                    CheckBox.onclick = function () {
+                        if (Checked != null) {
+                            Checked.checked = false;
+                            Checked = CheckBox;
+                            console.log(idLinea);
+                        }
+                        Checked = CheckBox;
+                    }
+                }
+            }
+            function RellenarCampos() {
+                var fechaLimiteFinal = $('#FechaFinInput').val();
+                var detalle = $('#detalleDelSubTiquete').val();
+                if (detalle !== "" || fechaLimiteFinal !== "") {
+                    $("input[type=checkbox]:checked").each(function () {
+
+                        // buscamos el td más cercano en el DOM hacia "arriba"
+                        // luego encontramos los td adyacentes a este
+                        var contador = 0;
+                        var Usuario = new Object();
+                        $(this).closest('td').siblings().each(function () {
+                            if (contador === 0) { Usuario.Id = $(this).text(); contador++; } else if (contador === 1) { Usuario.Nombre = $(this).text(); contador++; }
+                            else if (contador === 2) { Usuario.Apellidos = $(this).text(); contador++; }
+                            // obtenemos el texto del td
+                        });
+                        var idServicio = $('#idServicio').text();
+                        var IdAsignacion = idServicio + '-id';
+                        var idDetalle = idServicio + '-detalle';
+                        var NombreResponsable = idServicio + '-asignacion';
+                        var fechaLimite = idServicio + '-fechaLimite';
+
+                        document.getElementById(IdAsignacion).innerHTML = Usuario.Id;
+                        document.getElementById(NombreResponsable).innerHTML = Usuario.Nombre + " " + Usuario.Apellidos;
+                        document.getElementById(fechaLimite).innerHTML = fechaLimiteFinal;
+                        document.getElementById(idDetalle).innerHTML = detalle;
+
+                        $("#patronABuscar").val("");
+                        $('#detalleDelSubTiquete').val("");
+                        $('#FechaFinInput').val("");
+                        $("#TablaDeUsuarios tbody tr").remove();
+                        $('#BuscarCliente').modal('toggle');
+                        contador = 0;
+
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "¡La fecha y el detalle son requeridos!",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+                    })
+                }
+            }
+            function PasarIdModal(idServicio) {
+                $('#idServicio').text(idServicio);
+            }
+            $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+
+                $('.js-example-basic-single').select2();
+                //$('#FechaDeLlegada').datetimepicker();
+                $("#Agregar").click(function () {
+
+                    var chat = $.connection.notificacionHub;
+                    var NumeroDeCaso = $("#NumeroDeCaso").val();
+                    var NumeroDeContrato = $("#NumeroDeContrato").val();
+                    var NombreDelCliente = $("#NombreDelCliente").val();
+                    var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+                    var CorreoDelCliente = $("#EmailDelCliente").val();
+                    var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+                    var Extension = $("#ExtensionDelCliente").val();
+                    var LugarDeAtencion = $("#LugarDeAtencion").val();
+                    var TituloDelTiquete = $("#tituloDelTiquete").val();
+                    var TipoDePeticion = $("#TipoDePeticion").val();
+                    var TipoDeServicio = $("#TipoDeServicio").val();
+                    var PropridadDelTiquete = $("#PrioridadDelTiquete").val();
+                    var TiempoEstimado = $("#tiempoEstimado").val();
+                    var DetalleDelTiquete = $("#Detalle").val();
+                    var SerieDelEquipo = $("#SerieDeEquipo").val();
+                    var ModeloDelEquipo = $("#ModeloDeEquipo").val();
+                    var MarcaDelEquipo = $("#MarcaDeEquipo").val();
+                    var DescripcionDeEquipo = $("#DescripcionDeEquipo").val();
+                    var IdDepartamento = $("#listaDeDepartamentos").val();
+                    var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+                    var NumeroDeActivo = $("#NumeroDeActivo").val();
+                    var CorreoElectronico = "@User.Identity.Name";
+                    var Numero_Conectividad = $("#NumeroDeConectividad").val();
+                    //   var FechaDeLlegada = $('#FechaDeLlegadaAMesaDeServicio').val();
+                    var Titulo = "ALERTA!";
+                    var Mensaje = "Se ha agregado un nuevo tiquete.";
+                    var LaListaDeSubTiquetes = [];
+                    var validacion = false;
+                    $("#tablaSubTiquetes tbody tr").each(function (i, e) {
+
+                        var miObjeto = new Object();
+                        miObjeto.IdServicio = $(this).find("td")[0].innerHTML;
+                        var IdFormat = $.trim($(this).find("td")[4].innerHTML);
+                        miObjeto.IdAsignacion = IdFormat;
+                        miObjeto.Detalle = $(this).find("td")[6].innerHTML;
+                        miObjeto.FechaLimite = $(this).find("td")[7].innerHTML;
+
+                        if (miObjeto.IdAsignacion !== "") {
+                            validacion = true;
+                            LaListaDeSubTiquetes.push(miObjeto);
+                        } else {
+                            validacion = false;
+                            return false;
+                        }
+
+
+
+                    });
+                    if (TiempoEstimado == "") {
+                        TiempoEstimado = 0;
+                    }
+                    //if (validacion === false) {
+                    //    Swal.fire({
+                    //        title: 'INFORMACION',
+                    //        type: 'info',
+                    //        text: "Asegurese de haber asignado previamente sus subtiquetes.",
+                    //        showCloseButton: true,
+                    //        focusConfirm: false,
+                    //        confirmButtonText:
+                    //            '<i class="fa fa-thumbs-up"></i> OK!',
+                    //        confirmButtonAriaLabel: 'OK!'
+
+                    //    })
+                    //}
+                    //else {
+
+                        if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                            || NombreDeLaEmpresa == "" || TipoDePeticion == "" || TipoDeServicio == "" || PropridadDelTiquete == "" || IdDepartamento == "" || Numero_Conectividad == "") {
+                            Swal.fire({
+                                title: 'INFORMACION',
+                                type: 'info',
+                                text: "Para poder registrar un tiquete, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa, Numero de Conectividad), Tiquete (Titulo, Detalle) debe asegurarse de asignar una cola, prioridad, tipo de servicio y tipo de petición",
+                                showCloseButton: true,
+                                focusConfirm: false,
+                                confirmButtonText:
+                                    '<i class="fa fa-thumbs-up"></i> OK!',
+                                confirmButtonAriaLabel: 'OK!'
+
+                            })
+                        } else {
+                            var miObjeto = new Object();
+                            miObjeto.NombreDeEmpresa = NombreDeLaEmpresa; miObjeto.NombreDelCliente = NombreDelCliente;
+                            miObjeto.ApellidoDelCliente = ApellidoDelCliente; miObjeto.NumeroDeContrato = NumeroDeContrato;
+                            //     miObjeto.CanalDeRecepcion = Canal;
+                            miObjeto.CorreoElectronico = CorreoDelCliente;
+                            miObjeto.TelefonoEmpresa = TelefonoDelCliente; miObjeto.ExtensionEmpresa = Extension;
+                            miObjeto.LugarDeAtencion = LugarDeAtencion; miObjeto.Titulo = TituloDelTiquete;
+                            miObjeto.TipoDePeticion = TipoDePeticion; miObjeto.Prioridad = PropridadDelTiquete;
+                            miObjeto.Detalle = DetalleDelTiquete; miObjeto.TipoDeServicio = TipoDeServicio;
+                            miObjeto.TiempoEstimado = TiempoEstimado; miObjeto.SerieDeEquipo = SerieDelEquipo;
+                            miObjeto.Marca = MarcaDelEquipo; miObjeto.Modelo = ModeloDelEquipo;
+                            miObjeto.DescripcionEquipo = DescripcionDeEquipo; miObjeto.IdCola = IdDepartamento;
+                            miObjeto.NumeroDeCaso = NumeroDeCaso; miObjeto.NumeroDeActivo = NumeroDeActivo;
+                            miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+                            //  miObjeto.FechaDeLlegadaAMesa = FechaDeLlegadaConFormato;
+
+                            var numeroDeSolicitud = '@numeroSolicitud';
+                            var tipoDeSolicitud = '@tipoSolicitud';
+                            var fechaDeCreacion = '@fechaCreacion';
+
+
+                            swal({
+                                title: 'AGREGAR',
+                                text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                                type: 'warning',
+                                showCancelButton: true,
+                                confirmButtonColor: '#4caf50',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'SI AGREGAR',
+                                cancelButtonText: 'CANCELAR'
+                            }).then((result) => {
+                                if (result.value) {
+                                    $.ajax({
+                                        url: '@Url.Action("CrearSolicitudATiqueteNuevo", "Tiquetes")',
+                                        type: "POST",
+                                        data: {
+                                            ElNuevoRegistro: miObjeto, numeroSolicitud: numeroDeSolicitud, tipoSolicitud: tipoDeSolicitud, LaListaSubTiquetes: LaListaDeSubTiquetes
+                                        },
+                                        beforeSend: function () {
+                                            //mientras carga
+                                            swal({
+                                                title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                                text: 'SE ESTA AGREGANDO SU TIQUETE!',
+                                                onOpen: () => {
+                                                    swal.showLoading();
+                                                }
+                                            })
+                                        },
+                                        success: function (result) {
+                                            //esto va a ser cuando se ejecuto correctamente
+                                            swal({
+                                                title: 'SE HA GUARDADO',
+                                                text: "CON ÉXITO",
+                                                type: 'success',
+                                                showCancelButton: false,
+                                                allowEscapeKey: false
+                                            }).then((result) => {
+                                                if (result.value) {
+                                                    $.connection.hub.start().done(function () {
+                                                        // Call the Send method on the hub.
+                                                        chat.server.send(Titulo, Mensaje, IdDepartamento);
+                                                    });
+                                                    window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes", Usuario)';
+                                                }
+                                            })
+                                            $("#NumeroDeContrato").val("");
+                                            $("#NombreDelCliente").val("");
+                                            $("#ApellidoDelCliente").val("");
+                                            $("#EmailDelCliente").val("");
+                                            $("#TelefonoDelCliente").val("");
+                                            $("#ExtensionDelCliente").val("");
+                                            $("#LugarDeAtencion").val("");
+                                            $("#tituloDelTiquete").val("");
+                                            $("#TipoDePeticion").val("");
+                                            $("#TipoDeServicio").val("");
+                                            $("#PrioridadDelTiquete").val("");
+                                            $("#tiempoEstimado").val("");
+                                            $("#Detalle").val("");
+                                            $("#SerieDeEquipo").val("");
+                                            $("#ModeloDeEquipo").val("");
+                                            $("#MarcaDeEquipo").val("");
+                                            $("#DescripcionDeEquipo").val("");
+                                            $("#NombreDeLaEmpresa").val("");
+                                            $("NumeroDeCaso").val("");
+                                            $("#CodigoJDE").val("");
+                                            $("#NumeroDeActivo").val("");
+
+                                        },
+                                        error: function (result) {
+                                            //hay error
+                                            Swal.fire({
+                                                type: 'error',
+                                                title: 'OOPS...',
+                                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                            })
+                                            console.log(result);
+                                            return false;
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                    //}
+                });
+                $("#BuscarUsuarioPorPatron").click(function () {
+                    var Patron = $("#patronABuscar").val();
+                    $("#TablaDeUsuarios tbody tr").remove();
+                    $.ajax({
+                        url: '@Url.Action("ObtenerUsuarioConPatron", "Usuarios")',
+                        type: "POST",
+                        data: { Patron: Patron },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+                                html = '<tr>' +
+                                    '<td><input type="checkbox" id="check" value="1" class="only-one" onclick="cambioCheck()"></td>' +
+                                    '<td>' + result[i].ID + '</td>' +
+                                    '<td>' + result[i].Nombre + '</td>' +
+                                    '<td>' + result[i].Apellidos + '</td>' +
+                                    '<td>' + result[i].CentroDeCostos + '</td>';
+
+                                $("#TablaDeUsuarios tbody").append(html);
+                            }
+                            cambioCheck();
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                });
+            });
+
+    </script>
+    <script>
+            $("#CerrarSolicitud").click(function () {
+                var idSolicitud = '@numeroSolicitud';
+                var tipoDeSolicitud = '@tipoSolicitud';
+                var CorreoUsuario = "@CorreoUsuario";
+                    var NumeroDeCaso = $("#NumeroDeCaso").val();
+                    var NumeroDeContrato = $("#NumeroDeContrato").val();
+                    var NombreDelCliente = $("#NombreDelCliente").val();
+                    var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+                    var CorreoDelCliente = $("#EmailDelCliente").val();
+                    var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+                    var Extension = $("#ExtensionDelCliente").val();
+                    var LugarDeAtencion = $("#LugarDeAtencion").val();
+                    var TituloDelTiquete = $("#tituloDelTiquete").val();
+                    var TipoDePeticion = $("#TipoDePeticion").val();
+                    var TipoDeServicio = $("#TipoDeServicio").val();
+                    var PropridadDelTiquete = $("#PrioridadDelTiquete").val();
+                    var TiempoEstimado = $("#tiempoEstimado").val();
+                    var DetalleDelTiquete = $("#Detalle").val();
+                    var SerieDelEquipo = $("#SerieDeEquipo").val();
+                    var ModeloDelEquipo = $("#ModeloDeEquipo").val();
+                    var MarcaDelEquipo = $("#MarcaDeEquipo").val();
+                    var DescripcionDeEquipo = $("#DescripcionDeEquipo").val();
+                    var IdDepartamento = $("#listaDeDepartamentos").val();
+                    var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+                    var NumeroDeActivo = $("#NumeroDeActivo").val();
+                    var CorreoElectronico = "@User.Identity.Name";
+           
+
+                 var miObjeto = new Object();
+                            miObjeto.NombreDeEmpresa = NombreDeLaEmpresa; miObjeto.NombreDelCliente = NombreDelCliente;
+                            miObjeto.ApellidoDelCliente = ApellidoDelCliente; miObjeto.NumeroDeContrato = NumeroDeContrato;
+                            //     miObjeto.CanalDeRecepcion = Canal;
+                            miObjeto.CorreoElectronico = CorreoDelCliente;
+                            miObjeto.TelefonoEmpresa = TelefonoDelCliente; miObjeto.ExtensionEmpresa = Extension;
+                            miObjeto.LugarDeAtencion = LugarDeAtencion; miObjeto.Titulo = TituloDelTiquete;
+                            miObjeto.TipoDePeticion = TipoDePeticion; miObjeto.Prioridad = PropridadDelTiquete;
+                            miObjeto.Detalle = DetalleDelTiquete; miObjeto.TipoDeServicio = TipoDeServicio;
+                            miObjeto.TiempoEstimado = TiempoEstimado; miObjeto.SerieDeEquipo = SerieDelEquipo;
+                            miObjeto.Marca = MarcaDelEquipo; miObjeto.Modelo = ModeloDelEquipo;
+                            miObjeto.DescripcionEquipo = DescripcionDeEquipo; miObjeto.IdCola = IdDepartamento;
+                            miObjeto.NumeroDeCaso = NumeroDeCaso; miObjeto.NumeroDeActivo = NumeroDeActivo;
+                            miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+
+
+                swal({
+                                title: 'CERRAR SOLICITUD',
+                                text: "¿ESTAS SEGURO QUE DESEAS CERRAR ESTA SOLICITUD?",
+                                type: 'warning',
+                                showCancelButton: true,
+                                confirmButtonColor: '#4caf50',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'SI AGREGAR',
+                                cancelButtonText: 'CANCELAR'
+                            }).then((result) => {
+                                if (result.value) {
+                                    $.ajax({
+                                        url: '@Url.Action("CerrarSolicitudInterna", "Tiquetes")',
+                                        type: "POST",
+                                        data: {
+                                            numeroSolicitud: idSolicitud, tipoSolicitud: tipoDeSolicitud, ElNuevoRegistro: miObjeto, CorreoUsuario: CorreoElectronico
+                                        },
+                                        beforeSend: function () {
+                                            //mientras carga
+                                            swal({
+                                                title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                                text: 'CERRANDO SOLICITUD!',
+                                                onOpen: () => {
+                                                    swal.showLoading();
+                                                }
+                                            })
+                                        },
+                                        success: function (result) {
+                                            //esto va a ser cuando se ejecuto correctamente
+                                            swal({
+                                                title: 'SE HA CERRADO',
+                                                text: "CON ÉXITO",
+                                                type: 'success',
+                                                showCancelButton: false,
+                                                allowEscapeKey: false
+                                            }).then((result) => {
+                                                if (result.value) {
+                                                    $.connection.hub.start().done(function () {
+                                                        // Call the Send method on the hub.
+                                                        chat.server.send(Titulo, Mensaje, IdDepartamento);
+                                                    });
+                                                    window.location.href = '@Url.Action("VerTodosLosTiquetesNuevos", "Tiquetes", Usuario)';
+                                                }
+                                            })
+                                            $("#NumeroDeContrato").val("");
+                                            $("#NombreDelCliente").val("");
+                                            $("#ApellidoDelCliente").val("");
+                                            $("#EmailDelCliente").val("");
+                                            $("#TelefonoDelCliente").val("");
+                                            $("#ExtensionDelCliente").val("");
+                                            $("#LugarDeAtencion").val("");
+                                            $("#tituloDelTiquete").val("");
+                                            $("#TipoDePeticion").val("");
+                                            $("#TipoDeServicio").val("");
+                                            $("#PrioridadDelTiquete").val("");
+                                            $("#tiempoEstimado").val("");
+                                            $("#Detalle").val("");
+                                            $("#SerieDeEquipo").val("");
+                                            $("#ModeloDeEquipo").val("");
+                                            $("#MarcaDeEquipo").val("");
+                                            $("#DescripcionDeEquipo").val("");
+                                            $("#NombreDeLaEmpresa").val("");
+                                            $("NumeroDeCaso").val("");
+                                            $("#CodigoJDE").val("");
+                                            $("#NumeroDeActivo").val("");
+
+                                        },
+                                        error: function (result) {
+                                            //hay error
+                                            Swal.fire({
+                                                type: 'error',
+                                                title: 'OOPS...',
+                                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                            })
+                                            console.log(result);
+                                            return false;
+                                        }
+                                    });
+                                }
+                            });
+                          
+                 });
+
+    </script>
+}

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.NotificacionTiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    .textArea {
+        max-width: 900px;
+    }
+
+    .divScroll {
+        overflow: scroll;
+        height: 300px;
+        width: 1300px;
+    }
+
+    .Maximo {
+        max-width: 150px;
+        overflow-y: auto;
+        overflow-x: auto;
+        white-space: normal;
+    }
+</style>
+@{
+    ViewBag.Title = "VerNotificacionDelTiquete";
+    int IdTiquete = ViewBag.IdTiquete;
+}
+@if (Request.IsAuthenticated)
+{
+
+    <br />
+    <br />
+    <h2>NOTAS INTERNAS</h2>
+
+
+    <div class="table-responsive divScroll">
+        <table class="table text-left table-striped table-hover" id="tablaACambiar">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreUsuario)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ApellidoUsuario)
+                    </th>
+                    <th class="Maximo">
+                        @Html.DisplayNameFor(model => model.Detalle)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreUsuario)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApellidoUsuario)
+                    </td>
+                    <td class="Maximo">
+                        @Html.DisplayFor(modelItem => item.Detalle)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

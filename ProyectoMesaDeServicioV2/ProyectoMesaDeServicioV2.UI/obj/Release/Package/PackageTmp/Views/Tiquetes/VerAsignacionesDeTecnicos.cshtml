@@ -1,0 +1,266 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloAsignacion>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+     ViewBag.Title = "VerTiquetesCerrados";
+    ViewBag.Title = "Asignaciones";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    int IdTiquete = ViewBag.IdTiquete;
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>ASIGNACIONES</h2>
+
+    <p>
+        @Html.ActionLink("ASIGNAR", "VerTodosLosTecnicosParaReAsignar", "Calendario", new { CorreoElectronico = User.Identity.Name, IdTiquete = IdTiquete }, new { @class = "btn btn-success" })
+    </p>
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreDelTecnico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApellidoDelTecnico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PapelEnElEquipo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdTiquete)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Estado)
+                </th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreDelTecnico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ApellidoDelTecnico)
+                </td>
+                <td>
+                    @if (item.Estado != "DESASIGNADA")
+                    {
+                        @Html.DropDownListFor(modelItem => item.PapelEnElEquipo, (SelectList)ViewBag.ListaDePapeles, item.PapelEnElEquipo, new { @class = "form-control js-example-basic-single", @id = "miLista-" + item.IdTecnico, @onchange = "Cambio(" + item.IdTecnico + "," + item.IdTiquete + ")" })
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => item.PapelEnElEquipo)
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdTiquete)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+                    <a href="@Url.Action("VerRegistroDeTraslados","Tiquetes", new { NumeroTiquete = item.IdTiquete, IdTecnico = item.IdTecnico})" class="btn btn-link" id="Tiempos" data-toggle="tooltip" data-placement="top" title="Tiempos de Transporte">
+                        <span class="glyphicon glyphicon-plane"></span>
+                    </a>
+                </td>
+                <td>
+                    <a href="@Url.Action("VerRegistroDeObservaciones","Tiquetes", new { NumeroTiquete = item.IdTiquete, IdTecnico = item.IdTecnico})" class="btn btn-link" id="Observaciones" data-toggle="tooltip" data-placement="top" title="Observaciones del Técnico">
+                        <span class="glyphicon glyphicon-eye-open"></span>
+                    </a>
+                </td>
+                <td>
+                    <a href="#" onclick="Desasignar(@item.IdTecnico,@item.IdTiquete)" id="Desasignar" class="btn btn-link" data-toggle="tooltip" data-placement="top" title="Desasignar">
+                        <span class="glyphicon glyphicon-remove-circle"></span>
+                    </a>
+                </td>
+                <td>
+                    <a href="#" onclick="PonerEnEjecucion(@item.IdTecnico,@item.IdTiquete)" id="Ejecucion" class="btn btn-link" data-toggle="tooltip" data-placement="top" title="Poner en Ejecución">
+                        <span class="glyphicon glyphicon-play-circle"></span>
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script type="">
+
+
+    function Cambio(IdTecnico, IdTiquete) {
+        var IdSelect = "miLista-" + IdTecnico;
+        var Rol = document.getElementById(IdSelect).value;
+        var CorreoElectronico = "@CorreoUsuario";
+
+        $.ajax({
+            url: '@Url.Action("EditarRolDelTecnico", "Tiquetes")',
+            type: "POST",
+            data: {
+                IdTecnico: IdTecnico, IdTiquete: IdTiquete, Rol: Rol, CorreoUsuario: CorreoElectronico
+            },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                    text: 'SE ESTÁ ACTUALIZANDO!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+            },
+            success: function (result) {
+                swal.close();
+
+            },
+            error: function (result) {
+                //hay error
+                Swal.fire({
+                    type: 'error',
+                    title: 'OOPS...',
+                    text: 'HA OCURRIDO UN ERROR!'
+                })
+                console.log(result);
+                return false;
+            }
+        });
+    }
+
+        function Desasignar(id, IdTiquete) {
+            var CorreoUsuario = "@CorreoUsuario";
+	swal({
+		title: 'DESASIGNAR',
+        text: "¿ESTÁS SEGURO QUE DESEAS DESASIGNAR?",
+		type: 'warning',
+		showCancelButton: true,
+        confirmButtonColor: '#4caf50',
+        cancelButtonColor: '#d33',
+        cancelButtonText:"CANCELAR",
+		confirmButtonText: 'SI, DESASIGNAR!'
+	}).then((result) => {
+		if (result.value) {
+			$.ajax({
+				url: '@Url.Action("EliminarAsignacion", "Calendario")',
+				type: "GET",
+                data: {NumeroDeTiquete: IdTiquete, IdTecnico: id, CorreoUsuario: CorreoUsuario},
+				beforeSend: function () {
+					//mientras carga
+				},
+				success: function (result) {
+					//esto va a ser cuando se ejecuto correctamente
+					swal({
+						title: 'SE HA DESASIGNADO',
+						text: "CON ÉXITO!",
+						type: 'success',
+						showCancelButton: false,
+						allowEscapeKey: false
+					}).then((result) => {
+						if (result.value) {
+							window.location.href = ' @Url.Action("VerAsignacionesDeTecnicos", "Tiquetes", new { Id = IdTiquete })';
+						}
+					})
+				},
+				error: function (result) {
+					//hay error
+					swal({
+						type: 'error',
+						title: 'Oops...',
+						text: 'HA OCURRIDO UN ERROR!',
+					});
+					return false;
+				}
+			});
+		}
+	})
+            }
+
+
+
+        function PonerEnEjecucion(id, IdTiquete) {
+
+            var CorreoUsuario = "@CorreoUsuario";
+
+            swal({
+                title: 'Estás seguro que deseas poner este tiquete en ejecución?',
+                text: "Esta acción no se puede revertir!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Si!'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("PonerEnEjecucion", "Tiquetes")',
+                        type: "GET",
+                        data: { NumeroDeTiquete: IdTiquete, IdTecnico: id, Usuario: CorreoUsuario},
+                        beforeSend: function () {
+                            //mientras carga
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'El tiquete se ha puesto en ejecución',
+                                text: "Con exito!",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href = '@Url.Action("VerAsignacionesDeTecnicos", "Tiquetes",new { Id = IdTiquete })';
+                                }
+                            })
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'Oops...',
+                                text: 'Ha ocurrido un error!',
+                            });
+                            return false;
+                        }
+                    });
+                }
+            })
+        }
+
+
+    </script>
+
+}

@@ -1,0 +1,69 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Historial.HistoricoVistaInventarios>
+
+
+<div class="table-responsive">
+    <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Accion)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.NombreDeUsuario)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ID_Inventario)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Activo)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Serie)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ValorAnterior)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ValorActual)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.Accion)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.NombreDeUsuario)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.ID_Inventario)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.Activo)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.Serie)
+                </td>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.ValorAnterior)
+                </td>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.ValorActual)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+            </tr>
+        }
+
+
+
+    </table>
+</div>
+

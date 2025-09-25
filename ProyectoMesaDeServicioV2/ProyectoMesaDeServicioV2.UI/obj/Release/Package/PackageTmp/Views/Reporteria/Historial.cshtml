@@ -1,0 +1,271 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.HistorialTiquetesFSE>
+@{
+    Layout = null;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="card mb-4">
+           
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="dataTableh" style="width:100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Tiquete)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Caso_Externo)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Fecha_Registro)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Duracion_Tiquete)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Titulo)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Detalle)
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tiquete)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Caso_Externo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Fecha_Registro)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Duracion_Tiquete)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tipo_Peticion)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Titulo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Detalle)
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="">
+
+
+    $(document).ready(function () {
+
+
+
+        $('#dataTableh thead th').each(function () {
+            var title = $(this).text();
+            $(this).html(title + '</br>' + ' <input type="text"  placeholder="Buscar.."/>');
+        });
+        $.fn.dataTable.render.ellipsis = function (cutoff, wordbreak, escapeHtml) {
+            var esc = function (t) {
+                return t
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            };
+
+            return function (d, type, row) {
+                // Order, search and type get the original data
+                if (type !== 'display') {
+                    return d;
+                }
+
+                if (typeof d !== 'number' && typeof d !== 'string') {
+                    return d;
+                }
+
+                d = d.toString(); // cast numbers
+
+                if (d.length < cutoff) {
+                    return d;
+                }
+
+                var shortened = d.substr(0, cutoff - 1);
+
+                // Find the last white space character in the string
+                if (wordbreak) {
+                    shortened = shortened.replace(/\s([^\s]*)$/, '');
+                }
+
+                // Protect against uncontrolled HTML input
+                if (escapeHtml) {
+                    shortened = esc(shortened);
+                }
+
+                return '<span class="ellipsis" title="' + esc(d) + '">' + shortened + '&#8230;</span>';
+            };
+        };
+
+        var table = $('#dataTableh').DataTable({
+
+            "scrollX": true,
+            "language": {
+                "sProcessing": "PROCESANDO...",
+                "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                "sInfoPostFix": "",
+                "sSearch": "BUSCAR:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "CARGANDO...",
+                "oPaginate": {
+                    "sFirst": "PRIMERO",
+                    "sLast": "ULTIMO",
+                    "sNext": "SIGUIENTE",
+                    "sPrevious": "ANTERIOR"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                },
+                "buttons": {
+                    "pageLength": 'Cantidad de filas a mostrar'
+                }
+            },
+
+
+            dom: 'Bfrtip',
+
+
+            "fnCreatedRow": function (nRow, aData, iDataIndex) {
+                $(nRow).children("td").css("overflow", "hidden");
+                $(nRow).children("td").css("white-space", "nowrap");
+                $(nRow).children("td").css("text-overflow", "ellipsis");
+            },
+            buttons: {
+                dom: {
+                    container: {
+                        tag: 'div',
+                        className: 'flexcontent'
+                    },
+                    buttonLiner: {
+                        tag: null
+                    }
+                },
+
+
+
+
+                buttons: [
+
+                    {
+                        extend: 'copy',
+                        text: 'Copiar',
+                        title: 'Reporte Productividad',
+                        titleAttr: 'Copiar',
+                        className: 'btn btn-app export',
+                        exportOptions: { orthogonal: 'export' }
+
+                    },
+                    {
+                        extend: 'excel',
+                        text: '<i class="fa fa-file-excel-o"></i>Excel',
+                        title: 'Reporte Productividad',
+                        titleAttr: 'Excel',
+                        className: 'btn btn-app export excel',
+                        exportOptions: { orthogonal: 'export' }
+                    },
+                    {
+
+                        extend: 'pdf',
+                        text: '<i class="fa fa-file-pdf-o"></i>PDF',
+                        title: 'Reporte Productividad',
+                        className: 'btn btn-app export pdf',
+                        orientation: 'landscape',
+                        pageSize: 'LEGAL',
+                        exportOptions: { orthogonal: 'export' }
+
+                    },
+
+
+                    {
+                        extend: 'csv',
+                        charset: 'UTF-8',
+                        bom: true,
+                        text: '<i class="fa fa-file-text-o"></i>CSV',
+                        title: 'Reporte Productividad',
+                        titleAttr: 'CSV',
+                        className: 'btn btn-app export csv',
+                        exportOptions: { orthogonal: 'export' }
+                    },
+
+
+                    {
+                        extend: 'pageLength',
+                        //titleAttr: 'Registros a mostrar',
+                        className: 'selectTable'
+                    }
+                ]
+
+
+
+            },
+
+            columnDefs: [{
+                className: "dt-nowrap",
+                targets: [0, 1, 2, 3, 4, 5, 6],
+                render: $.fn.dataTable.render.ellipsis(25)
+            }],
+
+
+
+
+            "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+            "pageLength": 10
+
+
+        });
+
+        table.columns().every(function () {
+            var table = this;
+            $('input', this.header()).on('keyup change', function () {
+                if (table.search() !== this.value) {
+                    table.search(this.value).draw();
+                }
+            });
+        });
+
+
+
+
+    });
+
+
+
+
+</script>

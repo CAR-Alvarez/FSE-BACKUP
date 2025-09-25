@@ -1,0 +1,98 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloInforme>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "Informes";
+    // int IdTiquete = ViewBag.IdTiquete;
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>INFORMES</h2>
+
+
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ObservacionDelTecnico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoDeRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ValidacionDeFirma)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FirmaCliente)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DocumentoDeFinalizacion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdTecnico)
+                </th>
+
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Detalle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ObservacionDelTecnico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TipoDeRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ValidacionDeFirma)
+                </td>
+                <td>
+                    <img src="@item.FirmaCliente" height="40" width="40" class="img-thumbnail">
+                </td>
+                <td>
+                    <img src="@item.DocumentoDeFinalizacion" height="40" width="40" class="img-thumbnail">
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdTecnico)
+                </td>
+                <td></td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

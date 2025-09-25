@@ -1,0 +1,86 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Tiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    .textArea {
+        max-width: 900px;
+    }
+
+    .divScroll {
+        overflow: scroll;
+        height: 300px;
+    }
+
+    .Maximo {
+        max-width: 150px;
+        overflow-y: auto;
+        overflow-x: auto;
+        white-space: normal;
+    }
+</style>
+<div class="table-responsive divScroll">
+    <table class="table table-responsive text-left table-striped table-hover" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayName("TIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DetalleCierre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaCierre)
+                </th>
+
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Consecutivo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Detalle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DetalleCierre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaCierre)
+                </td>
+
+            </tr>
+        }
+    </table>
+</div>

@@ -1,0 +1,372 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Kilometraje>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "Reporte Kilometraje";
+    String Estado = "";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>REPORTE DE KILOMETRAJE</h2>
+
+    <p>
+        <br />
+
+        <a class="button" href="@Url.Action("Dashboard", "Reporteria", Usuario)"><i class="fas fa-arrow-circle-left fa-2x"></i></a>
+        <br />
+        <div class="alert alert-info" role="alert">
+            NOTA: EL REPROTE MUESTRA LOS DATOS DE LOS KILOMETRAJES RECORRIDOS POR LOS TÉCNICOS EN LAS FECHAS SELECCIONADAS Y CALCULA EL COSTO SEGÚN EL MONTO INDICADO!
+        </div>
+        <br />
+        <div class="row">
+
+            <div class="col-md-12">
+                @Html.Label("DEL:", htmlAttributes: new { @class = "control-label" })
+                <input type="date" id="FechaInicial"> &nbsp; &nbsp;
+                @Html.Label("HASTA:", htmlAttributes: new { @class = "control-label" })
+                <input type="date" id="FechaFinal"> &nbsp; &nbsp;
+                @Html.Label("COSTO:", htmlAttributes: new { @class = "control-label" })
+                <input type="text" id="Costo"> &nbsp; &nbsp;
+                <a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>
+                <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>
+            </div>
+        </div>
+    </p>
+    <br />
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaRepKm">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estructura)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tecnico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.OT)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cliente)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Objetivo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Lugar_Destino)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Fecha_Hora_Partida)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tiempo_Duracion_HHMM)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tipo_Transporte)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Transporte)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Inicial)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Final)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Real)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Monto)
+                    </th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Estructura)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tecnico)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.OT)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cliente)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Objetivo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Lugar_Destino)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Fecha_Hora_Partida)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tiempo_Duracion_HHMM)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tipo_Transporte)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Transporte)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Inicial)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Final)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Real)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Monto)
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div id="dvjson"></div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+
+    <script>
+         function BuscarExcel() {
+
+             var fechaInicial = $("#FechaInicial").val();
+             var fechaFinal = $("#FechaFinal").val();
+             var costo = $("#Costo").val();
+
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelRerporteKm", "Excel")',
+                                type: "POST",
+                                data: {
+                                   FechaInicio: fechaInicial, FechaFin: fechaFinal, Monto: costo
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+    </script>
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiaRepKm tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaRepKm').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+                 columnDefs: [
+                     { width: "300px", targets: 1 },
+                     { width: "150", targets: 3 },
+                     {   width: "400px", targets: 4 },
+                     {   width: "200px", targets: 5 }
+                ]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+            });
+      $("#BuscarLista").click(function () {
+                    var fechaInicial = $("#FechaInicial").val();
+                    var fechaFinal = $("#FechaFinal").val();
+                    var costo = $("#Costo").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerReporteKilometraje", "Reporteria")',
+                        type: "GET",
+                        data: { FechaInicio: fechaInicial, FechaFin: fechaFinal, Monto: costo },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaACambiaRepKm').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiaRepKm").html(result);
+                            $('#tablaACambiaRepKm tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaRepKm').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+                columnDefs: [
+                    { width: "300px", targets: 1 },
+                    { width: "150", targets: 3 },
+                    { width: "400px", targets: 4 },
+                    { width: "200px", targets: 5 }
+                ]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+            });
+
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+                });
+            $('.js-example-basic-single').select2();
+        });
+    </script>
+
+
+
+}

@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "Mant. Preventivos";
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Mantenimientos Preventivos</h1>
+    </div>
+    <hr />
+    <br />
+    <br />
+    <div class="row">
+
+        <div class="col-lg-6 center-block">
+
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("UploadExcelTiquetesAutomaticos", "Tiquetes", FormMethod.Post, new { enctype = "multipart/form-data", onsubmit = "return myFunction()" }))
+                    {
+                        <div class="form-horizontal">
+
+                            <div class="form-group">
+
+                                <div class="col-md-10">
+                                    <label>Buscar Excel:</label>
+                                    <input type="file" id="FileUpload" name="FileUpload" required class="" />
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <a id="btnAtras" class="btn btn-default" href="@Url.Action("AgregarTiquete", "Tiquetes", Usuario)">Atrás</a>
+
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="submit" value="Cargar" id="btnSubmit" class="btn btn-primary" />
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                    }
+                </div>
+            </div>
+            <br /><br /><br /><br /><br /><br /><br /><br /><br />
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script>
+        $(document).ready(function () {
+    if('@ViewBag.Error' != ""){
+        Swal.fire(
+        '@ViewBag.Error',
+        '',
+        'question');
+    }else  if('@ViewBag.Message' != ""){
+        Swal.fire(
+        '@ViewBag.Message',
+        '',
+        'success');
+    }else  if('@ViewBag.Fallo' != ""){
+        Swal.fire(
+
+        '@ViewBag.Fallo',
+        '',
+        'error');
+    }
+
+        });
+
+    </script>
+
+}
+
+
+
+
+
+

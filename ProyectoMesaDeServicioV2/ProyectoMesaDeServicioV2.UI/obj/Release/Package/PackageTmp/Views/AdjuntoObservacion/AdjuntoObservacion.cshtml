@@ -1,0 +1,399 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloAdjuntoObservaciones>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "AdjuntoObservacion";
+
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    @*<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+        <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">*@
+    @*--------------------------*@
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+}
+
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>Lista de Observaciones</h2>
+    @Html.AntiForgeryToken()
+
+
+    <div class="modal fade" id="BuscarAdjuntosObs" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">ADJUNTOS DE OBSERVACIÓN</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <br />
+                    <p style="color:grey; font-family:Calibri">
+                        En este apartado se muestran los adjuntos de la observación seleccionada.
+                    </p>
+                    <br />
+                    @*<p style="color:grey; font-family:Calibri">Búsqueda de equipo para agregar como:<b><span style="color:grey; font-family:Calibri"> @ViewBag.TipoEntrada</span></b> </p>*@
+                </div>
+                <div class="modal-body">
+
+
+                    <div style="text-align:center">
+                        <br />
+
+                    </div>
+
+                    <br />
+
+                    <br />
+
+                    <div class="table-responsive">
+
+                        <table class="table text-left table-striped table-hover" id="TablaDeAdjuntosDeObs">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>
+                                        <label style="text-align:center">TIPO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">NOMBRE ADJUNTO</label>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="tboyAdjuntos"></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div> @*FIN MODAL*@
+
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.FECHAHORA_ADJUNTO)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.idTiquete)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreTecnico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Observacion)
+                    </th>
+                    <th>
+                        @Html.DisplayName("ADJUNTOS")
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DetalleCierre)
+                    </th>
+                    <th></th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.FECHAHORA_ADJUNTO)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.idTiquete)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreTecnico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Observacion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Adjuntos)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.DetalleCierre)
+                </td>
+                <td>
+                    <a onclick="Eliminar_Observacion(@item.Id)">
+                        <button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Eliminar Observación"><i class="fa fa-trash-o"></i> </button>
+
+                    </a>
+                </td>
+                <td>
+                    @*@Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |*@
+                    @* @Html.ActionLink("GetArchive", "AdjuntoObservacion", new { id = item.Id })*@
+
+                    @if (item.Adjuntos == "NO")
+                    {
+                        @* <a href="@Url.Action("GetArchive","AdjuntoObservacion", new { id = item.Id })">  *@
+                        <a>
+                            <button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto" disabled><i class="fa fa-file-archive-o"></i> </button>
+
+                        </a>
+
+                    }
+                    else
+                    {
+                        <a onclick="MostrarModalAdjuntos(@item.Id)">
+                            <button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-file-archive-o"></i> </button>
+
+                        </a>
+
+                    }
+
+
+                    @*@Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })*@
+                </td>
+            </tr>
+                }
+
+        </table>
+    </div>
+
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    @* ------EXPORTAR TABLA LIBRERIAS------------------- *@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    @* ------------------------- *@
+
+<script type="">
+        //$('#tablaACambiar tbody').on('click', 'tr', function () {
+        //    if ($(this).hasClass('selected')) {
+        //        $(this).removeClass('selected');
+
+        //        var btnEditar = document.getElementById('btnEditar');
+
+        //        btnEditar.classList.add("active");
+
+        //    }
+        //    else {
+        //        table.$('tr.selected').removeClass('selected');
+        //        $(this).addClass('selected');
+        //        var idLinea = $(this).find('td:nth-child(0)').html();
+        //        var id = idLinea.replace(/ /g, "");
+
+        //        var btnEditar = document.getElementById('btnEditar');
+
+
+        //        var hrefEditar = 'GetArchive?id=' + id + '';
+
+        //        btnEditar.classList.remove("active");
+
+        //    }
+
+
+       //     }
+
+
+     //  });
+
+        function MostrarModalAdjuntos(ids) {
+            var target = '#BuscarAdjuntosObs';
+            $("#TablaDeAdjuntosDeObs tbody tr").remove();
+            console.log(target);
+
+
+
+              $.ajax({
+                        url: '@Url.Action("BusquedaDeAdjuntos", "AdjuntoObservacion")',
+                        type: "POST",
+                        data: { Observacion_ID: ids },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="GetArchive?Id=' + result[i].Id + '" ><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-download"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].Observacion + '</td>' +
+                                    '<td>' + result[i].Adjuntos + '</td>' +
+
+                                    '<tr>';
+                                $("#TablaDeAdjuntosDeObs tbody").append(html);
+
+
+
+                            }
+
+                             $(target).modal('show');
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+
+
+        }
+
+    function Eliminar_Observacion(id) {
+
+            var Id = id;
+        var correo = '@User.Identity.Name';
+
+        swal({
+                        title: 'ELIMINAR',
+                        text: "¿ESTÁS SEGURO QUE DESEAS ELIMINAR LA OBSERVACIÓN?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("Eliminar_Observacion", "Tiquetes")',
+                                type: "POST",
+                                data: { IdObservacion: Id, Usuario: correo},
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTÁ ELIMINANDO!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    if (result === true) {
+                                        swal({
+                                            title: 'SE HA ELIMINADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                                window.location.reload();
+                                            }
+                                        })
+
+                                    } else {
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                        })
+                                        console.log(result);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+
+                    }
+                    );
+
+            }
+
+</script>
+}

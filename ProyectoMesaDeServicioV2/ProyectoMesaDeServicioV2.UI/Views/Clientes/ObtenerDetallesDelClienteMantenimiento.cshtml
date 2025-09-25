@@ -1,0 +1,67 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Cliente
+
+@{
+    ViewBag.Title = "ObtenerDetallesDelCliente";
+        Layout = "~/Views/Shared/_LayoutMantenimientos.cshtml";
+}
+
+<br/>
+<br />
+<h2>DETALLES DEL CLIENTE</h2>
+
+<div>
+    <h5>NUMERO DE CLIENTE:  @Html.DisplayFor(model => model.Id)</h5>
+    <hr />
+    <dl class="row" style="background-color: beige;">
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Cedula)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Cedula)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.DireccionExacta)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.DireccionExacta)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaRegistro)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaRegistro)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.CodigoJDE)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.CodigoJDE)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.NombreEstado)
+        </dd>
+
+    </dl>
+</div>
+

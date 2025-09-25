@@ -1,0 +1,122 @@
+﻿@model ProyectoMesaDeServicioV2.Models.AdjuntoObservacion
+
+<style>
+
+    .divScroll {
+        overflow: scroll;
+        height: 300px;
+    }
+</style>
+
+@{
+    ViewBag.Title = "BuscarTecnicoObservaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+}
+
+
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>Observaciones del Técnico</h2>
+    <h4>Tiquete: @ViewBag.IdTiquete</h4>
+}
+else
+{
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TINE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+
+
+@using (Html.BeginForm())
+{
+    if (Request.IsAuthenticated)
+    {
+        @*@section scripts {
+                @Scripts.Render("~/bundles/jqupload")
+                <script>
+            $(function () {
+                setupFileUpload(@ViewBag.ThumbSize);
+            });
+                </script>
+            }*@
+
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            <hr />
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @*Primera Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreTecnico, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.DropDownList("listaDeTecnicos", (SelectList)ViewBag.miListaDeTecnicos, "SELECCIONE TÉCNICO", new { @class = "form-control js-example-basic-single", @id = "listaDeTecnicos", style = "width: 265px;" })
+                    @Html.ValidationMessageFor(model => model.NombreTecnico, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="col-md-4">
+                    <br>
+                    <!-- Button trigger modal -->
+                    @* <button type="button" class="btn btn-info" data-toggle="modal" data-target="#BuscarCliente">*@
+                    <button type="button" class="btn btn-info" onclick="BuscarAdjuntosObservaciones()">
+                        BUSCAR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+
+        </div>
+
+
+    }
+}
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+
+    <script type="">
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
+        });
+    </script>
+
+    <script>
+
+            function BuscarAdjuntosObservaciones() {
+                var IdTecnico = $("#listaDeTecnicos").val();
+                var IdTiquete = @ViewBag.IdTiquete;
+
+               location.href = '@Url.Action("AdjuntoObservacion", "AdjuntoObservacion")?IdTecnico=' + IdTecnico + '&IdTiquete=' + IdTiquete;
+            }
+
+
+    </script>
+
+    @Scripts.Render("~/bundles/jqupload")
+    <script>
+        $(function () {
+            setupFileUpload(@ViewBag.ThumbSize);
+        });
+    </script>
+}
+

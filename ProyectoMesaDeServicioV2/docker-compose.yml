@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  proyectomesadeserviciov2.ui:
+    image: ${DOCKER_REGISTRY-}proyectomesadeserviciov2ui
+    build:
+      context: .\ProyectoMesaDeServicioV2.UI
+      dockerfile: Dockerfile

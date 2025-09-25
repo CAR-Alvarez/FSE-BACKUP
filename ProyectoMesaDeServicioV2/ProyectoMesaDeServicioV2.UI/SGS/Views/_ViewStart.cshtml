@@ -1,0 +1,49 @@
+﻿@{
+
+    var controller = HttpContext.Current.Request.RequestContext.RouteData.Values["Controller"].ToString();
+    string cLayout = "";
+    if (controller == "PortalWeb")
+    {
+        ///Controlador y funciones de clientes externos.
+        cLayout = "~/Views/Shared/_LayoutClienteExterno.cshtml";
+    }
+    else if (controller == "Home" || controller == "Clientes" || controller == "Cola" ||
+        controller == "Equipos" || controller == "Historial" || controller == "InventarioEquipos"
+        || controller == "Tecnicos" || controller == "Tiquetes" || controller == "Calendario" ||
+        controller == "Mapa" || controller == "Contactenos")
+    {
+        ////Controlador y funciones de usuarios de gestion del sistema.
+        cLayout = "~/Views/Shared/_Layout.cshtml";
+    } else if (controller == "SolicitudesInternas") {
+        ///Controlador y funciones de clientes internos.
+        cLayout = "~/Views/Shared/_LayoutComercial.cshtml";
+    } else if (controller == "ResolucionDeCasos") {
+        ///Controlador y funciones de asignaciones web.
+        cLayout = "~/Views/Shared/_LayoutTecnicos.cshtml";
+    }  else if (controller == "Gerencial") {
+        ///Controlador y funciones de area gerencial.
+        cLayout = "~/Views/Shared/_LayoutGerencial.cshtml";
+    } else if (controller == "SolicitudesClientes") {
+        ///Controlador y funciones de clientes internos.
+        cLayout = "~/Views/Shared/_LayoutClientes.cshtml";
+    }else if (controller == "AtencionLocal") {
+        ///Controlador y funciones de clientes internos.
+        cLayout = "~/Views/Shared/_LayoutAtencionLocal.cshtml";
+    }
+    else if (controller == "FlujoAtencion")
+    {
+        ///Controlador y funciones de clientes internos.
+        cLayout = "~/Views/Shared/_LayoutFlujoTiquetes.cshtml";
+    }
+    else if (controller == "SolicitudesExternas")
+    {
+        ///Controlador y funciones de clientes internos.
+        cLayout = "~/Views/Shared/_LayoutClienteExternoEDUS.cshtml";
+    }
+    else {
+        ////Layout general por si no ingresa a niguna de las anteriores.
+        cLayout = "~/Views/Shared/_LayoutPrincipal.cshtml";
+    }
+    Layout = cLayout;
+
+}

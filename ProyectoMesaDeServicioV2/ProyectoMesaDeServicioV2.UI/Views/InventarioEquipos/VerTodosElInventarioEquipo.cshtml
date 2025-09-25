@@ -1,0 +1,101 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.InventarioDelEquipo>
+
+@{
+    ViewBag.Title = "VerTodosElInventarioEquipo";
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>Inventario de Equipos</h2>
+
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.NumeroDePiso)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.IpInterna)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Monitoreable)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.UnidadProgramatica)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Activo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Sala)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Rack)
+                </th>
+
+                <th></th>
+
+            </tr>
+        </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroDePiso)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IpInterna)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Monitoreable)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UnidadProgramatica)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Activo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Sala)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Rack)
+                    </td>
+
+                    <td>
+
+                        <a href="@Url.Action("Detalles","InventarioEquipos", new { id = item.Id })" class="" data-toggle="tooltip" data-placement="top" title="Detalles">
+                            <span class="glyphicon glyphicon-th-list"></span>
+                        </a>
+                    </td>
+                </tr>
+            }
+
+    </table>
+}
+else
+{
+
+    <h2>Usuario no autenticado</h2>
+    <h3>VERIFIQUE SI TIENE permisos para acceder al sistema!</h3>
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}

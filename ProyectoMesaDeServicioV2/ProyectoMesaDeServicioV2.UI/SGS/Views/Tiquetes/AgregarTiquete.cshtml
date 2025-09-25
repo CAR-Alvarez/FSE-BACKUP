@@ -1,0 +1,1453 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
+<style>
+
+    .divScroll {
+        overflow: scroll;
+        height: 300px;
+    }
+</style>
+@{
+                /**/
+
+                ViewBag.Title = "AgregarTiquete";
+                <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+                <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+                <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+                <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+                ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+                Usuario.IDUSER = User.Identity.Name;
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    @*<a href="/Home/Dashboard"><i class="fas fa-arrow-circle-left"></i></a>*@
+    <h2>CREAR TIQUETE</h2>
+
+}
+else
+{
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TINE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@using (Html.BeginForm())
+{
+    if (Request.IsAuthenticated)
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            <h4>DATOS DEL CLIENTE</h4>
+            <hr />
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @*Primera Fila*@
+            <div class="row">
+                @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeContrato, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="col-md-4">
+                    <br>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#BuscarCliente">
+                        BUSCAR
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="BuscarCliente" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+                         data-backdrop="static" data-keyboard="false">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">BUSCAR CLIENTE</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModalClientes">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+
+                                <div class="modal-body">
+                                    <div class="input-group">
+                                        <label>NOMBRE DEL CLIENTE</label>
+                                        <br />
+                                        <input type="text" class="form-control" aria-label="..." id="patronABuscar">
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="BuscarClientePorPatron">BUSCAR</button>
+                                        </div>
+                                    </div>
+
+                                    <br />
+                                    <div class="table-responsive divScroll">
+                                        <table class="table text-left table-striped table-hover" id="TablaDeClientes">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+
+                                                    </th>
+                                                    <th>
+                                                        <label>CODIGO JDE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>NOMBRE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>CEDULA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>DIRECCION</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>CONTRATO</label>
+                                                    </th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-success" onclick="RellenarCampos()" id="seccionCliente">SELECCIONAR</button>
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal" id="cancelarModal">CANCELAR</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="Buscador_Inventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+                         data-backdrop="static" data-keyboard="false">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+
+                                    <p style="color:grey; font-family:Calibri">
+                                        Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                                    </p>
+                                    <br />
+                                </div>
+                                <div class="modal-body">
+
+                                    <div class="row">
+                                        <div class="col-lg-3">
+
+                                            <div class="input-group">
+                                                <label>Serie:</label>
+                                                <input type="text" class="form-control" id="serie_ABuscar">
+
+                                            </div><!-- /input-group -->
+                                        </div><!-- /.col-lg-6 -->
+
+                                        <div class="col-lg-3">
+
+                                            <div class="input-group">
+                                                <label>Activo:</label>
+                                                <input type="text" class="form-control" id="activo_ABuscar">
+
+                                            </div><!-- /input-group -->
+                                        </div><!-- /.col-lg-6 -->
+
+
+
+                                        <div class="col-lg-3">
+                                            @*<div class="col-lg-12">*@
+                                            <div class="input-group">
+                                                <br />
+                                                <button type="button" id="Buscar_ElEquipo" class="btn btn-success">BUSCAR</button>
+
+                                            </div><!-- /input-group -->
+                                            <!--</div>-->
+                                        </div>
+                                    </div><!-- /.row -->
+
+                                    <div style="text-align:center">
+                                        <br />
+
+                                    </div>
+
+                                    <br />
+
+                                    <br />
+
+                                    <div class="table-responsive">
+
+                                        <table class="table text-left table-striped table-hover" id="TablaDe_Equipos">
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>
+                                                        <label style="text-align:center">PROYECTO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">EDIFICIO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">PISO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">SALA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">RACK</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">TIPO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">MARCA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">FAMILIA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">MODELO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">NOMBRE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">IP_INTERNA1</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">SERIE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">ACTIVO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">MONITOREABLE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">FECHA ENTREGA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">UNIDAD PROGRAMATICA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">ORDEN SERVICIO</label>
+                                                    </th>
+                                                    <th>
+                                                        <label style="text-align:center">NUMERO ACTA</label>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+
+                                        </table>
+                                    </div>
+                                    <div id="dvjson"></div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>  @*FIN MODAL*@
+                </div>
+
+            </div>
+
+
+            @*Segunda Fila*@
+
+            <div class="row">
+
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", @readonly = "readonly", required = true } })
+                    @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente" } })
+                    @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente", @type = "email" } })
+                    @*  @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })*@
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.ExtensionEmpresa, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.ExtensionEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "ExtensionDelCliente" } })
+                    @Html.ValidationMessageFor(model => model.ExtensionEmpresa, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-8">
+                    <br>
+                    @Html.Label("Seleccione", new { htmlAttributes = new { @class = "form-control" } })<br />
+                    <input type="radio" id="RbtnHospitales" name="DireccionSelect" value="1">Hospitales &nbsp;&nbsp;
+                    <input type="radio" id="RbtnClinicas" name="DireccionSelect" value="3">Clínicas/EBAIS &nbsp;&nbsp;
+                    <input type="radio" id="RbtnDireccion" name="DireccionSelect" value="2">Dirección<br>
+
+                    <div id="LugarDeAtencionEscrito" style="display:none;">
+                        @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                        <textarea class="form-control" rows="3" id="LugarDeAtencion" required></textarea>
+                        @Html.ValidationMessageFor(model => model.LugarDeAtencion, "", new { @class = "text-danger" })
+                    </div>
+                    <div id="LugarDeAtencionCargado" style="display:none;">
+                        <br>
+                        @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } })
+                        <label style="color:red">*</label><br />
+                        @Html.DropDownList("listaDeLugaresDeAtencion", (SelectList)ViewBag.miListaDeLugaresDeAtencion, "SELECCIONE HOSPITAL", new { @class = "form-control js-example-basic-single", @id = "listaDeLugaresDeAtencion", style = "width: 500px;" })
+                    </div>
+                    <div id="LugarDeAtencionCargado2" style="display:none;">
+                        <br>
+                        @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } })
+                        <label style="color:red">*</label><br />
+                        @Html.DropDownList("listaDeLugaresDeAtencionE", (SelectList)ViewBag.miListaDeLugaresDeAtencionE, "SELECCIONE EBAIS", new { @class = "form-control js-example-basic-single", @id = "listaDeLugaresDeAtencionE", style = "width: 500px;" })
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.CanalDeRecepcion, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.DropDownListFor(model => model.CanalDeRecepcion, (SelectList)ViewBag.miListaDeCanalesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "Canal" })
+                    @Html.ValidationMessageFor(model => model.CanalDeRecepcion, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <hr />
+            <h4>TIQUETE</h4>
+            <hr />
+
+            @*Tercer Fila*@
+            <div class="row">
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeCaso" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", @id = "tituloDelTiquete", required = true } })
+                    @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    <textarea class="form-control" rows="3" id="Detalle" required></textarea>
+                    @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            @*Cuarta Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
+                    @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    <br>
+                    @Html.LabelFor(model => model.FechaDeLlegadaAMesa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    <div class='input-group date' id='FechaDeLlegada'>
+                        <input id="FechaDeLlegadaAMesaDeServicio" type='text' class="form-control" />
+                        <span class="input-group-addon">
+                            <span class="glyphicon glyphicon-calendar"></span>
+                        </span>
+                    </div>
+                    @Html.ValidationMessageFor(model => model.FechaDeLlegadaAMesa, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            @*Quinta Fila*@
+            <div class="row">
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.IdCola, new { htmlAttributes = new { @class = "form-control" } })
+                    <label style="color:red">*</label><br />
+                    @Html.DropDownList("listaDeDepartamentos", (SelectList)ViewBag.miListaDeDepartamentosView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "listaDeDepartamentos" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.TipoDePeticion, new { htmlAttributes = new { @class = "form-control" } })
+                    <label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
+                    @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <br>
+                    @Html.LabelFor(model => model.TipoDeServicio, new { htmlAttributes = new { @class = "form-control" } })
+                    <label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.TipoDeServicio, (SelectList)ViewBag.miListaDeTipoDeServicioView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDeServicio" })
+                    @Html.ValidationMessageFor(model => model.TipoDeServicio, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <hr />
+            <h4>EQUIPO</h4>
+            <a id="botonModalInventario" style="background-color:transparent;outline:none" data-toggle="modal" data-target="#Buscador_Inventario" title="Buscar Equipo">
+                <img src="~/Imagenes/Iconos/lupa (1).png" width="28px;" alt="" />
+            </a>
+
+            <hr />
+            @* Sexta fila *@
+            <div class="row">
+
+                <div id="seccionEquipo1">
+                    <div class="col-md-4">
+                        <br>
+                        @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                        @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+
+                        @*@Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                            @Html.DropDownList("listaDeSeries", (SelectList)ViewBag.miListaDeSeries, "SELECCIONE SERIE", new { @class = "form-control js-example-basic-single", @id = "listaDeSeries", style = "width: 265px;" })
+                            @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })*@
+
+                    </div>
+
+                    <div class="col-md-4">
+                        <br>
+                        @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                        @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+                        @*@Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                            @Html.DropDownList("listaDeActivos", (SelectList)ViewBag.miListaDeActivos, "SELECCIONE ACTIVO", new { @class = "form-control js-example-basic-single", @id = "listaDeActivos", style = "width: 265px;" })
+                            @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })*@
+                        <br />
+                        @*
+                            <button type="button" class="btn btn-info" onclick="BuscarEquipo()">BUSCAR</button>*@
+                    </div>
+
+                    <div class="col-md-4">
+                        <br>
+                        <label>NOMBRE DE EQUIPO</label><br />
+                        <input class="form-control" id="NombreEquipo" />
+                        @*@Html.DropDownList("miListaDeNombre", (SelectList)ViewBag.miListaDeNombre, "SELECCIONE NOMBRE", new { @class = "form-control js-example-basic-single", @id = "listaDeNombre", style = "width: 265px;" })*@
+
+                    </div>
+                </div>
+
+                <br />
+
+                @*<div id="seccionEquipo2" hidden>
+                    <div class="col-md-4">
+                        <br>
+                        @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                        @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-4">
+                        <br>
+                        @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                        @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-4">
+                    <br />
+                    @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control ", @id = "DescripcionDeEquipo" } })
+                    @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+                    <!--familia-->
+                    @*@Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.DropDownList("listaDeTipos", (SelectList)ViewBag.miListaDeTipos, "SELECCIONE UN TIPO", new { @class = "form-control js-example-basic-single", @id = "listaDeTipos", style = "width: 300px;" })*@
+
+                </div>
+
+
+                <div class="col-md-4">
+                    <br />
+                    @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "MarcaDeEquipo" } })
+                    @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
+                    @*@Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.DropDownList("listaDeMarcas", (SelectList)ViewBag.miListaDeMarcas, "SELECCIONE MARCA", new { @class = "form-control js-example-basic-single", @id = "listaDeMarcas", style = "width: 300px;" })*@
+
+                </div>
+
+                <div class="col-md-4">
+                    <br />
+                    @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })<br />
+                    @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "ModeloDeEquipo" } })
+                    @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+                    @*@Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.DropDownList("listaDeModelos", (SelectList)ViewBag.miListaDeModelos, "SELECCIONE MODELO", new { @class = "form-control js-example-basic-single", @id = "listaDeModelos", style = "width: 300px;" })*@
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <br />
+                <div class="col-md-4">
+                    <a id="Agregar" class="btn btn-success" href="#">GUARDAR</a>
+                </div>
+            </div>
+
+        </div>
+    }
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script>
+        var IsActivo = true;
+        var IsSerie = true;
+        var IsNombre = true;
+
+        $('#listaDeSeries').change(function () {
+
+            if (IsSerie == true) {
+
+                var value = $(this).val();
+                $.ajax({
+                    url: '@Url.Action("ObtenerDatosDeinventario", "Tiquetes")',
+                    type: "POST",
+                    data: { Dato: value },
+                    beforeSend: function () {
+                        //mientras carga
+                        swal({
+                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                            text: 'SE ESTÁN CARGANDO LOS DATOS!',
+                            onOpen: () => {
+                                swal.showLoading();
+                            }
+                        })
+                    },
+                    success: function (result) {
+                        //esto va a ser cuando se ejecuto correctamente
+                        swal.close();
+
+                        for (i = 0; i < result.length; i++) {
+
+                            var Familia = result[i].DescripcionDeEquipo;
+                            var Marca = result[i].MarcaDeEquipo;
+                            var Modelo = result[i].ModeloDeEquipo;
+                            var Activo = result[i].ActivoDelEquipo;
+                            var NombreEquipo = result[i].NombreDeEmpresa;
+                            IsActivo = false;
+                            IsNombre = false;
+                            $("#DescripcionDeEquipo").val(Familia);
+                            $("#MarcaDeEquipo").val(Marca);
+                            $("#ModeloDeEquipo").val(Modelo);
+                            $("#listaDeActivos").val(Activo);
+                            $("#listaDeNombre").val(NombreEquipo);
+                            $('#listaDeActivos').change();
+                            $('#listaDeNombre').change();
+                        }
+                    },
+                    error: function (result) {
+                        //hay error
+                        Swal.fire({
+                            type: 'error',
+                            title: 'OOPS...',
+                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                        })
+                        console.log(result);
+                        return false;
+                    }
+                });
+            }
+            else {
+                IsSerie = true;
+                IsNombre = true;
+            }
+            });
+    function BuscarEquipo() {
+             var NumeroDeSerie = $("#SerieDeEquipo").val();
+
+                           $.ajax({
+                                url: '@Url.Action("ConsultarEquipoPorContrato", "Tiquetes")',
+                                type: "POST",
+                                data: {
+                                    NumeroDeSerie: NumeroDeSerie
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.ID == "0") {
+                                       swal({
+                                           title: 'EQUIPO NO ENCONTRADO',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#ModeloDeEquipo").val(result.Modelo);
+                                       $("#MarcaDeEquipo").val(result.Marca);
+                                       $("#DescripcionDeEquipo").val(result.Descripcion);
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+        }
+
+        $('#listaDeActivos').change(function () {
+            if (IsActivo == true) {
+                var value = $(this).val();
+                $.ajax({
+                    url: '@Url.Action("ObtenerDatosDeinventario", "Tiquetes")',
+                    type: "POST",
+                    data: { Dato: value },
+                    beforeSend: function () {
+                        //mientras carga
+                        swal({
+                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                            text: 'SE ESTÁN CARGANDO LOS DATOS!',
+                            onOpen: () => {
+                                swal.showLoading();
+                            }
+                        })
+                    },
+                    success: function (result) {
+                        //esto va a ser cuando se ejecuto correctamente
+                        swal.close();
+
+                        for (i = 0; i < result.length; i++) {
+
+                            var Familia = result[i].DescripcionDeEquipo;
+                            var Marca = result[i].MarcaDeEquipo;
+                            var Modelo = result[i].ModeloDeEquipo;
+                            var Serie = result[i].SerieDelEquipo;
+                            var NombreEquipo = result[i].NombreDeEmpresa;
+                            IsSerie = false;
+                            IsNombre = false;
+                            $("#DescripcionDeEquipo").val(Familia);
+                            $("#MarcaDeEquipo").val(Marca);
+                            $("#ModeloDeEquipo").val(Modelo);
+                            $("#listaDeSeries").val(Serie);
+                            $('#listaDeSeries').change();
+                            $("#listaDeNombre").val(NombreEquipo);
+                            $('#listaDeNombre').change();
+                        }
+                    },
+                    error: function (result) {
+                        //hay error
+                        Swal.fire({
+                            type: 'error',
+                            title: 'OOPS...',
+                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                        })
+                        console.log(result);
+                        return false;
+                    }
+                });
+            }
+            else {
+                IsActivo = true;
+                IsNombre = true;
+            }
+            });
+          $('#listaDeNombre').change(function () {
+            if (IsNombre == true) {
+                var value = $(this).val();
+                $.ajax({
+                    url: '@Url.Action("ObtenerDatosDeinventario", "Tiquetes")',
+                    type: "POST",
+                    data: { Dato: value },
+                    beforeSend: function () {
+                        //mientras carga
+                        swal({
+                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                            text: 'SE ESTÁN CARGANDO LOS DATOS!',
+                            onOpen: () => {
+                                swal.showLoading();
+                            }
+                        })
+                    },
+                    success: function (result) {
+                        //esto va a ser cuando se ejecuto correctamente
+                        swal.close();
+
+                        for (i = 0; i < result.length; i++) {
+
+                            var Familia = result[i].DescripcionDeEquipo;
+                            var Marca = result[i].MarcaDeEquipo;
+                            var Modelo = result[i].ModeloDeEquipo;
+                            var Serie = result[i].SerieDelEquipo;
+                            var Activo = result[i].ActivoDelEquipo;
+                            IsSerie = false;
+                            IsActivo = false;
+                            $("#DescripcionDeEquipo").val(Familia);
+                            $("#MarcaDeEquipo").val(Marca);
+                            $("#ModeloDeEquipo").val(Modelo);
+                            $("#listaDeSeries").val(Serie);
+                            $("#listaDeActivos").val(Activo);
+                            $('#listaDeSeries').change();
+                            $('#listaDeActivos').change();
+                        }
+                    },
+                    error: function (result) {
+                        //hay error
+                        Swal.fire({
+                            type: 'error',
+                            title: 'OOPS...',
+                            text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                        })
+                        console.log(result);
+                        return false;
+                    }
+                });
+            }
+            else {
+                IsActivo = true;
+            }
+            });
+        function cambioCheck() {
+                let Checked = null;
+                                //The class name can vary
+               for (let CheckBox of document.getElementsByClassName('only-one')){
+               CheckBox.onclick = function(){
+               if(Checked!=null){
+               Checked.checked = false;
+                   Checked = CheckBox;
+                   console.log(idLinea);
+               }
+                   Checked = CheckBox;
+               }
+        }
+    }
+
+    function RellenarCampos() {
+
+                 $("input[type=checkbox]:checked").each(function(){
+
+    // buscamos el td más cercano en el DOM hacia "arriba"
+    // luego encontramos los td adyacentes a este
+           var contador = 0;
+           var Cliente = new Object();
+                     $(this).closest('td').siblings().each(function () {
+                         if (contador === 0) { Cliente.CodigoJDE = $(this).text(); contador++; } else if (contador === 1) { Cliente.Nombre = $(this).text(); contador++; }
+                         else if (contador === 2) { Cliente.Cedula = $(this).text(); contador++; } else if (contador === 3) { Cliente.DireccionExacta = $(this).text(); contador++; }
+                         else if (contador === 4) {Cliente.Contrato = $(this).find("option:selected").text(); contador++; }
+      // obtenemos el texto del td
+
+                     });
+                     $("#NombreDeLaEmpresa").val(Cliente.Nombre);
+                     $("#NumeroDeContrato").val(Cliente.Contrato);
+                     if (Cliente.DireccionExacta == "NULL") {
+                         $("#LugarDeAtencion").val("");
+                     }
+                     else {
+                         $("#LugarDeAtencion").val(Cliente.DireccionExacta);
+                     }
+
+                     $("#patronABuscar").val("");
+                     $("#TablaDeClientes tbody tr").remove();
+                     $('#BuscarCliente').modal('toggle');
+                     contador = 0;
+                     var nombre =   $("#NombreDeLaEmpresa").val();
+                     if (nombre == "MULTISERVICIOS FONT S.A") {
+                         RbtnHospitales.disabled = false;
+                         RbtnClinicas.disabled = true;
+                         RbtnDireccion.disabled = true;
+                         RbtnHospitales.checked = true;
+                         $('#LugarDeAtencionEscrito').hide();
+                         $('#LugarDeAtencionCargado2').hide();
+                         $('#LugarDeAtencionCargado').show();
+
+
+                     }
+                     else if (nombre == "GRUPO FYC S.A.") {
+                         RbtnHospitales.disabled = true;
+                         RbtnClinicas.disabled = false;
+                         RbtnDireccion.disabled = true;
+                         RbtnClinicas.checked = true;
+                             $('#LugarDeAtencionEscrito').hide();
+                    $('#LugarDeAtencionCargado').hide();
+                    $('#LugarDeAtencionCargado2').show();
+                     }
+                     else {
+                          RbtnHospitales.disabled = true;
+                          RbtnClinicas.disabled = true;
+                          RbtnDireccion.disabled = false;
+                         RbtnDireccion.checked = true;
+                    $('#LugarDeAtencionCargado').hide();
+                    $('#LugarDeAtencionCargado2').hide();
+                    $('#LugarDeAtencionEscrito').show();
+                     }
+
+                     //// VALIDACIÓN PARA EDITAR EL EQUIPO
+                     //if (nombre != 'MULTISERVICIOS FONT S.A') {
+
+                     //    $("#seccionEquipo1").hide();
+                     //    $("#seccionEquipo2").show();
+
+                     //    $("#ModeloDeEquipo").prop("disabled", false);
+                     //    $("#MarcaDeEquipo").prop("disabled", false);
+                     //    $("#DescripcionDeEquipo").prop("disabled", false);
+
+                     //} else {
+                     //    $("#seccionEquipo1").show();
+                     //    $("#seccionEquipo2").hide();
+                     //}
+                     //// FIN VALIDACIÓN PARA EDITAR EL EQUIPO
+                 });
+        }
+
+
+    $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+        $('.js-example-basic-single').select2();
+        $('#FechaDeLlegada').datetimepicker();
+
+
+        $("#Agregar").click(function () {
+
+                var chat = $.connection.notificacionHub;
+                var NumeroDeCaso = $("#NumeroDeCaso").val();
+                var NumeroDeContrato = $("#NumeroDeContrato").val();
+                var NombreDelCliente = $("#NombreDelCliente").val();
+                var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+                var CorreoDelCliente = $("#EmailDelCliente").val();
+                var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+                var Extension = $("#ExtensionDelCliente").val();
+                var Canal = $("#Canal").val();
+                var TituloDelTiquete = $("#tituloDelTiquete").val();
+                var TipoDePeticion = $("#TipoDePeticion").val();
+                var TipoDeServicio = $("#TipoDeServicio").val();
+                var PropridadDelTiquete = $("#PrioridadDelTiquete").val();
+                var TiempoEstimado = $("#tiempoEstimado").val();
+                var DetalleDelTiquete = $("#Detalle").val();
+             //   var SerieDelEquipo = $("#listaDeSeries").val();
+            var SerieDelEquipo = "";
+                var ModeloDelEquipo = $("#ModeloDeEquipo").val();
+                var MarcaDelEquipo = $("#MarcaDeEquipo").val();
+                var DescripcionDeEquipo = $("#DescripcionDeEquipo").val();
+                var IdDepartamento = $("#listaDeDepartamentos").val();
+                var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+            //var NumeroDeActivo = $("#listaDeActivos").val();
+            var NumeroDeActivo = "";
+                var CorreoElectronico = "@User.Identity.Name";
+                var FechaDeLlegada = $('#FechaDeLlegadaAMesaDeServicio').val();
+                var FechaDeLlegadaConFormato = moment(FechaDeLlegada, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+                var selectRadio = $('input:radio[name=DireccionSelect]:checked').val();
+                var Titulo = "ALERTA!";
+            var Mensaje = "Se ha agregado un nuevo tiquete.";
+
+
+            //if ($('#seccionEquipo1').is(':hidden')) {
+                SerieDelEquipo = $("#SerieDeEquipo").val();
+                NumeroDeActivo = $("#NumeroDeActivo").val();
+            //} else {
+                //SerieDelEquipo = $("#listaDeSeries").val();
+                //NumeroDeActivo = $("#listaDeActivos").val();
+            //}
+
+
+                if (selectRadio == 1) {
+                    var LugarDeAtencion = $("#listaDeLugaresDeAtencion").val();
+                } else if (selectRadio == 2) {
+                    var LugarDeAtencion = $("#LugarDeAtencion").val();
+                }else if (selectRadio == 3) {
+                    var LugarDeAtencion = $("#listaDeLugaresDeAtencionE").val();
+                }
+
+                console.log(TipoDePeticion)
+                if (TiempoEstimado == "") {
+                    TiempoEstimado = 0;
+                }
+                if (Canal=="") {
+                    Canal = "CORREO ELECTRONICO";
+                }
+                console.log(Canal)
+                if (NombreDelCliente == "" || TelefonoDelCliente == "" || CorreoDelCliente == "" || TituloDelTiquete == "" || LugarDeAtencion == "" || DetalleDelTiquete == ""
+                    || NombreDeLaEmpresa == "" || TipoDePeticion == "" || TipoDeServicio == "" || PropridadDelTiquete == "" || IdDepartamento == ""|| FechaDeLlegadaConFormato=="Invalid date") {
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar un tiquete, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa), Tiquete (Titulo, Detalle, Fecha de llegada), debe asegurarse de asignar una cola, prioridad, tipo de servicio y tipo de petición",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+                } else {
+                    var miObjeto = new Object();
+                    miObjeto.NombreDeEmpresa = NombreDeLaEmpresa; miObjeto.NombreDelCliente= NombreDelCliente;
+                    miObjeto.ApellidoDelCliente= ApellidoDelCliente; miObjeto.NumeroDeContrato= NumeroDeContrato;
+                    miObjeto.CanalDeRecepcion= Canal; miObjeto.CorreoElectronico= CorreoDelCliente;
+                    miObjeto.TelefonoEmpresa= TelefonoDelCliente; miObjeto.ExtensionEmpresa= Extension;
+                    miObjeto.LugarDeAtencion= LugarDeAtencion; miObjeto.Titulo= TituloDelTiquete;
+                    miObjeto.TipoDePeticion= TipoDePeticion; miObjeto.Prioridad= PropridadDelTiquete;
+                    miObjeto.Detalle= DetalleDelTiquete; miObjeto.TipoDeServicio= TipoDeServicio;
+                    miObjeto.TiempoEstimado= TiempoEstimado; miObjeto.SerieDeEquipo= SerieDelEquipo;
+                    miObjeto.Marca= MarcaDelEquipo; miObjeto.Modelo= ModeloDelEquipo;
+                    miObjeto.DescripcionEquipo = DescripcionDeEquipo; miObjeto.IdCola= IdDepartamento;
+                    miObjeto.NumeroDeCaso= NumeroDeCaso; miObjeto.NumeroDeActivo= NumeroDeActivo;
+                    miObjeto.CorreoElectronicoUsuario= CorreoElectronico; miObjeto.FechaDeLlegadaAMesa= FechaDeLlegadaConFormato;
+
+                    swal({
+                        title: 'AGREGAR',
+                        text: "¿ESTAS SEGURO QUE DESEAS AGREGAR EL TIQUETE?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI AGREGAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("AgregarTiquetePrueba", "Tiquetes")',
+                                type: "POST",
+                                data: miObjeto,
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTÁ AGREGANDO SU TIQUETE!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    if (result === "Exito") {
+                                        swal({
+                                            title: 'SE HA GUARDADO',
+                                            text: "CON ÉXITO",
+                                            type: 'success',
+                                            showCancelButton: false,
+                                            allowEscapeKey: false
+                                        }).then((result) => {
+                                            if (result.value) {
+                                                $.connection.hub.start().done(function () {
+                                                    // Call the Send method on the hub.
+                                                    chat.server.send(Titulo, Mensaje, IdDepartamento);
+                                                });
+                                                window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes",Usuario)';
+                                            }
+                                        })
+                                        $("#NumeroDeContrato").val("");
+                                        $("#NombreDelCliente").val("");
+                                        $("#ApellidoDelCliente").val("");
+                                        $("#EmailDelCliente").val("");
+                                        $("#TelefonoDelCliente").val("");
+                                        $("#ExtensionDelCliente").val("");
+                                        $("#Canal").val("");
+                                        $("#LugarDeAtencion").val("");
+                                        $("#tituloDelTiquete").val("");
+                                        $("#TipoDePeticion").val("");
+                                        $("#TipoDeServicio").val("");
+                                        $("#PrioridadDelTiquete").val("");
+                                        $("#tiempoEstimado").val("");
+                                        $("#Detalle").val("");
+                                        $("#SerieDeEquipo").val("");
+                                        $("#ModeloDeEquipo").val("");
+                                        $("#MarcaDeEquipo").val("");
+                                        $("#DescripcionDeEquipo").val("");
+                                        $("#NombreDeLaEmpresa").val("");
+                                        $("NumeroDeCaso").val("");
+                                        $("#CodigoJDE").val("");
+                                        $("#NumeroDeActivo").val("");
+                                    } else {
+                                         Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                        console.log(result);
+                                    }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+            $("#BuscarClientePorPatron").click(function () {
+                var Patron = $("#patronABuscar").val();
+
+                $("#TablaDeClientes tbody tr").remove();
+                $.ajax({
+                url: '@Url.Action("ObtenerClientesConPatron", "Clientes")',
+                type: "POST",
+                data: { Patron: Patron },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal.close();
+                                    var html = "";
+                                  var select = '<select id="contratoBuscado" class= "form-control js-example-basic-single">';
+                                   for (i = 0; i <result.length; i++){
+
+                                       html = '<tr>' +
+                                           '<td><input type="checkbox" id="check" value="1" class="only-one" onclick="cambioCheck()"></td>' +
+                                           '<td>' + result[i].ElCliente.CodigoJDE + '</td>' +
+                                           '<td>' + result[i].ElCliente.Nombre + '</td>' +
+                                           '<td>' + result[i].ElCliente.Cedula + '</td>'+
+                                           '<td>' + result[i].ElCliente.DireccionExacta + '</td>';
+
+                                       for (j = 0; j < result[i].ListaDeContratos.length; j++) {
+
+                                           select = select + "<option value='"+result[i].ListaDeContratos[j].Numero+"'>"+result[i].ListaDeContratos[j].Numero+"</option>";
+
+                                       }
+                                       select = select + "</select>";
+                                         html += '<td>' + select + '</td>' + '</tr>';
+                                       $("#TablaDeClientes tbody").append(html);
+                                       select = '<select id="contratoBuscado" class= "form-control js-example-basic-single">';
+                                    }
+                                    cambioCheck();
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+            });
+            $('input[type=radio][name=DireccionSelect]').change(function() {
+                if (this.value == '2') {
+                    $('#LugarDeAtencionCargado').hide();
+                    $('#LugarDeAtencionCargado2').hide();
+                     $('#LugarDeAtencionEscrito').show();
+                                            }
+                  else if (this.value == '1') {
+                    $('#LugarDeAtencionEscrito').hide();
+                    $('#LugarDeAtencionCargado2').hide();
+                    $('#LugarDeAtencionCargado').show();;
+                }
+                else if (this.value == '3') {
+                    $('#LugarDeAtencionEscrito').hide();
+                    $('#LugarDeAtencionCargado').hide();
+                    $('#LugarDeAtencionCargado2').show();;
+                }
+            });
+
+    });
+
+
+    $('#BuscarCliente').on('shown.bs.modal', function () {
+        $('#patronABuscar').focus();
+
+        $("#patronABuscar").keypress(function (e) {
+            if (e.keyCode == 13) {
+                BuscarClientePorPatron();
+            }
+        });
+    })
+
+        $("#cerrarModalClientes").click(function () {
+            $("#TablaDeClientes tbody tr").remove();
+            $("#patronABuscar").val('');
+        });
+
+
+        $("#cancelarModal").click(function () {
+            $("#TablaDeClientes tbody tr").remove();
+        });
+
+    function BuscarClientePorPatron() {
+        var Patron = $("#patronABuscar").val();
+            $("#TablaDeClientes tbody tr").remove();
+        $.ajax({
+            url: '@Url.Action("ObtenerClientesConPatron", "Clientes")',
+            type: "POST",
+            data: { Patron: Patron },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO PORFAVOR!',
+                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+            },
+            success: function (result) {
+                //esto va a ser cuando se ejecuto correctamente
+                swal.close();
+                var html = "";
+                var select = '<select id="contratoBuscado" class= "form-control js-example-basic-single">';
+
+                $("#TablaDeClientes tbody tr").remove();
+
+                for (i = 0; i <result.length; i++){
+
+                    html = '<tr>' +
+                        '<td><input type="checkbox" id="check" value="1" class="only-one" onclick="cambioCheck()"></td>' +
+                        '<td>' + result[i].ElCliente.CodigoJDE + '</td>' +
+                        '<td>' + result[i].ElCliente.Nombre + '</td>' +
+                        '<td>' + result[i].ElCliente.Cedula + '</td>'+
+                        '<td>' + result[i].ElCliente.DireccionExacta + '</td>';
+
+                    for (j = 0; j < result[i].ListaDeContratos.length; j++) {
+
+                        select = select + "<option value='"+result[i].ListaDeContratos[j].Numero+"'>"+result[i].ListaDeContratos[j].Numero+"</option>";
+
+                    }
+                    select = select + "</select>";
+                        html += '<td>' + select + '</td>' + '</tr>';
+                    $("#TablaDeClientes tbody").append(html);
+                    select = '<select id="contratoBuscado" class= "form-control js-example-basic-single">';
+                }
+                cambioCheck();
+
+            },
+            error: function (result) {
+                //hay error
+                Swal.fire({
+                    type: 'error',
+                    title: 'OOPS...',
+                    text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                })
+                console.log(result);
+                return false;
+            }
+        });
+    }
+
+    </script>
+
+    @*<script>
+            $(function () {
+                // Reference the auto-generated proxy for the hub.
+                var chat = $.connection.notificacionHub;
+                // Create a function that the hub can call back to display messages.
+                chat.client.addNewMessageToPage = function (name, message) {
+                    // Add the message to the page.
+                  ;
+                };
+            });
+
+        </script>
+    *@
+
+
+    <script>
+
+        $("#cerrarModal").click(function () {
+            $("#TablaDe_Equipos tbody tr").remove();
+            $("#activo_ABuscar").val('');
+            $("#serie_ABuscar").val('');
+            });
+
+
+            $("#Buscar_ElEquipo").click(function () {
+                var Activo = $("#activo_ABuscar").val();
+                var Serie = $("#serie_ABuscar").val();
+                var Proyecto= $("#NombreDeLaEmpresa").val();
+                //var tipoParametro = document.getElementById('tipoEquipo').value;
+                //var lugar = document.getElementById('ListaLugares').value;
+                //var nombreEquipo = document.getElementById('NomEquipoABuscar').value;
+
+                $("#TablaDe_Equipos tbody tr").remove();
+
+                if (Activo !== '') {
+                    $.ajax({
+                       // url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        url: '@Url.Action("BusquedaDeEquipos_Proyecto", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie,Proyecto:Proyecto },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return EnviarDatos(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\',\'' + result[i].MARCA + '\',\'' + result[i].MODELO + '\',\'' + result[i].FAMILIA + '\',\'' + result[i].NOMBRE + '\',\'' + result[i].TIPO + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Editar"><i class="fa fa-search"></i> </button></a>'+'</td>'+
+                                       '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDe_Equipos tbody").append(html);
+
+                                // var NewData = [{
+                                //    "0": result[i].PROYECTO,
+                                //    "1": result[i].EDIFICIO,
+                                //    "2": result[i].PISO,
+                                //    "3": result[i].SALA,
+                                //    "4": result[i].RACK,
+                                //    "5": result[i].TIPO,
+                                //    "6": result[i].MARCA,
+                                //    "7": result[i].FAMILIA,
+                                //    "8": result[i].MODELO,
+                                //    "9": result[i].NOMBRE,
+                                //    "10": result[i].IP_INTERNA,
+                                //    "11": result[i].SERIE,
+                                //    "12": result[i].ACTIVO,
+                                //    "13": result[i].MONITOREABLE,
+                                //    "14": result[i].FECHAENTREGA,
+                                //    "15": result[i].UNIDADPROGRAMATICA,
+                                //    "16": result[i].ORDENSERVICIO,
+                                //    "17": result[i].NUMEROACTA
+                                //}];
+
+                                //$('#TablaDe_Equipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                else if (Serie !== '' && Activo =='') {
+                     $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>' + ' <a href="#" onclick="return EnviarDatos(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\',\'' + result[i].MARCA + '\',\'' + result[i].MODELO + '\',\'' + result[i].FAMILIA + '\',\'' + result[i].NOMBRE + '\',\'' + result[i].TIPO + '\')"><button  class="close btn btn-success" data-dismiss="modal" title="Seleccionar"><i class="fa fa-search"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDe_Equipos tbody").append(html);
+
+                                // var NewData = [{
+                                //    "0": result[i].PROYECTO,
+                                //    "1": result[i].EDIFICIO,
+                                //    "2": result[i].PISO,
+                                //    "3": result[i].SALA,
+                                //    "4": result[i].RACK,
+                                //    "5": result[i].TIPO,
+                                //    "6": result[i].MARCA,
+                                //    "7": result[i].FAMILIA,
+                                //    "8": result[i].MODELO,
+                                //    "9": result[i].NOMBRE,
+                                //    "10": result[i].IP_INTERNA,
+                                //    "11": result[i].SERIE,
+                                //    "12": result[i].ACTIVO,
+                                //    "13": result[i].MONITOREABLE,
+                                //    "14": result[i].FECHAENTREGA,
+                                //    "15": result[i].UNIDADPROGRAMATICA,
+                                //    "16": result[i].ORDENSERVICIO,
+                                //    "17": result[i].NUMEROACTA
+                                //}];
+
+                                // $('#TablaDe_Equipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                });
+    </script>
+
+
+    <script>
+
+        function EnviarDatos(ACTIVO, SERIE, MARCA, MODELO, FAMILIA, NOMBRE, TIPO) {
+            $("#SerieDeEquipo").val(SERIE);
+            $("#NumeroDeActivo").val(ACTIVO);
+            $("#ModeloDeEquipo").val(MODELO);
+            $("#MarcaDeEquipo").val(MARCA);
+            $("#DescripcionDeEquipo").val(TIPO);
+            $("#NombreEquipo").val(NOMBRE);
+
+            $("#ModeloDeEquipo").prop("disabled", true);
+            $("#MarcaDeEquipo").prop("disabled", true);
+            //$("#DescripcionDeEquipo").prop("disabled", true);
+            // CierraPopup();
+            //$("#Buscador_Inventario .hide").click()
+            $('#Buscador_Inventario').modal('hide');
+            $("#cerrarModal").click()
+
+        }
+
+        function CierraPopup() {
+            $("#Buscador_Inventario").modal('hide');//ocultamos el modal
+            $('body').removeClass('modal-open');//eliminamos la clase del body para poder hacer scroll
+            $('.modal-backdrop').remove();//eliminamos el backdrop del modal
+        }
+    </script>
+}

@@ -1,0 +1,681 @@
+﻿
+@{
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+<!--***********************************-->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+<div class="text-center">
+    <br /><br />
+    <h1 class="text-center" style="font-size:30px">SOLICITUD DE ATENCIÓN PARA CLIENTES</h1>
+    <br />
+    <img src="~/Imagenes/Iconos/Font/LOGO TECNOLOGIA.png" style="width:30%" />
+
+</div>
+<hr />
+<div class="jumbotron" style="background-color:white">
+    @*<h3 class="text-center">BIENVENIDOS</h3>*@
+    <p>
+        Con el fin de darles un servicio de calidad y especializado, ponemos a su disposición una plataforma para gestionar sus peticiones de servicio.
+        Para crear una solicitud de atención de click al botón de abajo (<i class="glyphicon glyphicon-plus-sign" style="font-size:20px; color: #28a745"></i>) y rellene los campos requeridos.
+
+    </p>
+
+    <br />
+    <div class="text-center">
+        @*@if (Session["ROL"].ToString() != "14")
+        {
+            <a class="btn-circle" href="@Url.Action("CrearSolicitud", "SolicitudesClientes", Usuario)" title="Nueva Solicitud"><i class="glyphicon glyphicon-plus-sign" style="font-size:50px; color: #28a745"></i></a>
+        }
+        else
+        {*@
+            <a class="btn-circle" href="@Url.Action("CrearSolicitud", "SolicitudesClientes",Usuario)" title="Nueva Solicitud"><i class="glyphicon glyphicon-plus-sign" style="font-size:50px; color: #28a745"></i></a>
+       
+        <a class="btn-circle" href="@Url.Action("BuscarSolicitud", "SolicitudesClientes", Usuario)" title="Trazabilidad Solicitud"><i class="glyphicon glyphicon-info-sign" style="font-size:50px; color: #041d45"></i></a>
+        @if (Session["ROL"].ToString() == "13")
+        {
+            <a class="btn-circle" href="#" data-toggle="modal" data-target="#BuscadorInventario" title="Buscar Equipo"><i class="glyphicon glyphicon-list-alt" style="font-size:45px; color: #041d45"></i></a>
+            <a class="btn-circle" href="@Url.Action("Historial_Inventario", "SolicitudesClientes", new { Usuario = Usuario.IDUSER })" title="Historial"><i class="glyphicon glyphicon-book" style="font-size:45px; color: #041d45"></i></a>
+            <a class="btn-circle" href="#" data-toggle="modal" data-target="#BuscadorBoletas" title="Buscar Boleta"><i class="glyphicon glyphicon-search" style="font-size:50px; color: #041d45"></i></a>
+
+        }
+        else
+        {
+            <a class="btn-circle" href="@Url.Action("CrearInventarioSugerido", "InventarioSICOI")" title="Inventario" style="display:none"><i class="glyphicon glyphicon-list-alt" style="font-size:50px; color: #041d45"></i></a>
+            <a class="btn-circle" href="#" data-toggle="modal" data-target="#BuscadorBoletas" title="Buscar Boleta" style="display:none"><i class="glyphicon glyphicon-search" style="font-size:50px; color: #041d45"></i></a>
+
+        }
+
+
+
+        @* <a href="https://www.corporacionfont.com/" class="btn btn-primary">Sitio Oficial</a>*@
+
+
+        <div class="modal fade" id="BuscadorInventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+             data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+
+                        <p style="color:grey; font-family:Calibri">
+                            Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                        </p>
+                        <br />
+                        <p style="color:grey; font-family:Calibri">Búsqueda de equipo para agregar como:<b><span style="color:grey; font-family:Calibri"> @ViewBag.TipoEntrada</span></b> </p>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="row">
+                            <div class="col-lg-3">
+
+                                <div class="input-group">
+                                    <label>Serie:</label>
+                                    <input type="text" class="form-control" id="serieABuscar">
+
+                                </div><!-- /input-group -->
+                            </div><!-- /.col-lg-6 -->
+
+                            <div class="col-lg-3">
+
+                                <div class="input-group">
+                                    <label>Activo:</label>
+                                    <input type="text" class="form-control" id="activoABuscar">
+
+                                </div><!-- /input-group -->
+                            </div><!-- /.col-lg-6 -->
+
+
+
+                            <div class="col-lg-3">
+                                @*<div class="col-lg-12">*@
+                                <div class="input-group">
+                                    <br />
+                                    <button type="button" id="BuscarElEquipo" class="btn btn-success">BUSCAR</button>
+
+                                </div><!-- /input-group -->
+                                <!--</div>-->
+                            </div>
+                        </div><!-- /.row -->
+
+                        <div style="text-align:center">
+                            <br />
+
+                        </div>
+
+                        <br />
+
+                        <br />
+
+                        <div class="table-responsive">
+
+                            <table class="table text-left table-striped table-hover" id="TablaDeEquipos">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>
+                                            <label style="text-align:center">PROYECTO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">EDIFICIO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">PISO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">SALA</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">RACK</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">TIPO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">MARCA</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">FAMILIA</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">MODELO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">NOMBRE</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">IP_INTERNA1</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">SERIE</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">ACTIVO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">MONITOREABLE</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">FECHA ENTREGA</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">UNIDAD PROGRAMATICA</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">ORDEN SERVICIO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">NUMERO ACTA</label>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+
+                            </table>
+                        </div>
+                        <div id="dvjson"></div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>  @*FIN MODAL*@
+        <div class="modal fade" id="BuscadorBoletas" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+             data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+
+                        <p style="color:grey; font-family:Calibri">
+                            Búsqueda de Boletas o Adjuntos Asociados a Cambios de Equipos.
+                        </p>
+                        <div class="alert alert-info" role="alert">
+                            NOTA: INGRESE EL NÚMERO SIGA QUE DESEE BUSCAR Y DESPUÉS SELECCIONE EL BOTON VERDE DE BUSCAR.
+                        </div>
+                        <br />
+
+                    </div>
+                    <div class="modal-body">
+
+
+                        <div class="row">
+                            <div class="col-lg-3">
+
+                                <div class="input-group">
+                                    <label>SIGA:</label>
+                                    <input type="text" class="form-control" id="SIGA">
+
+                                </div><!-- /input-group -->
+                            </div><!-- /.col-lg-6 -->
+
+                            <div class="col-lg-3">
+                                @*<div class="col-lg-12">*@
+                                <div class="input-group">
+                                    <br />
+                                    <button type="button" id="BuscarSiga" class="btn btn-success">BUSCAR</button>
+
+                                </div><!-- /input-group -->
+                                <!--</div>-->
+                            </div>
+                        </div><!-- /.row -->
+
+                        <div style="text-align:center">
+                            <br />
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>  @*FIN MODAL*@
+
+    </div>
+</div>
+<input type="text" value="@Usuario.IDUSER" id="User" hidden />
+<hr />
+<footer class="footer-bs">
+    <br />
+    <br />
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Ubicación:</h4>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.528974490131!2d-84.109369987027!3d9.953137265976562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0fb4e52aca8cb%3A0x4e725f8fddca2f38!2sCorporaci%C3%B3n%20Font!5e0!3m2!1ses!2scr!4v1597185733578!5m2!1ses!2scr" width="400" height="200" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal ACERCA DE -->
+        <div class="modal fade" id="SoftwareDescModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Acerca del Software</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h3 style="text-align:center">SGS</h3>
+                        <p style="text-align:justify">
+                            Es un software multiplataforma que abarque las necesidades de gestión operativa
+                            de los contratos con los clientes, rendición de gastos, medición de la productividad,
+                            gestión de inventario, homologación de los procedimientos técnicos de atención que
+                            garantice mantener el conocimiento fundamental de la compañía.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /////////////////////////////////////////-->
+        <div class="col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Contáctenos:</h4>
+                    <p class="card-text">
+
+                        <a href="tel:+5062296-9010" style="color:currentColor"><i class="glyphicon glyphicon-phone" style="color:currentColor"></i> +506 2296-9010</a><br />
+                        <a href="mailto:info@font.co.cr" style="color:currentColor"><i class="glyphicon glyphicon-envelope" style="color:currentColor"></i>  info@font.co.cr</a><br />
+                        <address>
+                            La Uruca, San José, Costa Rica<br />
+                        </address>
+                        @*<h4 class="card-text">Breve descripción del software:</h4>*@
+                        <button type="button" data-toggle="modal" data-target="#SoftwareDescModal" title="Info del Software" style="background-color:transparent;border-color:transparent"><i style="font-size:25px;color:darkblue" class="glyphicon glyphicon-info-sign"></i></button>
+
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+@Scripts.Render("~/bundles/jquery")
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+<script src="~/signalr/hubs"></script>
+<script src="~/Scripts/PushJs/push.min.js"></script>
+<script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+@* --------------------------------------------------------------------- *@
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+
+
+
+<script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+<script>
+    $(document).ready(function () {
+
+
+
+
+    });
+</script>
+
+
+<script>
+            $("#cerrarModal").click(function () {
+                $("#TablaDeEquipos tbody tr").remove();
+            });
+
+
+            $("#BuscarElEquipo").click(function () {
+                var Activo = $("#activoABuscar").val();
+                var Serie = $("#serieABuscar").val();
+                //var tipoParametro = document.getElementById('tipoEquipo').value;
+                //var lugar = document.getElementById('ListaLugares').value;
+                //var nombreEquipo = document.getElementById('NomEquipoABuscar').value;
+
+                $("#TablaDeEquipos tbody tr").remove();
+
+                if (Activo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return Editar(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Editar"><i class="fa fa-edit"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                 var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+                                $('#TablaDeEquipos').dataTable().fnAddData(NewData);
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                else if (Serie !== '' && Activo =='') {
+                     $.ajax({
+                        url: '@Url.Action("BusquedaDeEquiposICE", "Equipos")',
+                        type: "POST",
+                        data: { Activo: Activo, Serie: Serie },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal.close();
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                    '<td>'+ ' <a href="#" onclick="return Editar(\'' + result[i].ACTIVO + '\',\'' + result[i].SERIE + '\')"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Editar"><i class="fa fa-edit"></i> </button></a>'+'</td>'+
+                                    '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].EDIFICIO + '</td>' +
+                                    '<td>' + result[i].PISO + '</td>' +
+                                    '<td>' + result[i].SALA + '</td>' +
+                                    '<td>' + result[i].RACK + '</td>' +
+                                    '<td>' + result[i].TIPO + '</td>' +
+                                    '<td>' + result[i].MARCA + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NOMBRE + '</td>' +
+                                    '<td>' + result[i].IP_INTERNA + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].MONITOREABLE + '</td>' +
+                                    '<td>' + result[i].FECHAENTREGA + '</td>' +
+                                    '<td>' + result[i].UNIDADPROGRAMATICA + '</td>' +
+                                    '<td>' + result[i].ORDENSERVICIO + '</td>' +
+                                    '<td>' + result[i].NUMEROACTA + '</td>' +
+                                    '<tr>';
+                                $("#TablaDeEquipos tbody").append(html);
+
+                                 var NewData = [{
+                                    "0": result[i].PROYECTO,
+                                    "1": result[i].EDIFICIO,
+                                    "2": result[i].PISO,
+                                    "3": result[i].SALA,
+                                    "4": result[i].RACK,
+                                    "5": result[i].TIPO,
+                                    "6": result[i].MARCA,
+                                    "7": result[i].FAMILIA,
+                                    "8": result[i].MODELO,
+                                    "9": result[i].NOMBRE,
+                                    "10": result[i].IP_INTERNA,
+                                    "11": result[i].SERIE,
+                                    "12": result[i].ACTIVO,
+                                    "13": result[i].MONITOREABLE,
+                                    "14": result[i].FECHAENTREGA,
+                                    "15": result[i].UNIDADPROGRAMATICA,
+                                    "16": result[i].ORDENSERVICIO,
+                                    "17": result[i].NUMEROACTA
+                                }];
+
+
+
+
+                            }
+                            //$("#dvjson").excelexportjs({
+                            //    containerid: "dvjson",
+                            //    datatype: 'json',
+                            //    dataset: result,
+                            //    columns: getColumns(result)
+                            //});
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+                });
+
+
+
+</script>
+
+<script type="">
+function Editar(ACTIVO,SERIE) {
+    var UsuarioLogueado = document.getElementById('User').value;
+    var url = '@Url.Action("../InventarioSICOI/CrearInventarioSugerido")' + '?ACTIVO=' + ACTIVO +'&SERIE='+SERIE +'&Usuario='+ UsuarioLogueado;
+    window.location.href = url;
+
+
+}
+</script>
+
+
+<script>
+            $("#cerrarModal").click(function () {
+
+            });
+
+
+    $("#BuscarSiga").click(function (result) {
+        var Siga = $("#SIGA").val();
+        $.ajax({
+            url: '@Url.Action("BuscarExisteSiga", "SolicitudesClientes")',
+            type: "POST",
+            data: { Siga: Siga },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                    text: 'SE ESTA REALIZANDO LA BÚSQUEDA!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+                swal.close();
+            },
+            success: function (result) {
+                if (result.length <= 0) {
+                    swal({
+                        title: 'NO SE ENCONTRARON REGISTROS DEL SIGA BUSCADO',
+                        type: 'info',
+                        showCancelButton: false,
+                        allowEscapeKey: false
+                    })
+                } else {
+                    if (Siga !== '') {
+
+                        location.href = '@Url.Action("BusquedaAdjuntosClientes", "AdjuntosClientes")?SIGA=' + Siga;
+
+                    }
+                }
+            }
+
+
+
+        });
+
+    }
+    );
+
+
+
+
+</script>
+
+@Scripts.Render("~/bundles/jqueryval")
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+<script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+<script type="">
+    function DescargarAdjunto(Id) {
+
+        $.ajax({
+
+                url: '@Url.Action("GetArchive", "AdjuntosClientes")' + '?id=' + Id
+
+                //type: "GET"
+               // data: { id: Id }
+
+
+                    //success: function (result) {
+
+                    // },
+                    //    error: function (result) {
+                    //        //hay error
+                    //        swal({
+                    //            type: 'error',
+                    //            title: 'Oops...',
+                    //            text: 'Ha ocurrido un error!',
+                    //        });
+                    //        return false;
+                    //    }
+
+            });
+
+
+    }
+
+
+</script>
+
+
+
+
+

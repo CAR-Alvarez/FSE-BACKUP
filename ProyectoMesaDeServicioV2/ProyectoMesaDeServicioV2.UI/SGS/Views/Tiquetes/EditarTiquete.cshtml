@@ -1,0 +1,424 @@
+﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
+
+@{
+    ViewBag.Title = "EditarTiquete";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    int IdTiquete = ViewBag.id;
+}
+
+<br />
+<br />
+<h2>Editar Tiquete</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <br />
+        <h5>NUMERO DE TIQUETE:  @Html.DisplayFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @id = "Id" } })</h5>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @*Primera Fila*@
+        <div class="row">
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
+
+
+
+                @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", required = true } })
+                @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+            </div>
+            @*
+                <div class="col-md-4">
+                    <br>
+                    <button type="button" class="btn btn-info" onclick="BuscarCliente()">BUSCAR</button>
+                </div>
+            *@
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", required = true } })
+                @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+
+        @*Segunda Fila*@
+        <div class="row">
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
+                @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+
+                @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", required = true, @id = "tituloDelTiquete" } })
+                @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Detalle" } })
+                @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+            </div>
+
+
+        </div>
+
+        @*Tercer Fila*@
+        <div class="row">
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
+                @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TipoDeServicio, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.DropDownListFor(model => model.TipoDeServicio, (SelectList)ViewBag.miListaDeTipoDeServicioView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDeServicio" })
+                @Html.ValidationMessageFor(model => model.TipoDeServicio, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TipoDePeticion, htmlAttributes: new { @class = "control-label" })
+                <label style="color:red">*</label>
+                @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
+                @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+
+        @*Tercer Fila*@
+        <div class="row">
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
+                @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
+                @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
+            </div>
+
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                @Html.EditorFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control", @id = "Linea_Conectividad", @type = "number" } })
+                @Html.ValidationMessageFor(model => model.Linea_Conectividad, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+
+        @*Tercer Fila*@
+        <div class="row">
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
+                @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "Modelo" } })
+                @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "Marca" } })
+                @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
+            </div>
+
+            @* <div class="col-md-3">
+                        @Html.LabelFor(model => model.FechaDeLlegadaAMesa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                        <div class='input-group date' id='FechaDeLlegada'>
+                             @Html.EditorFor(model => model.FechaDeLlegadaAMesa, new { htmlAttributes = new { @class = "form-control", @id = "FechaDeLlegadaAMesaDeServicio" } })
+                            <input id="FechaDeLlegadaAMesaDeServicio" type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+                            @Html.ValidationMessageFor(model => model.FechaDeLlegadaAMesa, "", new { @class = "text-danger" })
+                        </div>
+            *@
+        </div>
+
+        <div class="form-group">
+            <br />
+            <div class="col-md-4">
+                <a id="Editar" class="btn btn-success" href="#">GUARDAR</a>
+            </div>
+        </div>
+    </div>
+
+
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    @*
+        <script>
+
+            function BuscarCliente() {
+                var NumeroDeContrato = $("#NumeroDeContrato").val();
+
+                   $.ajax({
+                                    url: '@Url.Action("ConsultarClientePorContrato", "Tiquetes")',
+                                    type: "POST",
+                                    data: {
+                                        NumeroDeContrato: NumeroDeContrato
+                                    },
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                            text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+                                    },
+                                   success: function (result) {
+                                       if (result.NombreDeEmpresa == null) {
+                                           swal({
+                                               title: 'CLIENTE NO ENCONTRADO',
+                                               type: 'info',
+                                               showCancelButton: false,
+                                               allowEscapeKey: false
+                                           })
+                                       } else {
+                                           swal.close();
+                                           $("#NombreDelCliente").val(result.Nombre);
+                                           $("#ApellidoDelCliente").val(result.Apellidos);
+                                           $("#NombreDeLaEmpresa").val(result.NombreDeEmpresa);
+                                       }
+                                    },
+                                    error: function (result) {
+                                        //hay error
+                                        Swal.fire({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'A OCURRIDO UN ERROR!'
+                                        })
+                                        console.log(result);
+                                        return false;
+                                    }
+                                });
+
+            }
+
+        </script>
+    *@
+
+    <script type="text/javascript">
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+
+            $('.js-example-basic-single').select2();
+           // $('#FechaDeLlegada').datetimepicker();
+            $("#Editar").click(function () {
+
+                var NumeroDeTiquete = $("#Id").val();
+                var NumeroDeCaso = $("#NumeroDeCaso").val();
+                var NumeroDeContrato = $("#NumeroDeContrato").val();
+                var NombreDelCliente = $("#NombreDelCliente").val();
+                var ApellidoDelCliente = $("#ApellidoDelCliente").val();
+                var TituloDelTiquete = $("#tituloDelTiquete").val();
+                var TipoDePeticion = $("#TipoDePeticion").val();
+                var TipoDeServicio = $("#TipoDeServicio").val();
+                var PropridadDelTiquete = $("#PrioridadDelTiquete").val();
+                var TiempoEstimado = $("#tiempoEstimado").val();
+                var Linea_Conectividad = $("#Linea_Conectividad").val();
+                var DetalleDelTiquete = $("#Detalle").val();
+                var SerieDelEquipo = $("#SerieDeEquipo").val();
+                var NombreDeLaEmpresa = $("#NombreDeLaEmpresa").val();
+                var NumeroDeActivo = $("#NumeroDeActivo").val();
+                var TelefonoDelCliente = $("#TelefonoDelCliente").val();
+                var Familia = $("#DescripcionEquipo").val();
+                var Marca = $("#Marca").val();
+                var Modelo = $("#Modelo").val();
+                var CorreoElectronico = "@User.Identity.Name";
+               // var FechaDeLlegada = $('#FechaDeLlegadaAMesaDeServicio').val();
+               // var FechaDeLlegadaConFormato = moment(FechaDeLlegada, "MM/DD/YYYY h:mm:ss A").format("MM/DD/YYYY HH:mm:ss");
+                var Titulo = "ALERTA!";
+                var Mensaje = "Se ha agregado un nuevo tiquete.";
+
+                if (TiempoEstimado == "") {
+                    TiempoEstimado = 0;
+                }
+
+                if (NombreDelCliente == "" || TelefonoDelCliente == "" || TituloDelTiquete == "" || DetalleDelTiquete == ""
+                    || NombreDeLaEmpresa == "" || TipoDePeticion == "" || TipoDeServicio == "" || PropridadDelTiquete == "" || Linea_Conectividad == "") {
+                    Swal.fire({
+                        title: 'INFORMACION',
+                        type: 'info',
+                        text: "Para poder registrar un tiquete, al menos debe de tener: Un cliente (Nombre, Contacto, Telefono, Correo, Dirección, Empresa, Linea de Conectividad), Tiquete (Titulo, Detalle, Fecha de llegada), debe asegurarse de asignar una cola, prioridad, tipo de servicio y tipo de petición",
+                        showCloseButton: true,
+                        focusConfirm: false,
+                        confirmButtonText:
+                            '<i class="fa fa-thumbs-up"></i> OK!',
+                        confirmButtonAriaLabel: 'OK!'
+
+                    })
+                } else {
+                    var tiquete = '@IdTiquete';
+                    var miObjeto = new Object();
+                    miObjeto.Id = tiquete;
+                    miObjeto.NombreDeEmpresa = NombreDeLaEmpresa;
+                    miObjeto.NombreDelCliente = NombreDelCliente;
+                    miObjeto.ApellidoDelCliente = ApellidoDelCliente;
+                    miObjeto.NumeroDeContrato = NumeroDeContrato;
+                    miObjeto.TelefonoEmpresa = TelefonoDelCliente;
+                    miObjeto.Titulo = TituloDelTiquete;
+                    miObjeto.TipoDePeticion = TipoDePeticion;
+                    miObjeto.Prioridad = PropridadDelTiquete;
+                    miObjeto.TiempoEstimado= TiempoEstimado;
+                    miObjeto.Linea_Conectividad= Linea_Conectividad;
+                    miObjeto.Detalle = DetalleDelTiquete;
+                    miObjeto.TipoDeServicio = TipoDeServicio;
+                    miObjeto.SerieDeEquipo = SerieDelEquipo;
+                    miObjeto.NumeroDeCaso = NumeroDeCaso;
+                    miObjeto.NumeroDeContrato = NumeroDeContrato;
+                    miObjeto.NumeroDeActivo = NumeroDeActivo;
+                    miObjeto.DescripcionEquipo = Familia;
+                    miObjeto.Marca = Marca;
+                    miObjeto.Modelo = Modelo;
+                    miObjeto.CorreoElectronicoUsuario = CorreoElectronico;
+                   // miObjeto.FechaDeLlegadaAMesa = FechaDeLlegadaConFormato;
+
+
+
+                    swal({
+                        title: 'EDITAR',
+                        text: "¿ESTAS SEGURO QUE DESEAS EDITAR EL TIQUETE?",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'SI',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("EditarElTiquete", "Tiquetes")',
+                                type: "POST",
+                                data: miObjeto,
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTA AGREGANDO SU TIQUETE!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA GUARDADO',
+                                        text: "CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+							            location.reload();
+						}
+					})
+
+                                    $("#NumeroDeContrato").val("");
+                                    $("#NombreDelCliente").val("");
+                                    $("#ApellidoDelCliente").val("");
+                                    $("#EmailDelCliente").val("");
+                                    $("#TelefonoDelCliente").val("");
+                                    $("#tituloDelTiquete").val("");
+                                    $("#TipoDePeticion").val("");
+                                    $("#TipoDeServicio").val("");
+                                    $("#PrioridadDelTiquete").val("");
+                                    $("#tiempoEstimado").val("");
+                                    $("#Linea_Conectividad").val("");
+                                    $("#Detalle").val("");
+                                    $("#SerieDeEquipo").val("");
+                                    $("#NombreDeLaEmpresa").val("");
+                                    $("NumeroDeCaso").val("");
+                                    $("#NumeroDeActivo").val("");
+                                    $("#DescripcionEquipo").val("");
+                                    $("#Marca").val("");
+                                    $("#Modelo").val("");
+                                    $("#FechaDeLlegadaAMesaDeServicio").val("");
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+
+        });
+
+    </script>
+}
+

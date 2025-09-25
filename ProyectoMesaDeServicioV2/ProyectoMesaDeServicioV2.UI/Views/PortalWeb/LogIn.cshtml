@@ -1,0 +1,115 @@
+﻿@model ProyectoMesaDeServicioV2.UI.Models.LogInUsuario
+<style>
+
+
+    .burbleText {
+        background-color: lightgrey;
+        background-size: cover;
+        min-height: 15vh;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        line-height: 50vh; /*ignora esta linea, es para centrar el texto, pero no es lo mejor*/
+        position: relative;
+        height: 10px;
+    }
+
+        .burbleText::before,
+        .burbleText::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            height: 2em;
+            width: calc(50% + 2em);
+            background: white; /*El mismo color de fondo que el siguiente elemento*/
+        }
+
+        .burbleText::before {
+            left: -2em;
+            transform: skew(45deg);
+        }
+
+        .burbleText::after {
+            right: -2em;
+            transform: skew(-45deg);
+        }
+
+    .burbleArticle {
+        padding: 1em;
+    }
+</style>
+
+@{
+    ViewBag.Title = "LogIn";
+}
+
+<h2>LOGIN</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>CLIENTE</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Clave, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Clave, new { htmlAttributes = new { @class = "form-control", @type = "password", @id = "campoClave" } })
+                @Html.ValidationMessageFor(model => model.Clave, "", new { @class = "text-danger" })
+                <input type="checkbox" onclick="Mostrar()">&nbsp &nbsp MOSTRAR CLAVE
+                <br />
+
+                @Html.EditorFor(model => model.Recuerdame)&nbsp &nbsp RECUERDAME
+
+                @Html.ValidationMessageFor(model => model.Recuerdame, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-10">
+
+
+            </div>
+        </div>
+
+
+        <div class="form-group">
+
+
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="LOGIN" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Funciones/Funciones.js"></script>
+    <script type="text/javascript">
+
+        function Mostrar() {
+
+            var x = document.getElementById("campoClave");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+
+    </script>
+}

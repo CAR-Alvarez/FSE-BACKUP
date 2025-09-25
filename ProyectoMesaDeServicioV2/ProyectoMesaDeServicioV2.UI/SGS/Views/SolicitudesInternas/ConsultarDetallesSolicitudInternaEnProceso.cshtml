@@ -1,0 +1,363 @@
+﻿
+@model ProyectoMesaDeServicioV2.UI.Models.ModeloVerDetalleDeSolicitud
+
+@{
+    ViewBag.Title = "ConsultarDetallesSolicitudInterna";
+    String TipoSolicitud = "";
+    String TipoPreventa = "";
+    String Estado = "";
+}
+@if (Request.IsAuthenticated)
+{
+    <h2>SOLICITUD</h2>
+
+    <div>
+        <h4>DETALLES</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Consecutivo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Consecutivo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeProyecto)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeProyecto)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NombreDeEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NombreDelCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NombreDelCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.ApellidoDelCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeContrato)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeContrato)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.CorreoElectronico)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.CorreoElectronico)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TelefonoEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.ExtensionEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.LugarDeAtencion)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.LugarDeAtencion)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Titulo)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Detalle)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Detalle)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaRegistro)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaRegistro)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaPlaneadaCliente)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaPlaneadaCliente)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaPlaneadaEmpresa)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.FechaPlaneadaEmpresa)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroDeCompra)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NumeroDeCompra)
+            </dd>
+
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdConsultor)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.IdConsultor)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdPeticion)
+            </dt>
+
+            <dd>
+                @if (Model.IdPeticion == "1")
+                {
+                    TipoSolicitud = "PREVENTA";
+                    @TipoSolicitud;
+                }
+                else if (Model.IdPeticion == "2")
+                {
+                    TipoSolicitud = "IMPLEMENTACIÓN";
+                    @TipoSolicitud;
+                }
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.IdPreventa)
+            </dt>
+
+            <dd>
+                @if (Model.IdPreventa == "1")
+                {
+                    TipoPreventa = "GOBIERNO";
+                    @TipoPreventa
+                }
+                else if (Model.IdPreventa == "2")
+                {
+
+                    TipoPreventa = "CORPORATIVO";
+                    @TipoPreventa
+                }
+            </dd>
+
+        </dl>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.LaListaDeSubTiquetes)
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayName("SUBTIQUETE")
+                </th>
+                <th>
+                    @Html.DisplayName("SERVICIO")
+                </th>
+                <th>
+                    @Html.DisplayName("ASIGNADO")
+                </th>
+                <th>
+                    @Html.DisplayName("ESTADO")
+                </th>
+                <th>
+
+                </th>
+            </tr>
+
+            @foreach (var item in Model.LaListaDeSubTiquetes)
+            {
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Consecutivo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreServicio)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Asignacion)
+                    </td>
+                    <td>
+                        @if (item.Estado == 1)
+                        {
+                            Estado = "ASIGNADO";
+                            @Estado
+                        }
+                        else if (item.Estado == 2)
+                        {
+                            Estado = "TERMINADO";
+                            @Estado
+                        }
+                    </td>
+                    <td>
+                        @if (item.Estado == 2)
+                        {
+                            <a href="#" onclick="ObtenerDetallesDeLaAtencion(@item.Consecutivo,@Model.Consecutivo)">
+                                <span class="glyphicon glyphicon-eye-open"></span>
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </table>
+        @Html.LabelFor(model => model.LaListaDeServicios)
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayName("NOMBRE")
+                </th>
+            </tr>
+
+            @foreach (var item in Model.LaListaDeServicios)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+    <div>
+        <!-- Modal -->
+        <div class="modal fade" id="VerDetalles" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+             data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">DETALLES</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label id="idAsignacion" style="display:none;"></label>
+                        <label id="idTiquete" style="display:none;"></label>
+                        <label id="idConsecutivo" style="display:none;"></label>
+                        <div class="row">
+                            <div class="col-lg-10">
+                                <label>Detalle del Cierre</label>
+                                <br />
+                                <p id="parrafoDetalle">
+
+                                </p>
+                            </div><!-- /.col-lg-6 -->
+                        </div><!-- /.row -->
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">ATRAS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+        <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+        <script>
+         function ObtenerDetallesDeLaAtencion(consecutivo, idTiquete) {
+             var Consecutivo = consecutivo;
+             var Tiquete = idTiquete;
+
+               $.ajax({
+                                url: '@Url.Action("ObtenerDetalle", "ResolucionDeCasos")',
+                                type: "POST",
+                                data: {
+                                    Consecutivo: Consecutivo,Tiquete:Tiquete
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                   success: function (result) {
+                       Swal.close();
+                       $('#parrafoDetalle').text(result);
+                        $("#VerDetalles").modal('show');
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+        </script>
+    }
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

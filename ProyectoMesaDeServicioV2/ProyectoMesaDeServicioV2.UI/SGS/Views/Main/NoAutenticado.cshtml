@@ -1,0 +1,16 @@
+﻿
+
+@{
+    ViewBag.Title = "NoAutenticado";
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    UsuarioLogueado.IDUSER = User.Identity.Name;
+}
+
+<h2>USUARIO NO AUTENTICADO</h2>
+<h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+<h3>O SOLICITE ACCESO A LA GERENCIA CORRESPONDIENTE</h3>
+
+
+<p>
+    <a href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)" class="btn btn-primary btn-lg">Atras</a>
+</p>

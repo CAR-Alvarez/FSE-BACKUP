@@ -1,0 +1,24 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+}
+
+
+
+<h2>Dashboard</h2>
+<hr />
+<br />
+
+<ol class="breadcrumb">
+    <li style="cursor: pointer" class="active" id="btnReporteKm" title="Reporte Kilometraje"><a href="@Url.Action("ReporteKilometraje", "Reporteria",Usuario)"> <i class="fa fa-car fa-2x" aria-hidden="true"></i> </a></li>
+
+</ol>
+<br />
+<br />
+<div class="container">
+    <iframe width="1140" height="542" src="https://app.powerbi.com/reportEmbed?reportId=78b209a4-02e9-481c-96c9-9a858332659c&autoAuth=true&ctid=1d6fc5c6-3073-4a85-97bb-1285e2b5466b&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly93YWJpLXBhYXMtMS1zY3VzLXJlZGlyZWN0LmFuYWx5c2lzLndpbmRvd3MubmV0LyJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+</div>

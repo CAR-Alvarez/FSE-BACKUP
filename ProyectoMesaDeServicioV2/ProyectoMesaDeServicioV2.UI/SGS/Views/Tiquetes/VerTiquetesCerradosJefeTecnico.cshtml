@@ -1,0 +1,566 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    String Estado = "";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>TIQUETES CERRADOS</h2>
+
+    <p>
+        <br />
+
+        <br />
+        <div class="row">
+
+            <div class="alert alert-info" role="alert">
+                NOTA: LOS TIQUETES CERRADOS SE MUESTRAN POR MES, RECUERDE SELECCIONAR EL MES Y EL AÑO PARA DESCARGAR EL DOCUMENTO EN EXCEL O BUSCAR TIQUETES RESPECTIVOS!
+            </div>
+            <br />
+            @Html.Label("SELECCIONE MES", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                <input type="month" id="FechaInicial"> &nbsp; &nbsp;
+                <a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>
+                <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>
+            </div>
+        </div>
+    </p>
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">DETALLES</li>
+        @*<li style="cursor: pointer" role="presentation" class="active" id="btnNotas">NOTAS</li>*@
+        <li style="cursor: pointer" role="presentation" class="active" id="btnAsignaciones">ASIGNACIONES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnInformes">INFORMES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnHistorial">HISTORIAL</li>
+    </ol>
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+            <thead>
+                <tr>
+                    <th>
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ubicacion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TiempoEstimado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TecnicoLider)
+                    </th>
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+                    {
+                        <td>
+
+                            <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+
+                            <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                        </td>
+                    }
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ubicacion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titulo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cola)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Estado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Prioridad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TiempoEstimado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TecnicoLider)
+                    </td>
+
+                </tr>
+            }
+            <tfoot>
+                <tr>
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ubicacion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TiempoEstimado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TecnicoLider)
+                    </th>
+
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiaCerrador tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaCerrador').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+              $('#tablaACambiaCerrador tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    var btnCerrar = document.getElementById('btnCerrar');
+
+                     btnDetalles.innerHTML = "DETALLES";
+                     //btnNotas.innerHTML = "NOTAS INTERNAS";
+                     btnAsignaciones.innerHTML = "ASIGNACIONES";
+                     //btnInformes.innerHTML = "INFORMES";
+                     btnHistorial.innerHTML = "HISTORIAL";
+                     btnEditar.innerHTML = "EDITAR";
+                     btnCambiarCola.innerHTML = "CAMBIAR COLA";
+                     btnCerrar.innerHTML = "CERRAR";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAsignaciones.classList.add("active");
+                    //btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    btnEditar.classList.add("active");
+                    btnCambiarCola.classList.add("active");
+                    btnCerrar.classList.add("active");
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+                    var hrefNotas = 'VerNotificacionDelTiquete?id=' + id + '';
+                    var hrefAsignaciones = 'VerAsignacionesDeTecnicosCerrados?id=' + id + '';
+                    var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes/'+id+'';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> NOTAS INTERNAS </a>";
+                    btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> ASIGNACIONES </a>";
+                    //btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> HISTORIAL </a>";
+
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                    btnAsignaciones.classList.remove("active");
+                    //btnInformes.classList.remove("active");
+                    btnHistorial.classList.remove("active");
+
+
+                }
+            });
+            $('.js-example-basic-single').select2();
+        });
+    </script>
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+            $(function () {
+                $("#BuscarLista").click(function () {
+                    var idDepartamento = 1;
+                    var fechaInicial = $("#FechaInicial").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerTiquetesPorDepartamentoCerrado", "Tiquetes")',
+                        type: "GET",
+                        data: { IdDepartamento: idDepartamento, FechaAComparar: fechaInicial },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaACambiaCerrador').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiaCerrador").html(result);
+                                $('#tablaACambiaCerrador tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiaCerrador').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+             $('#tablaACambiaCerrador tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    var btnCerrar = document.getElementById('btnCerrar');
+
+                     btnDetalles.innerHTML = "DETALLES";
+                     //btnNotas.innerHTML = "NOTAS INTERNAS";
+                     btnAsignaciones.innerHTML = "ASIGNACIONES";
+                     //btnInformes.innerHTML = "INFORMES";
+                     btnHistorial.innerHTML = "HISTORIAL";
+                     btnEditar.innerHTML = "EDITAR";
+                     btnCambiarCola.innerHTML = "CAMBIAR COLA";
+                     btnCerrar.innerHTML = "CERRAR";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAsignaciones.classList.add("active");
+                    //btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    btnEditar.classList.add("active");
+                    btnCambiarCola.classList.add("active");
+                    btnCerrar.classList.add("active");
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+                    var hrefNotas = 'VerNotificacionDelTiquete?id=' + id + '';
+                    var hrefAsignaciones = 'VerAsignacionesDeTecnicosCerrados?id=' + id + '';
+                    var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes/'+id+'';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> NOTAS INTERNAS </a>";
+                    btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> ASIGNACIONES </a>";
+                    //btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> HISTORIAL </a>";
+
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                    btnAsignaciones.classList.remove("active");
+                    //btnInformes.classList.remove("active");
+                    btnHistorial.classList.remove("active");
+
+
+                }
+            });
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+                });
+
+            });
+        });
+
+    </script>
+    <script>
+         function BuscarExcel() {
+
+                    var fechaInicial = $("#FechaInicial").val();
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelCerradosPorCentroDeCostos", "Excel")',
+                                type: "POST",
+                                data: {
+                                 FechaBuscada:fechaInicial,CorreoUsuario: "@User.Identity.Name"
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+    </script>
+
+
+}

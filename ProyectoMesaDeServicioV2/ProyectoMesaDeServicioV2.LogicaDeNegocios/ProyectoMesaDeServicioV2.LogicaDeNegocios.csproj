@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C27FEDE1-E5FF-480D-BC00-022AC323EF79}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ProyectoMesaDeServicioV2.LogicaDeNegocios</RootNamespace>
+    <AssemblyName>ProyectoMesaDeServicioV2.LogicaDeNegocios</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="ProyectoMesaDeServicioV2.AccesoADatos, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ProyectoMesaDeServicio.AccesoADatos\bin\Debug\ProyectoMesaDeServicioV2.AccesoADatos.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WebApiContrib.Formatting.JavaScriptSerializer, Version=0.9.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebApiContrib.Formatting.JavaScriptSerializer.0.9.4.0\lib\net40\WebApiContrib.Formatting.JavaScriptSerializer.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CoodinadorDeRoles.cs" />
+    <Compile Include="CoordinadoDeSolicitudes.cs" />
+    <Compile Include="CoordinadorApisAvaya.cs" />
+    <Compile Include="CoordinadorDeAdjuntos.cs" />
+    <Compile Include="CoordinadorDeAdjuntosClientes.cs" />
+    <Compile Include="CoordinadorDeAdjuntosComercial.cs" />
+    <Compile Include="CoordinadorDeAdjuntosObservacion.cs" />
+    <Compile Include="CoordinadorDeAgendaDelTecnico.cs" />
+    <Compile Include="CoordinadorDeAgendaDinamica.cs" />
+    <Compile Include="CoordinadorDeCentroDeCostos.cs" />
+    <Compile Include="CoordinadorDeClientescs.cs" />
+    <Compile Include="CoordinadorDeConsecutivo.cs" />
+    <Compile Include="CoordinadorDeContactenos.cs" />
+    <Compile Include="CoordinadorDeContratos.cs" />
+    <Compile Include="CoordinadorDeColas.cs" />
+    <Compile Include="CoordinadorDeCorreos.cs" />
+    <Compile Include="CoordinadorDeEquipos.cs" />
+    <Compile Include="CoordinadorDeEstadisticas.cs" />
+    <Compile Include="CoordinadorDeEstados.cs" />
+    <Compile Include="CoordinadorDeFotosInforme.cs" />
+    <Compile Include="CoordinadorDeHistorias.cs" />
+    <Compile Include="CoordinadorDeInformesDeTecnico.cs" />
+    <Compile Include="CoordinadorDeInventarioEdus.cs" />
+    <Compile Include="CoordinadorDeInventarioEquipos.cs" />
+    <Compile Include="CoordinadorDeInventarioSICOI.cs" />
+    <Compile Include="CoordinadorDeMatrizDeDesiciones.cs" />
+    <Compile Include="CoordinadorDeNotificacionDeTiquetes.cs" />
+    <Compile Include="CoordinadorDeNotificacionesDeApp.cs" />
+    <Compile Include="CoordinadorDeObservaciones.cs" />
+    <Compile Include="CoordinadorDeProyectos.cs" />
+    <Compile Include="CoordinadorDeRegistroDeTransporte.cs" />
+    <Compile Include="CoordinadorDeServicios.cs" />
+    <Compile Include="CoordinadorDeSubTiquetes.cs" />
+    <Compile Include="CoordinadorDeTecnicoscs.cs" />
+    <Compile Include="CoordinadorDeTecnicoTiquete.cs" />
+    <Compile Include="CoordinadorDeTiquetes.cs" />
+    <Compile Include="CoordinadorDeUbicaciones.cs" />
+    <Compile Include="CoordinadorDeUsuarios.cs" />
+    <Compile Include="CoordinadorDeZonas.cs" />
+    <Compile Include="CoordinadorSolicitudCliente.cs" />
+    <Compile Include="CoordinardorDeReportes.cs" />
+    <Compile Include="FuncionesGenerales.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProyectoMesaDeServicio.Models\ProyectoMesaDeServicioV2.Models.csproj">
+      <Project>{3ed8c8a6-b119-4e59-bc94-d92824ae25ed}</Project>
+      <Name>ProyectoMesaDeServicioV2.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

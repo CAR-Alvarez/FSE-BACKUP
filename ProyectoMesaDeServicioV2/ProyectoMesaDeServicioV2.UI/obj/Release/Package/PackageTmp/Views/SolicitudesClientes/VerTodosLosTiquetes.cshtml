@@ -1,0 +1,456 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Solicitud_Cliente>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css" />
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/js/select2.min.js"></script>
+}
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+<h2>Solicitudes Generadas</h2>
+<br />
+<br />
+@*<p>
+        @Html.ActionLink("Crear Nueva Solicitud", "CrearSolicitud")
+    </p>*@
+
+@*<div class="row">
+    <div class="col-lg-4">*@
+<ol class="breadcrumb">
+    <div class="input-group">
+
+        <label>ESTADO:</label><dr />
+        <select id="tipoParametro" style="height:38px" class="form-control js-example-basic-single">
+            <option selected="selected">Seleccione</option>
+            <option>Abiertos</option>
+            <option>Sin asignar</option>
+            <option>Terminados</option>
+            <option>Cerrados</option>
+            <option>Todos</option>
+        </select>
+
+    </div><!-- /input-group -->
+</ol>
+@*</div><!-- /.col-lg-2 -->
+    </div>*@
+
+<dr />
+<div class="table-responsive">
+
+    <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th align="center">
+                    <label>TIQUETE</label>
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.EstadoTiquete)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.NombreDelCliente)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.NumeroDeContrato)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.CorreoElectronico)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.LugarDeAtencion)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.Marca)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.Modelo)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.Serie)
+                </th>
+                <th align="center">
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (item.IdTiquete != "N/A")
+                        {
+                            @*<a href="@Url.Action("BuscarDetallesDelTiqueteNuevo","Tiquetes", new { id = item.Id})" class="" data-toggle="tooltip" data-placement="top" title="Crear Tiquete">*@
+                            @*<img src="~/Imagenes/IconosCorrectos32x32/agregar20x20.jpg" />*@
+                            <a class="btn-circle" href="@Url.Action("ObtenerHistorialDeTiquetes", "SolicitudesClientes", new { id = item.IdTiquete})" title="Ver trazabilidad de solicitud"><i class="glyphicon glyphicon-ok-sign" style="font-size:22px; color: darkgreen"></i></a>
+                            @*</a>*@
+                        }
+                    </td>
+                    <td>
+
+                        @if (item.IdTiquete != "N/A")
+                        {
+                            @*<a href="@Url.Action("BuscarDetallesDelTiqueteNuevo","Tiquetes", new { id = item.Id})" class="" data-toggle="tooltip" data-placement="top" title="Crear Tiquete">*@
+                            @*<img src="~/Imagenes/IconosCorrectos32x32/agregar20x20.jpg" />*@
+                            <a class="btn-circle" onclick="ObtenerAdjuntosTiquete(@item.IdTiquete)" title="Ver adjuntos del tiquete"><i class="glyphicon glyphicon-paperclip" style="font-size:22px; color: darkgreen"></i></a>
+                            @*</a>*@
+                        }
+
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdTiquete)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EstadoTiquete)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.NombreDelCliente)
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.ApellidoDelCliente)
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.NumeroDeContrato)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CorreoElectronico)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TelefonoEmpresa)
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.ExtensionEmpresa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LugarDeAtencion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Detalle)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Marca)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Modelo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Serie)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaRegistro)
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>1</th>
+                <th>1</th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdTiquete)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.EstadoTiquete)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreDelCliente)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApellidoDelCliente)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NumeroDeContrato)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CorreoElectronico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TelefonoEmpresa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ExtensionEmpresa)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LugarDeAtencion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Detalle)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Marca)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Modelo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Serie)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+            </tr>
+        </tfoot>
+
+    </table>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+
+
+    <script type="">
+        $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+            $('.js-example-basic-single').select2();
+
+
+        });
+    </script>
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+<script type="text/javascript">
+
+    $("select#tipoParametro").change(function () {
+        var tipoParametro = document.getElementById('tipoParametro').value;
+
+        $("#tablaACambiar tbody tr").remove();
+
+        $.ajax({
+            url: '@Url.Action("_VerTiquetesPorEstado", "SolicitudesClientes")',
+            type: "GET",
+            data: { Estado: tipoParametro },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO!',
+                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+              },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaACambiar').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiar").html(result);
+                            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+                var table = $('#tablaACambiar');
+                 table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+    });
+
+            $('.js-example-basic-single').select2();
+
+
+    function ObtenerAdjuntosTiquete(IdTiquete) {
+        $.ajax({
+            url: '@Url.Action("BuscarAdjuntoTiquete", "SolicitudesClientes")',
+            type: "POST",
+            data: { IdTiquete: IdTiquete },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO POR FAVOR!',
+                    text: 'SE ESTA REALIZANDO LA BÚSQUEDA!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+                swal.close();
+            },
+            success: function (result) {
+                if (result.length <= 0) {
+                    swal({
+                        title: 'ESTE TIQUETE NO TIENE ADJUNTOS',
+                        type: 'info',
+                        showCancelButton: false,
+                        allowEscapeKey: false
+                    })
+                } else {
+                    if (IdTiquete !== '') {
+
+                        location.href = '@Url.Action("AdjuntoObservacionClientes", "AdjuntoObservacion")?IdTiquete=' + IdTiquete + '&&TipoSolicitud=6';
+
+                    }
+                }
+            }
+
+
+
+        });
+
+    }
+
+
+</script>

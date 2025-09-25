@@ -1,0 +1,382 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Historial.HistoricoVistaInventarios>
+
+@{
+    ViewBag.Title = "Historial_Inventario";
+    Layout = "~/Views/Shared/_LayoutClientes.cshtml";
+    @*<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css" />*@
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/js/select2.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">*@
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
+
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.bootstrap4.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
+
+}
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+<br />
+<h2>HISTORIAL DEL INVENTARIO</h2>
+<br />
+<a class="button" href="@Url.Action("Index", "SolicitudesClientes", Usuario)"><i class="fas fa-arrow-circle-left fa-2x"></i></a>
+<br />
+<br />
+<ol class="breadcrumb">
+    <div class="input-group">
+
+        @*@Html.Label("SELECCIONE MES", htmlAttributes: new { @class = "control-label col-md-2" })*@
+        <label>SELECCIONE MES:</label><dr />
+        <input type="month" id="FechaInicial"> &nbsp; &nbsp;
+        @*<a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>*@
+        <button class="btn btn-info" onclick="Buscar()">BUSCAR</button>
+        
+    </div>
+</ol>
+
+<div class="table-responsive">
+    <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+        <thead>
+            <tr>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Accion)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.NombreDeUsuario)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ID_Inventario)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Activo)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.Serie)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ValorAnterior)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.ValorActual)
+                </th>
+                <th style="text-align:center">
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.Accion)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.NombreDeUsuario)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.ID_Inventario)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.Activo)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.Serie)
+                </td>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.ValorAnterior)
+                </td>
+                <td style="text-align:justify">
+                    @Html.DisplayFor(modelItem => item.ValorActual)
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+
+            </tr>
+        }
+
+      
+
+    </table>
+</div>
+<div id="dvjson"></div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+    @* ------------------- *@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/scroller/2.0.2/js/dataTables.scroller.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script type="">
+        $(document).ready(function () {
+            //$('#tablaACambiar tfoot th').each(function () {
+            //    var title = $(this).text();
+
+            //    if (title == "1") { $(this).html('<label></label>'); } else {
+            //        $(this).html('<input type="text" />');
+            //    }
+            //});
+            //var table = $('#tablaACambiar').DataTable({
+            //    "language": {
+            //        "sProcessing": "PROCESANDO...",
+            //        "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+            //        "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+            //        "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+            //        "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+            //        "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+            //        "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+            //        "sInfoPostFix": "",
+            //        "sSearch": "BUSCAR:",
+            //        "sUrl": "",
+            //        "sInfoThousands": ",",
+            //        "sLoadingRecords": "CARGANDO...",
+            //        "oPaginate": {
+            //            "sFirst": "PRIMERO",
+            //            "sLast": "ULTIMO",
+            //            "sNext": "SIGUIENTE",
+            //            "sPrevious": "ANTERIOR"
+            //        },
+            //        "oAria": {
+            //            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+            //            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            //        }
+            //    },
+            //    "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            //});
+            //// Apply the search
+            //table.columns().every(function () {
+            //    var that = this;
+
+            //    $('input', this.footer()).on('keyup change', function () {
+            //        if (that.search() !== this.value) {
+            //            that
+            //                .search(this.value)
+            //                .draw();
+            //        }
+            //    });
+            //});
+            //$('.js-example-basic-single').select2();
+            $('#tablaACambiar').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ],
+                language: {
+                    search: "Buscar:",
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en la tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ reigstros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(Filtrando un total de _MAX_ registros)",
+                    paginate: {
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                    },
+
+                    responsive: "true",
+
+                }
+            });
+
+        });
+    </script>
+    <script type="">
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+<script>
+         function Buscar() {
+
+             var fechaInicial = $("#FechaInicial").val();
+             var Usuario = '@Usuario.IDUSER';
+                    $("#tablaACambiar tbody tr").remove();
+               $.ajax({
+            url: '@Url.Action("DescargarExcelHistorialInventario", "SolicitudesClientes")',
+            type: "GET",
+            data: { FechaBuscada: fechaInicial,Usuario:Usuario },
+            beforeSend: function () {
+                //mientras carga
+                swal({
+                    title: 'ESPERE UN MOMENTO!',
+                    text: 'SE ESTAN CARGANDO SUS DATOS!',
+                    onOpen: () => {
+                        swal.showLoading();
+                    }
+                })
+              },
+                        success: function (result) {
+                            swal.close();
+                            var tablaActual = $('#tablaACambiar').DataTable();
+                            tablaActual.destroy();
+                            $("#tablaACambiar").html(result);
+                            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+                var table = $('#tablaACambiar');
+                 table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+        }
+
+            $('.js-example-basic-single').select2();
+</script>
+
+<script>
+     function DescargarExcel() {
+             var fechaInicial = $("#FechaInicial").val();
+             var Usuario = '@Usuario.IDUSER';
+
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelHistorialInventario", "Excel")',
+                                type: "POST",
+                                data: {
+                                  FechaBuscada: fechaInicial,Usuario:Usuario
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.Accion == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                      swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'Oops...',
+                                        text: 'A ocurrido un error!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+
+</script>
+
+
+

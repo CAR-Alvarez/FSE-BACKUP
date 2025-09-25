@@ -1,0 +1,52 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.Proyecto>
+
+
+@{
+    ViewBag.Title = "VerTodosLosProyectosMantenimiento";
+    Layout = "~/Views/Shared/_LayoutMantenimientos.cshtml";
+
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>Proyectos</h2>
+
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </th>
+
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Descripcion)
+                </td>
+
+                <td></td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

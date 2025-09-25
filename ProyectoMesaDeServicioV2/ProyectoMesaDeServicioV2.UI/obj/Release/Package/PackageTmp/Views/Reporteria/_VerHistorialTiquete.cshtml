@@ -1,0 +1,55 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Historial_Tiquete>
+
+@{ ViewBag.Title = "_VerHistorialTiquete"; }
+
+<table class="table table-striped" id="tablaHistorial">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ADJUNTOS)</th>
+            <th>@Html.DisplayNameFor(model => model.CANT_ADJUNTOS)</th>
+          
+            <th>@Html.DisplayNameFor(model => model.FECHA_REGISTRO)</th>
+            <th>@Html.DisplayNameFor(model => model.NOMBRE)</th>
+            <th>@Html.DisplayNameFor(model => model.CLIENTE)</th>
+            <th>@Html.DisplayNameFor(model => model.TELEFONO)</th>
+            <th>@Html.DisplayNameFor(model => model.CORREO)</th>
+            <th>@Html.DisplayNameFor(model => model.MODELO)</th>
+            <th>@Html.DisplayNameFor(model => model.SERIE)</th>
+
+
+            <th>@Html.DisplayNameFor(model => model.VALOR_ACTUAL)</th>
+            <th>@Html.DisplayNameFor(model => model.VALOR_ANTERIOR)</th>
+            <th>@Html.DisplayNameFor(model => model.DETALLE)</th>
+            <th>@Html.DisplayNameFor(model => model.OBSERVACION)</th>
+            <th>@Html.DisplayNameFor(model => model.NUMERO)</th>
+            <th>@Html.DisplayNameFor(model => model.LATITUD)</th>
+            <th>@Html.DisplayNameFor(model => model.LONGITUD)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>@item.ADJUNTOS</td>
+            <td>@item.CANT_ADJUNTOS</td>
+           
+            <td>@item.FECHA_REGISTRO</td>
+            <td>@item.NOMBRE</td>
+            <td>@item.CLIENTE</td>
+            <td>@item.TELEFONO</td>
+            <td>@item.CORREO</td>
+
+            <td>@item.MODELO</td>
+            <td>@item.SERIE</td>
+            <td>@item.VALOR_ACTUAL</td>
+            <td>@item.VALOR_ANTERIOR</td>
+            <td>@item.DETALLE</td>
+            <td>@item.OBSERVACION</td>
+            <td>@item.NUMERO</td>
+            <td>@item.LATITUD</td>
+            <td>@item.LONGITUD</td>
+
+
+        </tr>}
+    </tbody>
+</table>

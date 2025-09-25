@@ -1,0 +1,280 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiqueteAsignacion>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    int Id = 0;
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>TIQUETES TERMINADOS</h2>
+
+    <p>
+        <br />
+        <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>
+    </p>
+
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">DETALLES</li>
+
+    </ol>
+
+    <br />
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+            <thead class="thead">
+                <tr>
+
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaEstimada)
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                            </td>
+                        }
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Id)
+
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titulo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cola)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Estado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Prioridad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaEstimada)
+                        </td>
+                  
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+                    <td>
+                        @Html.DisplayNameFor(model => model.FechaEstimada)
+                    </td>
+
+
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+    <script type="">
+
+
+        $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+            $('#tablaACambiar tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+
+
+                     btnDetalles.innerHTML = "DETALLES";
+
+
+                    btnDetalles.classList.add("active");
+
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+
+
+                    btnDetalles.classList.remove("active");
+
+
+                }
+            });
+            $('.js-example-basic-single').select2();
+        });
+    </script>
+
+
+
+}
+

@@ -1,0 +1,355 @@
+﻿
+@{
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+
+}
+
+@if (Request.IsAuthenticated)
+{
+
+    <div class="modal fade" id="Buscador_Inventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+         data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="exampleModalLabel" style="text-align:center">INGRESE SU BÚSQUEDA</h2>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <p style="color:grey; font-family:Calibri">
+                        Esta es una búsqueda en el inventario de equipos del Sistema de Control de Inventario(SICOI).
+                    </p>
+                    <br />
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                @*<label>Serie:</label>
+                                    <input type="text" class="form-control" id="serie_ABuscar">*@
+
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+                        <div class="col-lg-3">
+
+                            <div class="input-group">
+                                <label>Modelo:</label>
+                                <input type="text" class="form-control" id="modelo_ABuscar">
+                                @* @Html.DropDownList("ListaDeModelos", (SelectList)ViewBag.miListaDeModelosView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "ListaDeModelos" })*@
+                            </div><!-- /input-group -->
+                        </div><!-- /.col-lg-6 -->
+
+
+
+                        <div class="col-lg-3">
+                            @*<div class="col-lg-12">*@
+                            <div class="input-group">
+                                <br />
+                                <button type="button" id="Buscar_ElEquipo" class="btn btn-success">BUSCAR</button>
+
+                            </div><!-- /input-group -->
+                            <!--</div>-->
+                        </div>
+                    </div><!-- /.row -->
+
+                    <div style="text-align:center">
+                        <br />
+
+                    </div>
+
+                    <br />
+
+                    <br />
+
+                    <div class="table-responsive">
+
+                        <table class="table text-left table-striped table-hover" id="TablaDe_Equipos">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label style="text-align:center">PROYECTO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FAMILIA</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">MODELO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">NÚMERO PARTE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">SERIE</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ACTIVO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">ESTADO</label>
+                                    </th>
+                                    <th>
+                                        <label style="text-align:center">FECHA DEVOLUCIÓN</label>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>
+                    </div>
+                    <div id="dvjson"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div> @*FIN MODAL*@
+
+<div class="container">
+    <br />
+    <div class="text-center">
+        <h2>SGS - Módulo Comercial</h2>
+        </div>
+        <br />
+        <div class="jumbotron">
+
+            <div class="text-center">
+                @if (Compania == "FSE")
+                {
+                    <img src="~/Imagenes/Iconos/Font/Font Servicios Electromecánicos.png" style="width:20%" />
+                }
+                else
+                {
+                    <img src="~/Imagenes/Iconos/Font/LOGO TECNOLOGIA.png" style="width:20%" />
+                }
+            </div>
+            <br />
+            <p>
+                Ponemos a su disposición una plataforma para gestionar sus peticiones de servicio.
+            </p>
+            <p> - Para crear una solicitud de atención: ingese a "Nueva Solicitud" y rellene los campos requeridos.</p>
+            <p> - Para visualizar las solicitudes realizadas: ingrese a "Solicitudes".</p>
+            <p> - Para visualizar las solicitudes en atención: ingrese a "Solicitudes en Proceso".</p>
+            <p> - Para visualizar las solicitudes en atención concluidas: ingrese a "Historial".</p>
+            <div class="btn-group-lg">
+                <a class="btn btn-primary" href="@Url.Action("CrearSolicitudClienteInterno", "SolicitudesInternas", new {Usuario = Usuario.IDUSER})">Nueva Solicitud</a>
+                <a class="btn btn-primary" href="@Url.Action("VerTodasLasSolicitudesDelClienteInterno", "SolicitudesInternas", Usuario)">Solicitudes</a>
+                <a class="btn btn-primary" href="@Url.Action("VerLasSolicitudesEnProcesoClienteInterno", "SolicitudesInternas", Usuario)">Solicitudes en Proceso</a>
+                <a class="btn btn-primary" href="@Url.Action("VerLasSolicitudesHistorialClienteInterno", "SolicitudesInternas", Usuario)">Historial</a>
+                <a class="btn btn-primary" data-toggle="modal" data-target="#Buscador_Inventario" title="Buscar Equipo" id="botonModalInventario">Consultar Equipos</a>
+                @* <a href="https://www.corporacionfont.com/" class="btn btn-primary">Sitio Oficial</a>*@
+            </div>
+        </div>
+
+        @*
+            <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+                    <li data-target="#myCarousel" data-slide-to="2"></li>
+                </ol>
+
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <img src="~/Imagenes/Carousel/1280.png" />
+                    </div>
+
+                    <div class="item">
+                        <img src="~/Imagenes/Carousel/1280 tecno.png" />
+                    </div>
+
+                    <div class="item">
+                        <img src="~/Imagenes/Carousel/Logo aqua soluciones.png" />
+                    </div>
+                </div>
+
+                <!-- Left and right controls -->
+                <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left"></span>
+                    <span class="sr-only">SIGUIENTE</span>
+                </a>
+                <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="sr-only">ANTERIOR</span>
+                </a>
+            </div>*@
+
+
+
+        <footer class="footer-bs">
+            <br />
+            <br />
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">ACERCA DE</h5>
+                            <p class="card-text">Breve descripción del software.</p>
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Visualizar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal ACERCA DE -->
+                <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Acerca De</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                Un software multiplataforma que abarque las necesidades de gestión operativa
+                                de los contratos con los clientes, rendición de gastos, medición de la productividad,
+                                gestión de inventario, homologación de los procedimientos técnicos de atención que
+                                garantice mantener el conocimiento fundamental de la compañía.
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-info" data-dismiss="modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /////////////////////////////////////////-->
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">CONTACTENOS</h5>
+                            <p class="card-text">
+                                <address>
+                                    LA URUCA - SAN JOSE <br />
+                                    FONT TECNOLOGIA<br />
+                                </address>
+                                <address>
+                                    <strong>MESA DE SERVICIO:</strong>   <a href="#">servicio@font-tecnologia.com</a><br />
+                                    <strong>TELEFONO:</strong>   (506)-2296-9925
+                                </address>
+                                <address>
+                                    <strong>INFO:</strong>   <a href="#">info@font.co.cr</a><br />
+                                    <strong>TELEFONO:</strong> (506)-2296-9010
+                                </address>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+    }
+
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+
+
+        @* SCRIPTS DEL DATETIME PICKER *@
+        <script src="~/Scripts/DateTimePicker/moment.js"></script>
+        <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+
+        @* SCRIPTS DE HUBS *@
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+        <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+        <script src="~/signalr/hubs"></script>
+
+        <script>
+
+        $("#Buscar_ElEquipo").click(function () {
+            var modelo = $("#modelo_ABuscar").val();
+               // var Serie = $("#serie_ABuscar").val();
+                var User = '@Usuario.IDUSER';
+
+                $("#TablaDe_Equipos tbody tr").remove();
+
+            if (modelo !== '') {
+                    $.ajax({
+                        url: '@Url.Action("BuscarEquiposxModelo", "Equipos")',
+                        type: "POST",
+                        data: { Modelo: modelo, Usuario: User },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+                             swal.close();
+                        },
+                        success: function (result) {
+                               if (result.length <=0) {
+                                swal({
+                                    title: 'NO SE ENCONTRARON REGISTROS DEL EQUIPO @ViewBag.TipoEntrada',
+                                    type: 'info',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                })
+                            }
+                            //esto va a ser cuando se ejecuto correctamente
+
+                            var html = "";
+                            for (i = 0; i < result.length; i++) {
+
+
+                                html = '<tr>' +
+                                       '<td>' + result[i].PROYECTO + '</td>' +
+                                    '<td>' + result[i].FAMILIA + '</td>' +
+                                    '<td>' + result[i].MODELO + '</td>' +
+                                    '<td>' + result[i].NUMERO_PARTE + '</td>' +
+                                    '<td>' + result[i].SERIE + '</td>' +
+                                    '<td>' + result[i].ACTIVO + '</td>' +
+                                    '<td>' + result[i].ESTADO_DESC + '</td>' +
+                                    '<td>' + result[i].FECHA_DEV_DESC + '</td>' +
+                                    '<tr>';
+                                $("#TablaDe_Equipos tbody").append(html);
+
+
+
+                            }
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR! RECARGUE LA PAGINA O CONSULTE AL ADMINISTRADOR'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+
+        function EnviarDatos(ACTIVO, SERIE, NOMBRE, NUMERO_PARTE) {
+            $("#Serie").val(SERIE);
+            $("#Activo").val(ACTIVO);
+            $("#NumeroParte").val(NUMERO_PARTE);
+            $("#DescripcionEquipo").val(NOMBRE);
+
+            $("#cerrarModal").click();
+
+        }
+
+        $("#cerrarModal").click(function () {
+            $("#TablaDe_Equipos tbody tr").remove();
+            $("#activo_ABuscar").val('');
+            $("#serie_ABuscar").val('');
+        });
+
+        </script>
+
+    }

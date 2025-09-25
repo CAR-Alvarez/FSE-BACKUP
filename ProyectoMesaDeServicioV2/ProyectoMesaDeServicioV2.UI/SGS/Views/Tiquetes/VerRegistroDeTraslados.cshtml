@@ -1,0 +1,75 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.TiemposDeTraslado>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "VerRegistroDeTraslados";
+}
+@if (Request.IsAuthenticated)
+{
+
+
+    <br />
+    <br />
+    <h2>TRASLADOS</h2>
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaCerrador">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TipoDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeTiquete)
+                    </th>
+
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Descripcion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TipoDeRegistro)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeTiquete)
+                        </td>
+                        <td></td>
+                    </tr>
+                }
+
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+} 

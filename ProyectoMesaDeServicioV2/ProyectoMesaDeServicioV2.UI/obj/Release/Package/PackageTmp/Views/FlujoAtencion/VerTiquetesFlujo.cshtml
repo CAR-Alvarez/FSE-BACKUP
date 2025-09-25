@@ -1,0 +1,1735 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    ViewBag.CantObservaciones = "";
+    int Id = 0;
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+    Layout = "~/Views/Shared/_LayoutFlujoTiquetes.cshtml";
+
+    @*@Html.Hidden("RedirectTo", Url.Action("VerTodosLosTiquetesEnAtencion", "Tiquetes", Usuario));*@
+    @Html.Hidden("RedirectTo", Url.Action("FlujoTiquetes", "FlujoAtencion", new { UsuarioLogueado = Usuario.IDUSER, Usuario = Usuario.IDUSER }));
+    @Html.Hidden("RedirectToPausados", Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { UsuarioLogueado = Usuario.IDUSER, Usuario = Usuario.IDUSER, EstadoSolicitud = 12 }));
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <a class="btn btn-primary" href="@Url.Action("FlujoTiquetes", "FlujoAtencion", new {UsuarioLogueado = Usuario.IDUSER, Usuario = Session["UsuarioLogueado"].ToString()})" title="Volver"><i class="glyphicon glyphicon-arrow-left"></i></a>
+    <br />
+    <h2>TIQUETES @ViewBag.EstadoTiquete</h2>
+    if (Session["UsuarioLogueado"].ToString() != Usuario.IDUSER)
+    {
+        <h3>VISTA DE USUARIO SELECCIONADO</h3>
+    }
+
+    <p>
+        <br />
+        @* <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>*@
+    </p>
+
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">Detalles</li>
+
+        @if (Compania != "FSE")
+        {
+            <li style="cursor: pointer" role="presentation" class="active" id="btnBoleta">Boleta</li>
+        }
+        else
+        {
+            <li style="cursor: pointer; display:none" role="presentation" class="active" id="btnBoleta">Boleta</li>
+        }
+
+
+        @if (Session["UsuarioLogueado"].ToString() == Usuario.IDUSER)
+        {
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAdjuntar">Observaciones</li>
+
+
+        }
+        else
+        {
+            <li style="cursor: pointer; display:none" role="presentation" class="active" id="btnAdjuntar">Observaciones</li>
+
+        }
+
+
+        @*<li style="cursor: pointer" role="presentation" class="active" id="btnAdjuntar">Adjuntos</li>*@
+        <li style="cursor: pointer" role="presentation" class="active" id="btnHistorial">Historial</li>
+
+        @if (Compania == "FSE")
+        {
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAsignaciones">Asignaciones</li>
+        }
+        @*
+        <li style="cursor: pointer" role="presentation" class="active" id="btnInformes">INFORMES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnEditar">EDITAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnCambiarCola">CAMBIAR COLA</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDiferir">DIFERIR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnCancelar">CANCELAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnCerrar">CERRAR</li>*@
+        @if (@ViewBag.EstadoTiquete == "ASIGNADOS")
+        {
+            if (Compania == "FSE" && Session["UsuarioLogueado"].ToString() == Usuario.IDUSER)
+            {
+
+                <li style="cursor: pointer" role="presentation" class="active" id="btnAtencion">En Atención</li>
+            }
+            else if (Compania == "FONT" && Session["UsuarioLogueado"].ToString() == Usuario.IDUSER)
+            {
+                 <li style="cursor: pointer" role="presentation" class="active" id="btnProceso">En Proceso</li>
+            }
+        }
+        else if (@ViewBag.EstadoTiquete == "EN PROCESO")
+        {
+            //if (@ViewBag.AtenderTiquete == true)
+            //{
+
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAtencion">En Atención</li>
+            //}
+            <li style="cursor: pointer; display:none" role="presentation" class="active" id="btnPausar">En Pausa</li>
+            @*<li style="cursor: pointer" role="presentation" class="active" id="btnEnTraslado">En Traslado</li>*@
+        }
+        else if (@ViewBag.EstadoTiquete == "EN TRASLADO")
+        {
+            <li style="cursor: pointer" role="presentation" class="active" id="btnPausar">En Pausa</li>
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAtencion">En Atención</li>
+        }
+        else if (@ViewBag.EstadoTiquete == "EN ATENCION")
+        {
+            if (Compania != "FSE")
+            {
+                <li style="cursor: pointer" role="presentation" class="active" id="btnPausar">En Pausa</li>
+                <li style="cursor: pointer" role="presentation" class="active" id="btnTerminar">Terminar</li>
+            }
+            else
+            {
+            <li style="cursor: pointer; display:none" role="presentation" class="active" id="btnPausar">En Pausa</li>
+                if (Session["UsuarioLogueado"].ToString() == Usuario.IDUSER)
+                {
+                <li style="cursor: pointer" role="presentation" class="active" id="btnTerminar">Terminar</li>
+                }
+                else
+                {
+                <li style="cursor: pointer; display:none" role="presentation" class="active" id="btnTerminar">Terminar</li>
+
+                        }
+                    }
+                }
+                else if (@ViewBag.EstadoTiquete == "EN PAUSA")
+                {
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAsignaciones">Asignaciones</li>
+            <li style="cursor: pointer" role="presentation" class="active" id="btnAtencion">En Atención</li>
+        }
+    </ol>
+
+    <div>
+        <!-- Modal Cierre-->
+        <div class="modal fade" id="ModalCerrarTiquete" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">CIERRE DE TIQUETE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <label>Tiquete</label>
+                                <input type="text" class="form-control" id="TiqueteCierre" readonly="readonly">
+                                <label>Detalle de Cierre</label>
+                                <input type="text" class="form-control" id="DetalleCierre">
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="CerrarTiquete()">Cerrar</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Boleta-->
+        <div class="modal fade" id="ModalBoleta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">REENVIO</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="alert alert-info" role="alert">
+                                NOTA: AGREGUE UN EMAIL AL CUAL REENVIAR LA BOLETA DE INFORME DE TRABAJO. (TÉCNICO ASIGNADO O JEFATURA)
+                            </div>
+                            <div class="form-group">
+                                <label>TIQUETE</label>
+                                <input type="text" class="form-control" id="TiqueteBoleta" readonly="readonly">
+                                <label>EMAIL</label>
+                                <input type="text" class="form-control" id="EmailAEnviar">
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="ObtenerAdjunto()" id="EnviarBoleta">ENVIAR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal cancelar tiquete-->
+        <div class="modal fade" id="ModalCancelarTiquete" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO DE CANCELACIÓN DEL TIQUETE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="TiqueteCancelar" readonly="readonly">
+                                <label>MOTIVO:</label>
+                                <textarea type="text" class="form-control" id="JustificacionCancelar"></textarea>
+                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
+
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="CancelarTiquete()" id="CancelarTiquete">ACEPTAR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal diferir tiquete-->
+        <div class="modal fade" id="ModalDiferir" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO PARA DIFERIR EL TIQUETE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="TiqueteDiferido" readonly="readonly">
+                                <label>MOTIVO:</label>
+                                <textarea type="text" class="form-control" id="JustificacionDiferir"></textarea>
+                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
+
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="DiferirTiquete()" id="EnviarDiferir">ACEPTAR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Pausar tiquete-->
+        <div class="modal fade" id="ModalPausar" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO PARA PAUSAR EL TIQUETE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="TiquetePausado" readonly="readonly">
+                                <br />
+                                <label>Motivo:</label>
+                                @Html.DropDownList("MotivoPausa", (SelectList)ViewBag.miListaMotivosPausa, "SELECCIONE MOTIVO", new { @class = "form-control js-example-basic-single", @id = "MotivoPausa", style = "width: 250px;" })
+                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
+
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="PausarTiquete()" id="EnviarDiferir">PAUSAR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Terminar tiquete-->
+        <div class="modal fade" id="ModalTerminar" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO PARA TERMINAR EL TIQUETE</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="TiqueteTerminado" readonly="readonly">
+                                <br />
+                                <label>Motivo:</label>
+                                @Html.DropDownList("MotivoTerminar", (SelectList)ViewBag.miListaMotivosCierre, "SELECCIONE MOTIVO", new { @class = "form-control js-example-basic-single", @id = "MotivoTerminar", style = "width: 250px;" })
+                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
+                            </div>
+                            @*<div id="DivMotivo" style="display:none;">
+                                <label> Otro motivo:</label>
+                                <br />
+                                <textarea  id="MOTIVO" rows="4" cols="50" ></textarea>
+                            </div>*@
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" onclick="TerminarTiquete()" id="EnviarDiferir">TERMINAR</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+
+    if (Compania == "FSE")
+    {
+        <div class="table-responsive">
+            <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+                <thead class="thead">
+                    <tr>
+                        <th></th>
+
+                        <th></th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Duracion)
+                        </th>
+                        <th><label>TIPO DE SERVICIO</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            <label>UNIDAD DE NEGOCIOS</label>
+                        </th>
+
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Codigo_Cliente)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Detalle)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ActivoDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarcaDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th><label>HORA DE REGISTRO</label></th>
+                        <th><label>FECHA ACTUAL</label></th>
+                        <th><label>HORA ACTUAL</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoTranscurrido)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cumplimiento_SLA)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nombre_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Apellido_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Observacion)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr>
+
+                        <td></td>
+                        @if ((item.FechaLimite.Date < item.FechaActual.Date) && ((item.FechaLimite.Hour + 6) >= item.FechaActual.Hour))
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                            </td>
+ }
+                        else
+                        {
+                            <td>
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                            </td>
+}
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Id)
+
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Duracion)
+                        </td>
+                        <td>
+                            @if (Compania == "FSE")
+                            {
+                                @Html.DisplayFor(modelItem => item.Tipo_Peticion)
+                            }
+                            else
+                            {
+                                @Html.DisplayFor(modelItem => item.Tipo_Servicio)
+                            }
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titulo)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cola)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Codigo_Cliente)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TecnicoLider)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Detalle)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Prioridad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ActivoDelEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SerieDelEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MarcaDeEquipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TiempoEstimado)
+                        </td>
+                        <td>
+                            @Convert.ToDateTime(item.FechaDeRegistro).ToString("dd/MM/yyyy")
+                            @*@Html.DisplayFor(modelItem => item.FechaDeRegistro.ToString("dd-MM-yyyy"))*@
+                        </td>
+                        <td>
+                            @Convert.ToDateTime(item.FechaDeRegistro).ToString("hh:mm:ss")
+                            @*@Html.DisplayFor(modelItem => item.FechaDeRegistro.ToString("hh:mm:ss"))*@
+                        </td>
+                        <td>
+                            @Convert.ToDateTime(item.FechaActual).ToString("dd/MM/yyyy")
+                            @*@Html.DisplayFor(modelItem => item.FechaActual.ToString("dd-MM-yyyy"))*@
+                        </td>
+                        <td>
+                            @Convert.ToDateTime(item.FechaActual).ToString("hh:mm:ss")
+                            @*@Html.DisplayFor(modelItem => item.FechaActual.ToString("hh:mm:ss"))*@
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TiempoTranscurrido)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cumplimiento_SLA)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Nombre_Contacto)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Apellido_Contacto)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Observacion)
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+
+                        <th>1</th>
+                        <th>1</th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Duracion)
+                        </th>
+                        <th><label>TIPO DE SERVICIO</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            <label>UNIDAD DE NEGOCIOS</label>
+                        </th>
+
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Codigo_Cliente)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Detalle)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ActivoDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SerieDelEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarcaDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th><label>HORA DE REGISTRO</label></th>
+                        <th><label>FECHA ACTUAL</label></th>
+                        <th><label>HORA ACTUAL</label></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoTranscurrido)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cumplimiento_SLA)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nombre_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Apellido_Contacto)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Observacion)
+                        </th>
+
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+    else
+    {
+
+        <div class="table-responsive">
+            <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+                <thead class="thead">
+                    <tr>
+                        <th></th>
+
+                        <th></th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cola)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Estado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumContrato)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td></td>
+                            @if ((item.FechaEstimada.Date <= item.FechaActual.Date) && ((item.FechaEstimada.Hour + 6) >= item.FechaActual.Hour))
+                            {
+                                <td>
+
+                                    <img src="~/Imagenes/IconosCorrectos32x32/redpoint20x20.png" />
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+
+                                    <img src="~/Imagenes/IconosCorrectos32x32/greenpoint16x16.png" />
+                                </td>
+                            }
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Id)
+
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Linea_Conectividad)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Titulo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Cola)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Estado)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Prioridad)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TiempoEstimado)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DescripcionDeEquipo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ModeloDeEquipo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TecnicoLider)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NumContrato)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Tipo_Peticion)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+
+                        <th>1</th>
+                        <th>1</th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Titulo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cola)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Estado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Prioridad)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TiempoEstimado)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DescripcionDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ModeloDeEquipo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TecnicoLider)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.NumContrato)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Tipo_Peticion)
+                        </th>
+
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    }
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+    <script type="">
+        //$("#MotivoTerminar").change(function () {
+        //    var Div = document.getElementById('DivMotivo');
+        //    if ($(this).val()=="OTRO") {
+        //        Div.style.display = "block";
+        //    } else {
+        //        Div.style.display = "none";
+        //    }
+        //});
+        $(document).ready(function () {
+
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+            $('#tablaACambiar tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    var Compania = '@Session["COMPANIA"]';
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    //var btnNotas = document.getElementById('btnNotas');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnBoleta = document.getElementById('btnBoleta');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    var btnCerrar = document.getElementById('btnCerrar');
+                    var btnDiferir = document.getElementById('btnDiferir');
+                    var btnCancelar = document.getElementById('btnCancelar');
+                    var btnPausar = document.getElementById('btnPausar');
+                    var btnEnTraslado = document.getElementById('btnEnTraslado');
+                    var btnTerminar = document.getElementById('btnTerminar');
+                    var btnProceso = document.getElementById('btnProceso');
+                    var btnAtencion = document.getElementById('btnAtencion');
+                    var TipoTiquete = '@(ViewBag.EstadoTiquete)';
+                    var PuedeAtender = '@(ViewBag.AtenderTiquete)';
+
+
+                    btnDetalles.innerHTML = "Detalles";
+                    //btnNotas.innerHTML = "OBSERVACIONES";
+                    btnAdjuntar.innerHTML = "Observaciones";
+                    btnHistorial.innerHTML = "Historial";
+                    btnBoleta.innerHTML = "Boleta";
+
+                    if (Compania == 'FSE')
+                    {
+
+                        btnAsignaciones.innerHTML = "Asignaciones";
+                    }
+
+
+         if (TipoTiquete == "ASIGNADOS")
+         {
+             if (Compania == 'FSE')
+             {
+                 if (PuedeAtender == 'True') {
+                     btnAtencion.innerHTML = "En Atención";
+                     btnAtencion.classList.add("active");
+                 }
+             }
+             else
+             {
+                 btnProceso.innerHTML = "En Proceso";
+
+                 btnProceso.classList.add("active");
+             }
+         }
+         else if (TipoTiquete == "EN PROCESO")
+         {
+             if (PuedeAtender == 'True') {
+                 btnAtencion.innerHTML = "En Atención";
+                 btnAtencion.classList.add("active");
+             }
+             btnPausar.innerHTML = "En Pausa";
+             //btnDiferir.innerHTML = "En Pausa";
+             //btnEnTraslado.innerHTML = "En Traslado";
+
+             btnPausar.classList.add("active");
+        }
+         else if (TipoTiquete == "EN TRASLADO")
+         {
+             if (PuedeAtender == 'True') {
+                 btnAtencion.innerHTML = "En Atención";
+             }
+             btnPausar.innerHTML = "En Pausa";
+             btnPausar.classList.add("active");
+        }
+        else if (TipoTiquete == "EN ATENCION")
+        {
+             btnPausar.innerHTML = "En Pausa";
+
+             btnTerminar.innerHTML = "Terminar";
+             btnPausar.classList.add("active");
+             btnTerminar.classList.add("active");
+
+        }
+        else if (TipoTiquete == "EN PAUSA")
+         {
+
+             //btnAsignaciones.innerHTML = "Asignaciones";
+
+             if (PuedeAtender == 'True') {
+                 btnAtencion.innerHTML = "En Atención";
+
+                 btnAtencion.classList.add("active");
+
+             }
+             //btnAsignaciones.classList.add("active");
+        }
+
+
+
+
+                    ////btnInformes.innerHTML = "INFORMES";
+                    //btnEditar.innerHTML = "EDITAR";
+                    //btnCambiarCola.innerHTML = "CAMBIAR COLA";
+                    //btnCerrar.innerHTML = "CERRAR";
+                    //btnDiferir.innerHTML = "DIFERIR";
+                    //btnCancelar.innerHTML = "CANCELAR";
+                    //btnPausar.innerHTML = "PAUSAR";
+                    //btnEnTraslado.innerHTML = "TRASLADO";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAdjuntar.classList.add("active");
+
+                    btnBoleta.classList.add("active");
+                    //btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    //btnEditar.classList.add("active");
+                    //btnCambiarCola.classList.add("active");
+                    //btnCerrar.classList.add("active");
+                    //btnDiferir.classList.add("active");
+                    //btnCancelar.classList.add("active");
+                    //btnEnTraslado.classList.add("active");
+
+                    if (Compania == 'FSE') {
+                        btnAsignaciones.classList.add("active");
+                    }
+
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(3)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+                    var Compania = '@Session["COMPANIA"]';
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    //var btnNotas = document.getElementById('btnNotas');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnBoleta = document.getElementById('btnBoleta');
+                    //var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    //var btnEditar = document.getElementById('btnEditar');
+                    //var btnCambiarCola = document.getElementById('btnCambiarCola');
+                    //var btnCerrar = document.getElementById('btnCerrar');
+                    //var btnDiferir = document.getElementById('btnDiferir');
+                    //var btnCancelar = document.getElementById('btnCancelar');
+                    var btnPausar = document.getElementById('btnPausar');
+                    var btnEnTraslado = document.getElementById('btnEnTraslado');
+                    var btnTerminar = document.getElementById('btnTerminar');
+                    var btnProceso = document.getElementById('btnProceso');
+                    var btnAtencion = document.getElementById('btnAtencion');
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id=' + id + '';
+                    //var hrefNotas = 'VerObservacionesDelTiquete?id=' + id + '';
+                    var hrefProceso = 'CambiarEstadoTiquete?Usuario=' + correoElectronico + '&EstadoSolicitud=2&IdTiquete='+id+'';
+                    var hrefPausa = 'CambiarEstadoTiquete?Usuario=' + correoElectronico + '&EstadoSolicitud=12&IdTiquete='+id+'';
+                    var hrefTraslado = 'CambiarEstadoTiquete?Usuario=' + correoElectronico + '&EstadoSolicitud=11&IdTiquete='+id+'';
+                    var hrefTerminados = 'CambiarEstadoTiquete?Usuario=' + correoElectronico + '&EstadoSolicitud=6&IdTiquete='+id+'';
+                    var hrefAtencion = 'CambiarEstadoTiquete?Usuario=' + correoElectronico + '&EstadoSolicitud=3&IdTiquete=' + id +'';
+                    var hrefAdjuntos = 'AgregarObservacionesDelTiquete?Id='+id+'';
+                    var hrefAsignaciones = 'VerAsignacionesDeTecnicos?id=' + id + '';
+                    //var hrefBoleta = '/PDF/Pdf?IdTiquete='+id+'';
+                    //var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    //var hrefHistorial = 'ObtenerHistorialDeTiquetes/'+id+'';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes?id=' + id + '&flujo=1';
+                    //var hrefEditar = 'EditarTiquete?id=' + id + '&CorreoElectronicoUsuario='+correoElectronico+'';
+                    //var hrefCambiarCola = 'CambiarCola?id=' + id + '';
+                    var TipoTiquete =  '@(ViewBag.EstadoTiquete)';
+                    var PuedeAtender = '@(ViewBag.AtenderTiquete)';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> Detalles </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> Observaciones </a>";
+                    btnAdjuntar.innerHTML = "<a href='" + hrefAdjuntos + "'> Observaciones </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> Historial </a>";
+
+                    btnBoleta.innerHTML = '<button onclick="MostrarModalEmail(' + id + ')" class="btn btn-link">Boleta</button>';
+                    if (Compania == "FSE") {
+                        btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> Asignaciones </a>";
+                    }
+         if (TipoTiquete == "ASIGNADOS")
+         {
+
+             if (Compania == 'FSE'&& '@Session["UsuarioLogueado"].ToString()' == '@Usuario.IDUSER') {
+                 if (PuedeAtender == 'True') {
+                     btnAtencion.innerHTML = "<a href='" + hrefAtencion + "'> En Atención </a>";
+                 }
+                 else {
+                     alert("Ya tiene un tiquete en atención");
+                 }
+             }
+             else {
+                 btnProceso.innerHTML = "<a href='" + hrefProceso + "'> En Proceso </a>";
+             }
+
+
+         }
+         else if (TipoTiquete == "EN PROCESO")
+         {
+             if (PuedeAtender == 'True') {
+                 btnAtencion.innerHTML = "<a href='" + hrefAtencion + "'> En Atención </a>";
+             }
+             else {
+                 alert("Ya tiene un tiquete en atención");
+             }
+             //btnEnTraslado.innerHTML = "<a href='" + hrefTraslado + "'> En Traslado </a>";
+             btnPausar.innerHTML = '<button onclick="MostrarModalPausar(' + id + ')" class="btn btn-link">En Pausa</button>';
+             btnPausar.classList.remove("active");
+        }
+         else if (TipoTiquete == "EN TRASLADO")
+         {
+             btnPausar.innerHTML = '<button onclick="MostrarModalPausar(' + id + ')" class="btn btn-link">En Pausa</button>';
+             if (PuedeAtender == 'True')
+             {
+                 btnAtencion.innerHTML = "<a href='" + hrefAtencion + "'> En Atención </a>";
+             }
+
+             btnPausar.classList.remove("active");
+        }
+        else if (TipoTiquete == "EN ATENCION")
+         {
+             btnPausar.innerHTML = '<button onclick="MostrarModalPausar(' + id + ')" class="btn btn-link">En Pausa</button>';
+            // btnTerminar.innerHTML = "<a href='" + hrefTerminados + "'> Terminar </a>";
+             btnTerminar.innerHTML = '<button onclick="MostrarModalTerminar(' + id + ')" class="btn btn-link">Terminar</button>';
+
+             btnPausar.classList.remove("active");
+        }
+        else if (TipoTiquete == "EN PAUSA")
+         {
+             /*btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> Asignaciones </a>";*/
+             if (PuedeAtender == 'True') {
+                 btnAtencion.innerHTML = "<a href='" + hrefAtencion + "'> En Atención </a>";
+             }
+             else {
+                 alert("Ya tiene un tiquete en atención");
+             }
+        }
+
+             ////btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+             //btnEditar.innerHTML = "<a href='" + hrefEditar + "'> EDITAR </a>";
+             //btnCambiarCola.innerHTML = "<a href='" + hrefCambiarCola + "'> CAMBIAR COLA </a>";
+             //btnCerrar.innerHTML = '<button onclick="MostrarModal(' + id + ')" class="btn btn-link">CERRAR</button>';
+             //btnDiferir.innerHTML = '<button onclick="MostrarModalDiferir('+id+')" class="btn btn-link">DIFERIR</button>';
+             //btnCancelar.innerHTML = '<button onclick="MostrarModalCancelar(' + id + ')" class="btn btn-link">CANCELAR</button>';
+
+             btnDetalles.classList.remove("active");
+             //btnNotas.classList.remove("active");
+             btnAdjuntar.classList.remove("active");
+             btnAsignaciones.classList.remove("active");
+             btnBoleta.classList.remove("active");
+             //btnInformes.classList.remove("active");
+             btnHistorial.classList.remove("active");
+             //btnEditar.classList.remove("active");
+             //btnCambiarCola.classList.remove("active");
+             //btnCerrar.classList.remove("active");
+             //btnDiferir.classList.remove("active");
+             //btnCancelar.classList.remove("active");
+
+             //btnEnTraslado.classList.remove("active");
+             btnAtencion.classList.remove("active");
+
+         }
+            });
+            $('.js-example-basic-single').select2();
+              $("#BuscarLista").click(function () {
+                    var idDepartamento = $("#listaDeDepartamentos").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerTiquetesPorDepartamentoEnAsignacion", "Tiquetes")',
+                        type: "GET",
+                        data: { IdDepartamento: idDepartamento },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN CARGANDO LOS TIQUETES!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            $("#tablaACambiar").html(result);
+                            swal.close();
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'HA OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+                });
+        });
+    function BuscarExcel() {
+             var Id = "1";
+
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelTiquetesEnAtencion", "Excel")',
+                                type: "POST",
+                                data: {
+                                    Id: Id
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                        swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+        }
+    function MostrarModal(ids) {
+            //var id = ids.replace(/ /g, "");
+        var target = '#ModalCerrarTiquete';
+        $('#TiqueteCierre').val(ids);
+            $(target).modal('show');
+        }
+    function MostrarModalEmail(ids) {
+        //var id = ids.replace(/ /g, "");
+        var target = '#ModalBoleta';
+          $('#TiqueteBoleta').val(ids);
+        console.log(target);
+        $(target).modal('show'); }
+    function MostrarModalCancelar(ids) {
+        //var id = ids.replace(/ /g, "");
+        var target = '#ModalCancelarTiquete';
+       $('#TiqueteCancelar').val(ids);
+        $(target).modal('show');
+
+    }
+    function MostrarModalDiferir(ids) {
+            //var id = ids.replace(/ /g, "");
+            var target = '#ModalDiferir';
+            $('#TiqueteDiferido').val(ids);
+            console.log(target);
+            $(target).modal('show');
+
+        }
+    function MostrarModalPausar(ids) {
+
+        var target = '#ModalPausar';
+        $('#TiquetePausado').val(ids);
+        console.log(target);
+        $(target).modal('show');
+
+        }
+    function MostrarModalTerminar(ids) {
+
+            var target = '#ModalTerminar';
+            $('#TiqueteTerminado').val(ids);
+            console.log(target);
+            $(target).modal('show');
+
+        }
+    function CerrarTiquete() {
+
+            var idDetalle = $('#DetalleCierre').val();
+            var CorreoUsuario = "@CorreoUsuario";
+        var idTiquete = $('#TiqueteCierre').val();
+        var tiquete = parseInt(idTiquete);
+            swal({
+                title: '¿ESTA SEGURO QUE DESEA CERRAR?',
+                text: "UNA VEZ CERRADA NO SE PERMITEN MODIFICACIONES",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'CERRAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CerrarTiqueteAdministrativo", "Tiquetes")',
+                        type: "POST",
+                        data: { Detalle: idDetalle, IdTiquete: tiquete, CorreoUsuario: CorreoUsuario },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTA CERRANDO EL TIQUETE!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CERRADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href = '@Url.Action("VerTodosLosTiquetesEnAtencion", "Tiquetes", Usuario)';
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+    }
+    function ObtenerAdjunto() {
+
+        var idTiquete = $('#TiqueteBoleta').val();
+         var idEmail = $('#EmailAEnviar').val();
+         if (idEmail != "" && idEmail != null) {
+        $.ajax({
+                        url: '@Url.Action("Pdf", "PDF")',
+                        type: "GET",
+            data: { IdTiquete: idTiquete, Email: idEmail },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁ ENVIADO LA BOLETA!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA ENVIDADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    document.getElementById("EmailAEnviar").value = ""
+                                    $('#ModalBoleta').modal('hide');
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+        }
+
+                }
+    function buscarEnLista() {
+
+            var input, filter, table, tr, td, i;
+            input = document.getElementById("laBusqueda");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("tablaACambiar");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[2];
+                if (td) {
+                    if (td.innerHTML.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+            }
+    function DiferirTiquete() {
+
+
+        var justificacion = $("#JustificacionDiferir").val();
+        var Id = $('#TiqueteDiferido').val();
+        if (justificacion == "") {
+
+            Swal.fire({
+                type: 'info',
+                title: 'REVISE!',
+                text: 'DEBE INDICAR UN MOTIVO'
+            })
+
+        } else if (justificacion != "") {
+
+
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA DIFERIR ESTE TIQUETE?',
+                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ACEPTAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarEstadoDiferido", "Tiquetes")',
+                        type: "POST",
+                        data: { idTiquete: Id, justificacionDiferido: justificacion, IDUSER: '@Usuario.IDUSER' },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN GUARDANDO LOS CAMBIOS...',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA DIFERIDO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    var url = $("#RedirectTo").val();
+                                    location.href = url;
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+
+        }
+     }
+    function CancelarTiquete() {
+
+        var justificacion = $("#JustificacionCancelar").val();
+        var user = "@Usuario.IDUSER"
+        var Id = $('#TiqueteCancelar').val();
+        if (justificacion == "") {
+
+            Swal.fire({
+                type: 'info',
+                title: 'REVISE!',
+                text: 'DEBE INDICAR UN MOTIVO'
+            })
+
+        } else if (justificacion != "") {
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA CANCELAR ESTE TIQUETE?',
+                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ACEPTAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarEstadoCancelado", "Tiquetes")',
+                        type: "POST",
+                        data: { idTiquete: Id, justificacionCancelar: justificacion, IDUSER: '@Usuario.IDUSER' },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN GUARDANDO LOS CAMBIOS...',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CANCELADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    var url = $("#RedirectTo").val();
+                                    location.href = url;
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+        }
+    function PausarTiquete() {
+
+
+        var motivo = $("#MotivoPausa").val();
+        var Id = $('#TiquetePausado').val();
+        if (motivo == "" || motivo <= 0) {
+
+            Swal.fire({
+                type: 'info',
+                title: 'REVISE!',
+                text: 'DEBE INDICAR UN MOTIVO'
+            })
+
+        } else if (motivo != "" || motivo > 0) {
+
+
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA PAUSAR ESTE TIQUETE?',
+                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ACEPTAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarEstadoTiquete", "FlujoAtencion")',
+                        type: "POST",
+                        data: { Usuario: '@Usuario.IDUSER', EstadoSolicitud: 12, IdTiquete: Id, Motivo: motivo},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN GUARDANDO LOS CAMBIOS...',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA PAUSADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    var url = $("#RedirectToPausados").val();
+                                    location.href = url;
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+
+        }
+        }
+    function TerminarTiquete() {
+
+
+        var motivo = $("#MotivoTerminar").val();
+        var otroMotivo = $("#MOTIVO").val();
+        var Id = $('#TiqueteTerminado').val();
+        var user = '@Usuario.IDUSER';
+
+        if (motivo == "" || motivo <= 0) {
+
+            Swal.fire({
+                type: 'info',
+                title: 'REVISE!',
+                text: 'DEBE INDICAR UN MOTIVO'
+            })
+
+        } else if (motivo != "" || motivo > 0) {
+
+            //if (motivo == "OTRO" && otroMotivo=="") {
+            //    Swal.fire({
+            //        type: 'info',
+            //        title: 'REVISE!',
+            //        text: 'DEBE INDICAR EL OTRO MOTIVO'
+            //    })
+            //} else {
+
+            //}
+            //if (motivo == "OTRO" && otroMotivo != "") {
+                //    motivo = otroMotivo;
+                //}
+                swal({
+                title: '¿ESTÁ SEGURO QUE DESEA TERMINAR ESTE TIQUETE?',
+                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ACEPTAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarEstadoTiquete", "FlujoAtencion")',
+                        type: "POST",
+                        data: { Usuario: '@Usuario.IDUSER', EstadoSolicitud: 6, IdTiquete: Id, Motivo: motivo},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN GUARDANDO LOS CAMBIOS...',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            //var CantidadObservacion = ObtenerCantidadObservaciones();
+
+                            if (result == 0) {
+                                swal({
+
+                                    title: 'NO SE HA REGISTRADO LA OBSERVACIÓN DEL INFORME FINAL, POR FAVOR PROCEDA A REGISTRARLA!',
+                                    type: 'warning',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false,
+
+                                }).then((result) => {
+                                    if (result.value) {
+                                    var url = $("#RedirectTo").val();
+                                    location.href = url;
+                                }
+                                })
+
+                            } else {
+                            swal({
+                                title: 'SE HA TERMINADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    var url = $("#RedirectTo").val();
+                                    location.href = url;
+                                }
+                            })
+                        }
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+        }
+
+
+    </script>
+}

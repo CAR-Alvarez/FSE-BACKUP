@@ -1,0 +1,118 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Kilometraje>
+
+@{
+    ViewBag.Title = "Reporte Kilometraje";
+}
+@if (Request.IsAuthenticated)
+{
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiaRepKm">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estructura)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tecnico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.OT)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cliente)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Objetivo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Lugar_Destino)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Fecha_Hora_Partida)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tiempo_Duracion_HHMM)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tipo_Transporte)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Transporte)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Inicial)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Final)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Km_Real)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Monto)
+                    </th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Estructura)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tecnico)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.OT)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cliente)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Objetivo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Lugar_Destino)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Fecha_Hora_Partida)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tiempo_Duracion_HHMM)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tipo_Transporte)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Transporte)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Inicial)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Final)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Km_Real)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Monto)
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+

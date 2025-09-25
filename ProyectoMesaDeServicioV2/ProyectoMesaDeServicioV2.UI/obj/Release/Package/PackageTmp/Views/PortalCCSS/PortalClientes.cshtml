@@ -1,0 +1,326 @@
+﻿
+@{
+    ViewBag.Title = "PortalClientes";
+    //Layout = "~/Views/Shared/_Layout_Portal_Clientes.cshtml";
+
+}
+
+
+
+
+<head>
+
+        <link href="https://fonts.googleapis.com/css?family=Karla:400,700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.materialdesignicons.com/4.8.95/css/materialdesignicons.min.css">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="~/assets/css/bd-wizard.css">
+    </head>
+
+    <main class="my-5">
+        <div class="container">
+            <div id="wizard">
+                <h3>
+                    <div class="media" style="width:150px">
+                        <div class="bd-wizard-step-icon"><i class="mdi mdi-account-outline"></i></div>
+                        <div class="media-body">
+                            <div class="bd-wizard-step-title">Información Básica</div>
+                            <div class="bd-wizard-step-subtitle">Paso 1</div>
+                        </div>
+                    </div>
+                </h3>
+                <section>
+
+
+
+                    <div class="content-wrapper">
+
+                        <h4 class="section-heading">Seleccionar Motivo: </h4>
+
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <select id="idProyecto">
+                                    <option selected="selected">Seleccione</option>
+                                    <option value="0">Robo</option>
+                                    <option value="1">Hurto</option>
+                                    <option value="2">Infraestructura Obra Interna </option>
+                                    <option value="3">No se tiene acceso a número de activo</option>
+                                    <option value="4">Casos de fallas masivas dentro del sitio </option>
+                                    <option value="5">Incidente </option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+
+
+
+                    <div class="content-wrapper">
+                        <h4 class="section-heading">INGRESE LA INFORMACIÓN </h4>
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                <h4 class="section-heading"> SERIE</h4>
+                                <input type="text" placeholder="..." class="form-control">
+                            </div>
+                            <div class="form-group col-md-3">
+
+                                <h4 class="section-heading">ACTIVO</h4>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-md-2 " style="padding-left: 20px; margin: 50px;">
+                                <a id="BuscarCliente" class="btn btn-info" href="#">BUSCAR</a>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="content-wrapper">
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                
+                                <h4 class="section-heading"> PROYECTO</h4>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group col-md-3">
+                                
+                                <h4 class="section-heading">TIPO EQUIPO</h4>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <h4 class="section-heading">MODELO</h4>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+
+
+                </section>
+                <h3>
+                    <div class="media" style="width:150px">
+                        <div class="bd-wizard-step-icon"><i class="mdi mdi-bank"></i></div>
+                        <div class="media-body">
+                            <div class="bd-wizard-step-title">Datos</div>
+                            <div class="bd-wizard-step-subtitle">Paso 2</div>
+                        </div>
+                    </div>
+                </h3>
+                <section>
+
+                    <div class="content-wrapper">
+                        <h4 class="section-heading">SELECCIONE PROYECTO </h4>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <select>
+                                    <option selected="selected">SELECCIONE</option>
+                                    <option selected="selected">HOSPITALES</option>
+                                    <option selected="selected">EBAIS</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="content-wrapper">
+
+                       
+
+                        <div class="row">
+                             <h4 class="section-heading">SELECCIONAR EDIFICIO: </h4>
+                             <br />
+                            <div class="form-group col-md-4">
+                                <select id="idProyecto">
+                                    <option selected="selected">SELECCIONE</option>
+
+                                </select>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>HORARIO DE ATENCIÓN</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <br />
+                    <br />
+
+                    <div class="content-wrapper">
+                        <div class="row">
+                            <div class="form-group col-md-3">
+
+                                <h4 class="section-heading">PISO</h4>
+                                <select id="idProyecto">
+                                    <option selected="selected">Seleccione</option>
+
+                                </select>
+                            </div>
+                            <div class="form-group col-md-3">
+
+                                <h4 class="section-heading">SALA</h4>
+                                <select id="idProyecto">
+                                    <option selected="selected">Seleccione</option>
+
+                                </select>
+                            </div>
+                            <div class="form-group col-md-3">
+
+                                <h4 class="section-heading">DIRECCIÓN</h4>
+                                <select id="idProyecto">
+                                    <option selected="selected">Seleccione</option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+                <h3>
+                    <div class="media" style="width:150px">
+                        <div class="bd-wizard-step-icon"><i class="mdi mdi-account-check-outline"></i></div>
+                        <div class="media-body">
+                            <div class="bd-wizard-step-title">Crear Solicitud </div>
+                            <div class="bd-wizard-step-subtitle">Paso 3</div>
+                        </div>
+                    </div>
+                </h3>
+                <section>
+                    <div class="content-wrapper">
+
+
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <h5 class="section-heading mb-5">Detalle Avería</h5>
+                                <input type="text" placeholder="Detalle de la Avería" class="form-control">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <h5 class="section-heading mb-5">Nombre del funcionario CCSS</h5>
+                                <input type="text" placeholder="Nombre funcionario" class="form-control">
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                            <div class="form-group col-md-6">
+                                <h5 class="section-heading mb-5">Correo Electrónico</h5>
+                                <input type="email" placeholder="Correo funcionario" class="form-control">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <h5 class="section-heading mb-5">Teléfono</h5>
+                                <input type="tel" class="form-control">
+                            </div>
+
+                        </div>
+                        <form>
+
+                            <div class="content-wrapper">
+                                <h5 class="section-heading">¿Usted será el encargado de recibir al técnico?</h5>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label>SÍ</label>
+                                        <br />
+                                        <input type="radio" class="form-check-input" name="" id="">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>NO</label>
+                                        <br />
+                                        <input type="radio" class="form-check-input" name="" id="">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+</section>
+                <h3>
+                    <div class="media" style="width:150px">
+                        <div class="bd-wizard-step-icon"><i class="mdi mdi-emoticon-outline"></i></div>
+                        <div class="media-body">
+                            <div class="bd-wizard-step-title">Recepción Técnico</div>
+                            <div class="bd-wizard-step-subtitle">Paso 4</div>
+                        </div>
+                    </div>
+                </h3>
+                <section>
+                    <div class="content-wrapper">
+
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <h5 class="section-heading mb-5">Nombre Funcionario responsable</h5>
+                                <input type="text" placeholder="Funcionario que recibe al técnico" class="form-control">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <h5 class="section-heading mb-5">Teléfono Funcionario Encargado</h5>
+                                <input type="tel" class="form-control">
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                            <div class="form-group col-md-6">
+                                <h5 class="section-heading mb-5">Correo Electrónico</h5>
+                                <input type="email" placeholder="Correo funcionario encargado" class="form-control">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <h5 class="section-heading mb-5">Fecha y Hora Inicio Atención</h5>
+                                <input type="datetime-local" class="form-control">
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                            <div class="form-group col-md-4">
+                                <h5 class="section-heading mb-5">Número Ticket</h5>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <h5 class="section-heading mb-5">Observaciones</h5>
+                                <input type="text" class="form-control">
+                            </div>
+
+                        </div>
+               
+
+                    </div>
+
+                </section>
+
+                <h3>
+                    <div class="media" style="width:150px">
+                        <div class="bd-wizard-step-icon"><i class="mdi mdi-emoticon-outline"></i></div>
+                        <div class="media-body">
+                            <div class="bd-wizard-step-title">Envío</div>
+                            <div class="bd-wizard-step-subtitle">Step 4</div>
+                        </div>
+                    </div>
+                </h3>
+                <section>
+                    <div class="content-wrapper">
+                        <h4 class="section-heading mb-5">Accept agreement and Submit</h4>
+                        <div class="form-check">
+                            <label class="form-check-label">
+                                <input type="checkbox" class="form-check-input" name="" id="" value="checkedValue" checked>
+                                I hereby declare that I had read all the <a href="#!">terms and conditions</a>  and all the details provided my me in this form are true.
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    @section Scripts{
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+        <script src="~/assets/js/jquery.steps.min.js"></script>
+        <script src="~/assets/js/bd-wizard.js"></script>
+    }

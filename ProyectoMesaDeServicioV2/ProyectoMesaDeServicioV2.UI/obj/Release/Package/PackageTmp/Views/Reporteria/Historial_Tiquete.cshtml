@@ -1,0 +1,721 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Historial_Tiquete>
+
+@{ ViewBag.Title = "Historial_Tiquete";
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.10.25/b-1.7.1/b-colvis-1.7.1/b-html5-1.7.1/b-print-1.7.1/date-1.1.0/r-2.2.9/sc-2.0.4/sb-1.1.0/sp-1.3.0/datatables.min.css" />
+                <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet" crossorigin="anonymous" />
+                            <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" /> }
+
+<style>
+
+    td.dt-nowrap {
+        white-space: nowrap
+    }
+
+    .btn {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+
+    .btn-app {
+        color: white;
+        box-shadow: none;
+        border-radius: 3px;
+        position: relative;
+        padding: 10px 15px;
+        margin: 0;
+        min-width: 60px;
+        max-width: 80px;
+        text-align: center;
+        border: 1px solid #ddd;
+        background-color: #f4f4f4;
+        font-size: 12px;
+        transition: all .2s;
+        background-color: steelblue !important;
+    }
+
+        .btn-app > .fa, .btn-app > .glyphicon, .btn-app > .ion {
+            font-size: 30px;
+            display: block;
+        }
+
+        .btn-app:hover {
+            border-color: #aaa;
+            transform: scale(1.1);
+        }
+
+    button.dt-button, div.dt-button, a.dt-button {
+        background-image: none;
+        color: white;
+    }
+
+    .pdf {
+        background-color: steelblue !important;
+    }
+
+    .excel {
+        background-color: steelblue !important;
+    }
+
+    .csv {
+        background-color: steelblue !important;
+    }
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #4682b4;
+        border-color: #4682b4;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #315f86;
+            border-color: #545b62;
+        }
+
+    button.dt-button:hover:not(.disabled),
+    div.dt-button:hover:not(.disabled),
+    a.dt-button:hover:not(.disabled) {
+        background-color: no;
+        background-image: none;
+        filter: none;
+    }
+
+    button.dt-button,
+    div.dt-button,
+    a.dt-button {
+        background-color: steelblue;
+        border: none;
+    }
+
+        button.dt-button:hover:not(.disabled),
+        div.dt-button:hover:not(.disabled),
+        a.dt-button:hover:not(.disabled) {
+            background-color: steelblue;
+        }
+
+    div.dt-button-collection {
+        padding: 0;
+        background-color: steelblue;
+    }
+
+    /**/ /*
+    table.dataTable td:nth-child(1) {
+        max-width: 100px;
+    }
+
+    table.dataTable td:nth-child(2) {
+        max-width: 100px;
+    }
+
+    table.dataTable td:nth-child(4) {
+        max-width: 100px;
+    }
+
+    table.dataTable td:nth-child(5) {
+        max-width: 100px;
+    }
+
+    table.dataTable td:nth-child(6) {
+        max-width: 100px;
+    }
+
+    table.dataTable td {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }*/
+
+</style>
+
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h4 class="m-0 font-weight-bold text-primary">Historial Tiquete</h4>
+        <a class="btn btn-default btn-circle sm" href="@Url.Action("Index","Reporteria")" title="Volver a Principal">
+            <i class="glyphicon glyphicon-arrow-left"> </i>
+            REGRESAR
+        </a>
+    </div>
+    <br />
+    <form>
+        <div class="row g-3">
+
+
+            <div class="col-md-3" style="padding-left: 20px; margin: 10px;">
+                <label class="form-label">Tiquete:</label>
+            </div>
+            <div class="col-md-2 " style="padding-left: 20px; margin: 10px;">
+            </div>
+        </div>
+        <div class="row g-3">
+
+            <div class="col-md-2" style="padding-left: 20px; margin: 10px;">
+                <input class="form-control" name="Tiquete" id="Tiquete" type="text" required>
+
+            </div>
+            <div class="col-md-2 " style="padding-left: 20px; margin: 10px;">
+
+                <a id="BuscarLista" class="btn btn-info" href="#">BUSCAR</a>
+
+            </div>
+        </div>
+
+    </form>
+
+    <div class="card-body">
+
+        <table class="table table-striped" id="tablaHistorial">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.ADJUNTOS)</th>
+                    <th>@Html.DisplayNameFor(model => model.CANT_ADJUNTOS)</th>
+                    <th>@Html.DisplayNameFor(model => model.GPS)</th>
+                    <th>@Html.DisplayNameFor(model => model.FECHA_REGISTRO)</th>
+                    <th>@Html.DisplayNameFor(model => model.NOMBRE)</th>
+                    <th>@Html.DisplayNameFor(model => model.CLIENTE)</th>
+                    <th>@Html.DisplayNameFor(model => model.TELEFONO)</th>
+                    <th>@Html.DisplayNameFor(model => model.CORREO)</th>
+                    <th>@Html.DisplayNameFor(model => model.MODELO)</th>
+                    <th>@Html.DisplayNameFor(model => model.SERIE)</th>
+
+
+                    <th>@Html.DisplayNameFor(model => model.VALOR_ACTUAL)</th>
+                    <th>@Html.DisplayNameFor(model => model.VALOR_ANTERIOR)</th>
+                    <th>@Html.DisplayNameFor(model => model.DETALLE)</th>
+                    <th>@Html.DisplayNameFor(model => model.OBSERVACION)</th>
+                    <th>@Html.DisplayNameFor(model => model.NUMERO)</th>
+                    <th>@Html.DisplayNameFor(model => model.LATITUD)</th>
+                    <th>@Html.DisplayNameFor(model => model.LONGITUD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+    <tr>
+        <td>@item.ADJUNTOS</td>
+        <td>@item.CANT_ADJUNTOS</td>
+        <td>@item.GPS</td>
+        <td>@item.FECHA_REGISTRO</td>
+        <td>@item.NOMBRE</td>
+        <td>@item.CLIENTE</td>
+        <td>@item.TELEFONO</td>
+        <td>@item.CORREO</td>
+
+        <td>@item.MODELO</td>
+        <td>@item.SERIE</td>
+        <td>@item.VALOR_ACTUAL</td>
+        <td>@item.VALOR_ANTERIOR</td>
+        <td>@item.DETALLE</td>
+        <td>@item.OBSERVACION</td>
+        <td>@item.NUMERO</td>
+        <td>@item.LATITUD</td>
+        <td>@item.LONGITUD</td>
+
+
+    </tr>}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js.map"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.10.25/b-1.7.1/b-colvis-1.7.1/b-html5-1.7.1/b-print-1.7.1/date-1.1.0/r-2.2.9/sc-2.0.4/sb-1.1.0/sp-1.3.0/datatables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.4/js/buttons.html5.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var buttonCommon = {
+
+                exportOptions: {
+                    format: {
+                        body: function (data, row, column, node) {
+                            // Strip $ from salary column to make it numeric
+
+                            return column === 11 || column === 12 || column === 14 ?
+
+                                data.replace(/[,₡]/g, '') :
+                                data;
+
+
+
+                        }
+                    },
+                }
+            };
+
+
+            $('#dataTableh tfoot th').each(function () {
+                var title = $(this).text();
+                $(this).html('<input type="text" placeholder="Search.." />');
+            });
+            ///APLICA FILTRO POR COLUMNA
+            $('#tablaHistorial thead th').each(function () {
+                var title = $(this).text();
+                $(this).html(title + '</br>'+' <input type="text"  placeholder="Buscar.."/>');
+            });
+            $.fn.dataTable.render.ellipsis = function (cutoff, wordbreak, escapeHtml) {
+                var esc = function (t) {
+                    return t
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;');
+                };
+
+                return function (d, type, row) {
+                    // Order, search and type get the original data
+                    if (type !== 'display') {
+                        return d;
+                    }
+
+                    if (typeof d !== 'number' && typeof d !== 'string') {
+                        return d;
+                    }
+
+                    d = d.toString(); // cast numbers
+
+                    if (d.length < cutoff) {
+                        return d;
+                    }
+
+                    var shortened = d.substr(0, cutoff - 1);
+
+                    // Find the last white space character in the string
+                    if (wordbreak) {
+                        shortened = shortened.replace(/\s([^\s]*)$/, '');
+                    }
+
+                    // Protect against uncontrolled HTML input
+                    if (escapeHtml) {
+                        shortened = esc(shortened);
+                    }
+
+                    return '<span class="ellipsis" title="' + esc(d) + '">' + shortened + '&#8230;</span>';
+                };
+            };
+            //LLENA EL DATATABLE
+            var table = $('#tablaHistorial').DataTable({
+
+                            "scrollX": true,
+                            "language": {
+                                "sProcessing": "PROCESANDO...",
+                                "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                                "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                                "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                                "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                                "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                                "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                                "sInfoPostFix": "",
+                                "sSearch": "BUSCAR:",
+                                "sUrl": "",
+                                "sInfoThousands": ",",
+                                "sLoadingRecords": "CARGANDO...",
+                                "oPaginate": {
+                                    "sFirst": "PRIMERO",
+                                    "sLast": "ULTIMO",
+                                    "sNext": "SIGUIENTE",
+                                    "sPrevious": "ANTERIOR"
+                                },
+                                "oAria": {
+                                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                },
+                                "buttons": {
+                                    "pageLength": 'Cantidad de filas a mostrar'
+                                }
+              },
+
+
+              dom: 'Bfrtip',
+
+
+                "fnCreatedRow": function (nRow, aData, iDataIndex) {
+                                    $(nRow).children("td").css("overflow", "hidden");
+                                    $(nRow).children("td").css("white-space", "nowrap");
+                                    $(nRow).children("td").css("text-overflow", "ellipsis");
+                                },
+                             buttons: {
+                                dom: {
+                                container: {
+                                    tag: 'div',
+                                    className: 'flexcontent'
+                                },
+                                buttonLiner: {
+                                    tag: null
+                                }
+                            },
+
+
+
+
+                            buttons: [
+
+                                {
+                                    extend: 'copy',
+                                    text: 'Copiar',
+                                    title: 'Reporte Historial',
+                                    titleAttr: 'Copiar',
+                                    className: 'btn btn-app export',
+                                    exportOptions: { orthogonal: 'export' }
+
+                                },
+
+                                $.extend(true, {}, buttonCommon, {
+                                    extend: 'excelHtml5',
+                                    text: '<i class="fa fa-file-excel-o"></i>Excel',
+                                    title: 'Reporte Historial',
+                                    className: 'btn btn-app export excel',
+                                    exportOptions: { orthogonal: 'export' }
+                                }),
+
+                                {
+
+                                    extend: 'pdf',
+                                    text: '<i class="fa fa-file-pdf-o"></i>PDF',
+                                    title: 'Reporte Historial',
+                                    className: 'btn btn-app export pdf',
+                                    orientation: 'landscape',
+                                    pageSize: 'LEGAL',
+                                    exportOptions: { orthogonal: 'export' }
+
+                                },
+
+
+                                {
+                                    extend: 'csv',
+                                    charset: 'UTF-8',
+                                    bom: true,
+                                    text: '<i class="fa fa-file-text-o"></i>CSV',
+                                    title: 'Reporte Historial',
+                                    titleAttr: 'CSV',
+                                    className: 'btn btn-app export csv',
+                                     exportOptions: { orthogonal: 'export' }
+                                },
+
+
+                                {
+                                    extend: 'pageLength',
+                                    //titleAttr: 'Registros a mostrar',
+                                    className: 'selectTable'
+                                }
+                                 ]
+
+
+
+              },
+              columnDefs: [{
+                  className: "dt-nowrap",
+                  targets: [3, 4, 5],
+                  render: $.fn.dataTable.render.ellipsis(50)
+              }],
+
+
+
+                            "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+              "pageLength": 10,
+
+
+
+          });
+            table.columns().every(function () {
+                var table = this;
+                $('input', this.header()).on('keyup change', function () {
+                    if (table.search() !== this.value) {
+                        table.search(this.value).draw();
+                    }
+                });
+            });
+            //BOTÓN QUE HACE LA BÚSQUEDA POR FECHA Y COSTO
+                        $("#BuscarLista").click(function () {
+
+                            var tiquete = $("#Tiquete").val();
+                            if (tiquete == null || tiquete == '') {
+                               /* window.alert('Debe ingresar costo')*/
+
+                                    Swal.fire({
+                                        title: 'INFORMACION',
+                                        type: 'info',
+                                        text: "Por favor digite el número de tiquete",
+                                        showCloseButton: true,
+                                        focusConfirm: false,
+                                        confirmButtonText:
+                                            '<i class="fa fa-thumbs-up"></i> OK!',
+                                        confirmButtonAriaLabel: 'OK!'
+
+                                    })
+                            } else {
+
+                                //var url = "/Reporteria/History?Filtro=" + tiquete;
+                                //window.location.href = url;
+                                $.ajax({
+                                    url: '@Url.Action("VerHistorialTiquete", "Reporteria")',
+                                    type: "GET",
+                                    data: { Tiquete: tiquete },
+
+                                    beforeSend: function () {
+                                        //mientras carga
+                                        swal({
+                                            title: 'ESPERE UN MOMENTO!',
+                                            text: 'SE ESTAN CARGANDO SUS DATOS!',
+                                            button: false,
+                                            icon: "success",
+                                            timer: 1500,
+                                            onOpen: () => {
+                                                swal.showLoading();
+                                            }
+                                        })
+
+                                    },
+                                    success: function (result) {
+                                        swal.close();
+                                        var tablaActual = $('#tablaHistorial').DataTable();
+                                        tablaActual.destroy();
+                                        $("#tablaHistorial").html(result);
+                                        $('#tablaHistorial tfoot th').each(function () {
+                                            var title = $(this).text();
+
+                                            if (title == "1") { $(this).html('<label></label>'); } else {
+                                                $(this).html('<input type="text" />');
+                                            }
+                                        });
+                                        $('#tablaHistorial thead th').each(function () {
+                                            var title = $(this).text();
+                                            $(this).html(title + '</br>' + ' <input type="text"  placeholder="Buscar.."/>');
+                                        });
+                                        var table = $('#tablaHistorial').DataTable({
+
+
+
+                                            "scrollX": true,
+                                            "language": {
+                                                "sProcessing": "PROCESANDO...",
+                                                "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                                                "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                                                "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                                                "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                                                "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                                                "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                                                "sInfoPostFix": "",
+                                                "sSearch": "BUSCAR:",
+                                                "sUrl": "",
+                                                "sInfoThousands": ",",
+                                                "sLoadingRecords": "CARGANDO...",
+                                                "oPaginate": {
+                                                    "sFirst": "PRIMERO",
+                                                    "sLast": "ULTIMO",
+                                                    "sNext": "SIGUIENTE",
+                                                    "sPrevious": "ANTERIOR"
+                                                },
+                                                "oAria": {
+                                                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                                },
+                                                "buttons": {
+                                                    "pageLength": 'Cantidad de filas a mostrar'
+                                                }
+                                            },
+
+                                            dom: 'Bfrtip',
+
+
+                                            "fnCreatedRow": function (nRow, aData, iDataIndex) {
+                                                $(nRow).children("td").css("overflow", "hidden");
+                                                $(nRow).children("td").css("white-space", "nowrap");
+                                                $(nRow).children("td").css("text-overflow", "ellipsis");
+                                            },
+
+                                            buttons: {
+                                                dom: {
+                                                    container: {
+                                                        tag: 'div',
+                                                        className: 'flexcontent'
+                                                    },
+                                                    buttonLiner: {
+                                                        tag: null
+                                                    }
+                                                },
+
+
+
+
+                                                buttons: [
+
+                                                    {
+                                                        extend: 'copy',
+                                                        text: 'Copiar',
+                                                        title: 'Reporte Historial',
+                                                        titleAttr: 'Copiar',
+                                                        className: 'btn btn-app export',
+                                                        exportOptions: { orthogonal: 'export' }
+
+                                                    },
+
+                                                    $.extend(true, {}, buttonCommon, {
+                                                        extend: 'excelHtml5',
+                                                        text: '<i class="fa fa-file-excel-o"></i>Excel',
+                                                        title: 'Reporte Historial',
+                                                        className: 'btn btn-app export excel',
+                                                        exportOptions: { columns: [ 3,4, 5,6,7,8], orthogonal: 'export' }
+                                                    }),
+
+                                                    {
+
+                                                        extend: 'pdf',
+                                                        text: '<i class="fa fa-file-pdf-o"></i>PDF',
+                                                        title: 'Reporte Historial',
+                                                        className: 'btn btn-app export pdf',
+                                                        orientation: 'landscape',
+                                                        pageSize: 'LEGAL',
+                                                        exportOptions: { orthogonal: 'export' }
+
+                                                    },
+
+
+                                                    {
+                                                        extend: 'csv',
+                                                        charset: 'UTF-8',
+                                                        bom: true,
+                                                        text: '<i class="fa fa-file-text-o"></i>CSV',
+                                                        title: 'Reporte Historial',
+                                                        titleAttr: 'CSV',
+                                                        className: 'btn btn-app export csv',
+                                                        exportOptions: { orthogonal: 'export' }
+                                                    },
+
+
+                                                    {
+                                                        extend: 'pageLength',
+                                                        //titleAttr: 'Registros a mostrar',
+                                                        className: 'selectTable'
+                                                    }
+                                                ]
+
+
+
+                                            },
+                                            columnDefs: [{
+                                                className: "position",
+                                                targets: [0],
+                                                render: function (data, type, row) {
+                                                    if (data[0] > 0) {
+                                                        return '<img src="../images/attach.png"  width="24" height="24" class="rounded mx-auto d-block" />'
+
+                                                    } else {
+                                                        return ''
+                                                    }
+                                                }
+                                            },  {
+                                                className: "dt-nowrap",
+                                                targets: [3, 4, 5,6,7,8],
+                                                render: $.fn.dataTable.render.ellipsis(50)
+                                            }],
+
+
+                                            "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]],
+                                            "pageLength": 10,
+
+
+
+                                        });
+
+                                        $('#tablaHistorial tbody').on('dblclick', 'tr', function () {
+                var data = table.row(this).data();
+
+                var lat = data[10];
+                var lon = data[11];
+
+                lat = lat.replace(',', '.');
+                lon = lon.replace(',', '.');
+
+                if (data[1] > 0 && data[2] > 0) {
+
+                    Swal.fire({
+                        title: 'Desea ver el Adjunto o la Localización?',
+                        showDenyButton: true,
+                        showCancelButton: false,
+                        confirmButtonText: `Adjunto`,
+                        denyButtonText: `Localización`,
+                        customClass: {
+                            cancelButton: 'order-1 right-gap',
+                            confirmButton: 'order-2',
+                            denyButton: 'order-3',
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            let win = window.open('@Url.Action("ViewPDF", "Reporteria")?tiquete=' + tiquete +'&adjunto=' + data[0], '_blank');
+                        } else if (result.isDenied) {
+                            let win2 = window.open('http://maps.google.com/maps?t=k&q=loc:' + lat + ',' + lon, '_blank');
+                        }
+                    })
+
+                    //win.opener.location.reload(true);
+                } else {
+                    if (data[1] > 0) {
+                            let win = window.open('@Url.Action("ViewPDF", "Reporteria")?tiquete=' + tiquete +'&adjunto=' + data[0], '_blank');
+                        //win.opener.location.reload(true);
+                    } else {
+                        if (data[2] > 0) {
+                            let win3 = window.open('http://maps.google.com/maps?t=k&q=loc:' + lat + ',' + lon, '_blank');
+                            //win.opener.location.reload(true);
+                        } else {
+                            Swal.fire({
+                                type: 'error', title: 'Adjunto',
+                                text: 'No Posee Adjuntos',
+                                showConfirmButton: false, timer: 2000
+                            })
+                        }
+                    }
+                }
+
+                //alert('You clicked on ' + data[0] + '\'s row');
+            });
+                                        table.columns().every(function () {
+                                            var table = this;
+                                            $('input', this.header()).on('keyup change', function () {
+                                                if (table.search() !== this.value) {
+                                                    table.search(this.value).draw();
+                                                }
+                                            });
+                                        });
+
+
+                                    },
+                                    error: function (result) {
+                                        //hay error
+                                        swal({
+                                            type: 'error',
+                                            title: 'OOPS...',
+                                            text: 'A OCURRIDO UN ERROR!',
+
+                                        })
+                                    }
+                                });
+                            }
+      });
+                    });
+
+    </script>
+
+}
+
+

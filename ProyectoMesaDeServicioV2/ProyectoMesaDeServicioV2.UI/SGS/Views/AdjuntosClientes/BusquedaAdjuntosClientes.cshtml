@@ -1,0 +1,147 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.Models.AdjuntosCliente>
+
+@{
+    /**/
+
+    ViewBag.Title = "BusquedaAdjuntosClientes";
+    Layout = "~/Views/Shared/_LayoutClientes.cshtml";
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+}
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+
+
+<p>
+
+</p>
+@if (Request.IsAuthenticated)
+{
+    <br />
+
+    <h2>Búsqueda de Adjuntos</h2>
+
+    <br/>
+    <div class="alert alert-info" role="alert">
+        NOTA: SELECCIONE SEGÚN REQUIERA EL BOTÓN DE DESCARGA  ( <i class="fa fa-download"></i> )  PARA CADA REGISTRO.
+    </div>
+
+    @Html.AntiForgeryToken()
+    <br />
+    <br />
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Observacion)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Siga)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FECHAHORA_ADJUNTO)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Observacion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Siga)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FECHAHORA_ADJUNTO)
+                    </td>
+
+                    <td>
+                        <a href="@Url.Action("GetArchive","AdjuntosClientes", new { id = item.Id })">
+                            <button id=" btnDescargar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-download"></i> </button>
+
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    <script type="">
+        $('#tablaACambiar tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+
+                var btnDescargar = document.getElementById('btnDescargar');
+
+                btnDescargar.classList.add("active");
+
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+                var idLinea = $(this).find('td:nth-child(0)').html();
+                var id = idLinea.replace(/ /g, "");
+
+                var btnDescargar = document.getElementById('btnDescargar');
+
+
+                var hrefDescargar = 'GetArchive?id=' + id + '';
+
+                btnDescargar.classList.remove("active");
+
+            }
+
+
+        });
+
+    </script>
+}

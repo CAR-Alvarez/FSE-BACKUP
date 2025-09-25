@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORPORACION FONT</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="icon" type="image/png" href="~/Imagenes/Iconos/Font/ICONO C FONT.png">
+    @{
+        ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+        Usuario.IDUSER = User.Identity.Name;
+
+    }
+
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-2">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <img src="~/Imagenes/Logos barra/Logo Corporación Font Blanco.png" id="miImagen" />
+            </div>
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2">
+
+                <ul class="nav navbar-nav">
+                    @if (Request.IsAuthenticated)
+                    {
+                        @*<li> <a class="nav-link" href="@Url.Action("Index", "PortalWeb", new { CorreoElectronico = User.Identity.Name })">Inicio</a></li>
+            <li> <a class="nav-link" href="@Url.Action("CrearSolicitudClienteInterno", "PortalWeb", new { CorreoElectronico = User.Identity.Name })">Nueva Solicitud</a></li>
+            <li> <a class="nav-link" href="@Url.Action("VerTodosLasSolicitudesDelPortalCliente", "PortalWeb", new { CorreoElectronico = User.Identity.Name })">Solicitudes</a></li>
+            <li> <a class="nav-link" href="@Url.Action("VerTodosLasSolicitudesEnProceso", "PortalWeb", new { CorreoElectronico = User.Identity.Name })">En Proceso</a></li>*@
+                        @*<li> <a class="nav-link" href="@Url.Action("VerTodosLasSolicitudesTerminadas", "PortalWeb", new { CorreoElectronico = User.Identity.Name })">Terminados</a></li>*@
+
+                        <li> <a class="nav-link" href="@Url.Action("Index", "SolicitudesInternas", Usuario)">Inicio</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("MapaDelSitio", "Main", Usuario)">Mapa del Sitio</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("CrearSolicitudClienteInterno", "SolicitudesInternas",Usuario)">Nueva Solicitud</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("VerTodasLasSolicitudesDelClienteInterno", "SolicitudesInternas", Usuario)">Solicitudes</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("VerLasSolicitudesEnProcesoClienteInterno", "SolicitudesInternas",Usuario)">En Proceso</a></li>
+                        <li> <a class="nav-link" href="@Url.Action("VerLasSolicitudesHistorialClienteInterno", "SolicitudesInternas", Usuario)">Historial</a></li>
+                    }
+                </ul>
+                @Html.Partial("_LoginPartial")
+
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
+

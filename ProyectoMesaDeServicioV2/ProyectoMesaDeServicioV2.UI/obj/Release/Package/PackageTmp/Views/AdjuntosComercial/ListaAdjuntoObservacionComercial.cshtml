@@ -1,0 +1,140 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloAdjuntosComercial>
+
+@{
+    ViewBag.Title = "ListaAdjuntoObservacionComercial";
+    Layout = "~/Views/Shared/_LayoutComercial.cshtml";
+}
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+
+
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+}
+
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>Lista de Adjuntos de Solicitudes</h2>
+    @Html.AntiForgeryToken()
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Observacion)
+                </th>
+               
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.FECHAHORA_ADJUNTO)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NumSolicitud)
+                </th>
+
+                <th></th>
+
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Observacion)
+                    </td>
+                    
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FECHAHORA_ADJUNTO)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumSolicitud)
+                    </td>
+                    <td>
+                        <a href="@Url.Action("GetArchive","AdjuntosComercial", new { Id = item.Id })">
+                            <button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-download"></i> </button>
+
+                        </a>
+                    </td>
+
+                </tr>
+            }
+        </table>
+    </div>
+
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    <script type="">
+        $('#tablaACambiar tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+
+                var btnEditar = document.getElementById('btnEditar');
+
+                btnEditar.classList.add("active");
+
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+                var idLinea = $(this).find('td:nth-child(0)').html();
+                var Id = idLinea.replace(/ /g, "");
+
+                var btnEditar = document.getElementById('btnEditar');
+
+
+                var hrefEditar = 'GetArchive?Id=' + Id + '';
+
+                btnEditar.classList.remove("active");
+
+            }
+
+
+        });
+
+    </script>
+}

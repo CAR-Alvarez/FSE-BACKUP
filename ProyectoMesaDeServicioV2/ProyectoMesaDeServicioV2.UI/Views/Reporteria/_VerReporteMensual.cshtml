@@ -1,0 +1,66 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.Reporte_Mensual>
+
+@{
+    ViewBag.Title = "_VerReporteMensual";
+ 
+}
+
+
+<table class="table" id="tablaMensual">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TIQUETE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha_Registro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DURACION)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DIVISION)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ESTADO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CLIENTE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FECHA_CIERRE)
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TIQUETE)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Fecha_Registro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DURACION)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DIVISION)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ESTADO)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CLIENTE)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FECHA_CIERRE)
+                </td>
+
+            </tr>
+        }
+    </tbody>
+
+</table>

@@ -1,0 +1,294 @@
+﻿<style>
+
+    .shadow {
+        box-shadow: 0 0 20px gray;
+    }
+
+    .panel-style {
+        max-width: 800px;
+    }
+
+
+    .morris-hover {
+        position: absolute;
+        z-index: 1000;
+    }
+
+        .morris-hover.morris-default-style {
+            border-radius: 10px;
+            padding: 6px;
+            color: #666;
+            background: rgba(255, 255, 255, 0.8);
+            border: solid 2px rgba(230, 230, 230, 0.8);
+            font-family: sans-serif;
+            font-size: 12px;
+            text-align: center;
+        }
+
+            .morris-hover.morris-default-style .morris-hover-row-label {
+                font-weight: bold;
+                margin: 0.25em 0;
+            }
+
+            .morris-hover.morris-default-style .morris-hover-point {
+                white-space: nowrap;
+                margin: 0.1em 0;
+            }
+
+    svg {
+        width: 100%;
+    }
+
+    img {
+        display: block;
+        margin: auto;
+    }
+
+    #row1 {
+        border: 1px solid;
+        border-color:gainsboro;
+    }
+
+</style>
+@{
+    ViewBag.Title = "Atención de Tiquetes";
+    Layout = "~/Views/Shared/_LayoutFlujoTiquetes.cshtml";
+    @*<link href="~/Content/proyecto_css/font-awesome.css" rel="stylesheet" type="text/css" />
+            <link href="~/Content/proyecto_css/admin.css" rel="stylesheet" type="text/css" />
+        <link href="~/Content/Dashboard/main.css" rel="stylesheet" />*@
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/Dashboard/normalize.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+}
+
+@if (Request.IsAuthenticated)
+{
+
+
+    <div class="wrapper">
+       <h2 class="center" style="color:darkblue">@ViewBag.Tecnico</h2>
+        <br />
+    </div>
+   
+    <div class="wrapper">
+
+        <div class="panel panel-default shadow">
+            <div class="panel-heading">
+                RESUMEN DE TIQUETES
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label></label>
+                    </div>
+                    <div class="col-md-2">
+                        @* <label>TOTAL</label>*@
+                        <div class="text-center">
+                            <img src="~/Imagenes/Iconos/sumatoria.png" width="25px" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        @*<label>A TIEMPO</label>*@
+                        <div class="text-center">
+                            <img src="~/Imagenes/Iconos/ontime.png" width="25px" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        @*<label>ATRASADOS</label>*@
+                        <div class="text-center">
+                            <img src="~/Imagenes/Iconos/outtime.png" width="25px" />
+                        </div>
+                    </div>
+                </div>
+                <br />
+
+                <div class="row" id="row1">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <img src="~/Imagenes/Iconos/assign.png" width="25px" class="left" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>ASIGNADOS</label>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkblue">@ViewBag.CantidadAsignados</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:green">@ViewBag.CantidadAsignadosSSLA</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkred">@ViewBag.CantidadAsignadosNSLA</label>
+                        </div>
+                    </div>
+                </div>
+                <br />
+
+                <div class="row" id="row1">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <img src="~/Imagenes/Iconos/process.png" width="25px" class="left" />
+                            </div>
+                            <div class="col-md-10">
+                                <label>EN PROCESO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkblue">@ViewBag.CantidadEnProceso</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:green">@ViewBag.CantidadEnProcesoSSLA</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkred">@ViewBag.CantidadEnProcesoNSLA</label>
+                        </div>
+                    </div>
+
+                </div>
+                <br />
+
+                <div class="row" id="row1">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <img src="~/Imagenes/Iconos/transit96.png" width="25px" class="left" />
+                            </div>
+                            <div class="col-md-10">
+                                <label>EN TRASLADO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkblue">@ViewBag.CantidadEnTraslado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:green">@ViewBag.CantidadEnTrasladoSSLA</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkred">@ViewBag.CantidadEnTrasladoNSLA</label>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+
+                <div class="row" id="row1">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <img src="~/Imagenes/Iconos/support128.png" width="25px" class="left" />
+                            </div>
+                            <div class="col-md-10">
+                                <label>EN ATENCIÓN</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkblue">@ViewBag.CantidadEnAtencion</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:green">@ViewBag.CantidadEnAtencionSSLA</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkred">@ViewBag.CantidadEnAtencionNSLA</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <br />
+
+                <div class="row" id="row1">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <img src="~/Imagenes/Iconos/clock96.png" width="25px" class="left" />
+                            </div>
+                            <div class="col-md-10">
+                                <label>EN PAUSA</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkblue">@ViewBag.CantidadPausados</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:green">@ViewBag.CantidadPausadosSSLA</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-center">
+                            <label style="text-align:center;color:darkred">@ViewBag.CantidadPausadosNSLA</label>
+                        </div>
+                    </div>
+                </div>
+                <div id="graph"></div>
+                <div id="graph2"></div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+{
+
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+
+
+@section Scripts {
+    <script src="~/Scripts/DateTimePicker/moment.js"></script>
+    <script src="~/Scripts/DateTimePicker/bootstrap-datetimepicker.js"></script>
+    <script src="~/Scripts/proyecto_js/morris.min.js" type="text/javascript"></script>
+    <script src="~/Scripts/proyecto_js/raphael-min.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+}

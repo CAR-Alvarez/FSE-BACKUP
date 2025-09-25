@@ -1,0 +1,93 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloAsignacion>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+</style>
+@{
+    ViewBag.Title = "Asignaciones";
+    int IdTiquete = ViewBag.IdTiquete;
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+
+    <br />
+    <h2>ASIGNACIONES</h2>
+
+    <table class="table text-left table-striped table-hover">
+        <thead>
+            <tr>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreDelTecnico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApellidoDelTecnico)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PapelEnElEquipo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaDeRegistro)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdTiquete)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Estado)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreDelTecnico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ApellidoDelTecnico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PapelEnElEquipo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdTiquete)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td>
+                    <a href="@Url.Action("VerRegistroDeTraslados","Tiquetes", new { NumeroTiquete = item.IdTiquete, IdTecnico = item.IdTecnico})" class="btn btn-link" id="Tiempos" data-toggle="tooltip" data-placement="top" title="Tiempos de Transporte">
+                        <img src="~/Imagenes/IconosCorrectos32x32/enproceso.png" />
+                    </a>
+                    <a href="@Url.Action("VerRegistroDeObservaciones","Tiquetes", new { NumeroTiquete = item.IdTiquete, IdTecnico = item.IdTecnico})" class="btn btn-link" id="Observaciones" data-toggle="tooltip" data-placement="top" title="Observaciones del Técnico">
+                        <img src="~/Imagenes/IconosCorrectos32x32/servicio.png" />
+                    </a>
+
+                </td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}

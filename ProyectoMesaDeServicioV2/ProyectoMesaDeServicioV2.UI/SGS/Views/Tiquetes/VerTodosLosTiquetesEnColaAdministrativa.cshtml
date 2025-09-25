@@ -1,0 +1,898 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloTiquete>
+
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+@{
+    ViewBag.Title = "VerTodosLosTiquetes";
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+    Usuario.IDUSER = User.Identity.Name;
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+
+    @Html.Hidden("RedirectTo", Url.Action("VerTodosLosTiquetesEnColaAdministrativa", "Tiquetes", Usuario));
+}
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <h2>COLA ADMINISTRATIVA</h2>
+
+    /*
+    <p>
+        <div class="row">
+            @Html.Label("BUSCAR: ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                <input id="laBusqueda" class="form-control form-control-sm" onkeyup="buscarEnLista()" type="text" placeholder="BUSCAR POR EMPRESA">
+            </div>
+
+        </div>
+
+    </p>
+    */
+    <p>
+
+        <br />
+        <button class="btn btn-danger" onclick="BuscarExcel()">EXCEL</button>
+
+    </p>
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnDetalles">DETALLES</li>
+        @*<li style="cursor: pointer" role="presentation" class="active" id="btnNotas">NOTAS</li>*@
+        <li style="cursor: pointer" role="presentation" class="active" id="btnAdjuntar">OBSERVACIONES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnAsignaciones">ASIGNACIONES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnInformes">INFORMES</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnHistorial">HISTORIAL</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnEditar">EDITAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnCancelar">CANCELAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnCerrar">CERRAR</li>
+
+    </ol>
+
+    <br />
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left" id="tablaACambiar">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+
+                        <!-- Button cierre tiquete modal -->
+                        <!-- Modal cerrar tiquete-->
+                        <div class="modal fade" id="item-@item.Id" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">CIERRE DE TIQUETE</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form>
+                                            <div class="form-group">
+                                                <label>TIQUETE</label>
+                                                <input type="text" class="form-control" id="@item.Id" value="@item.Id" readonly="readonly">
+                                                <label>DETALLE DE CIERRE</label>
+                                                <textarea type="text" class="form-control" id="@item.Id cierre"></textarea>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success" onclick="CerrarTiquete(@item.Id)" id="@item.Id">CERRAR</button>
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal cancelar tiquete-->
+                        <div class="modal fade" id="itemCancelar-@item.Id" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO DE CANCELACIÓN DEL TIQUETE</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form>
+                                            <div class="form-group">
+
+                                                <label>MOTIVO:</label>
+                                                <textarea type="text" class="form-control" id="JustificacionCancelar"></textarea>
+                                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
+
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success" onclick="CancelarTiquete(@item.Id)" id="@item.Id">ACEPTAR</button>
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (item.Estado.Equals("PROCESO COTIZACION"))
+                        {
+                            <a href="#" onclick="CambiarCotizado(@item.Id)" class="" data-toggle="tooltip" data-placement="top" title="Cotizado Cliente">
+                                <img src="~/Imagenes/IconosCorrectos32x32/chek19X19.png" />
+                            </a>
+                        }
+                        else if (item.Estado.Equals("COTIZADO CLIENTE"))
+                        {
+                            <a href="#" onclick="CambiarRechazado(@item.Id)" class="" data-toggle="tooltip" data-placement="top" title="Rechaza Cotización">
+
+                                <img src="~/Imagenes/IconosCorrectos32x32/receipt-declined20X20.png" />
+                            </a>
+                        }
+
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroDeCaso)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreDeEmpresa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Linea_Conectividad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titulo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Prioridad)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cola)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Estado)
+                    </td>
+
+                </tr>
+            }
+            <tfoot>
+                <tr>
+
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeCaso)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreDeEmpresa)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Linea_Conectividad)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Titulo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Prioridad)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cola)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+
+
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE QUE TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
+    <script type="">
+
+        function MostrarModal(ids) {
+        //var id = ids.replace(/ /g, "");
+        var target = '#item-' + ids + '';
+        console.log(target);
+        $(target).modal('show'); }
+
+        function MostrarModalCancelar(ids) {
+        //var id = ids.replace(/ /g, "");
+        var target = '#itemCancelar-' + ids + '';
+        console.log(target);
+        $(target).modal('show');}
+
+
+        $(document).ready(function () {
+
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+            $('.js-example-basic-single').select2();
+
+             $('#tablaACambiar tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCerrar = document.getElementById('btnCerrar');
+                    var btnCancelar = document.getElementById('btnCancelar');
+
+                    btnDetalles.innerHTML = "DETALLES";
+                    //btnNotas.innerHTML = "NOTAS INTERNAS";
+                    btnAdjuntar.innerHTML = "OBSERVACIONES";
+                    btnAsignaciones.innerHTML = "ASIGNACIONES";
+                    //btnInformes.innerHTML = "INFORMES";
+                    btnHistorial.innerHTML = "HISTORIAL";
+                    btnEditar.innerHTML = "EDITAR";
+                    btnCerrar.innerHTML = "CERRAR";
+                    btnCancelar.innerHTML = "CANCELAR";
+
+                    btnDetalles.classList.add("active");
+                    //btnNotas.classList.add("active");
+                    btnAdjuntar.classList.add("active");
+                    btnAsignaciones.classList.add("active");
+                    //btnInformes.classList.add("active");
+                    btnHistorial.classList.add("active");
+                    btnEditar.classList.add("active");
+                    btnCerrar.classList.add("active");
+                    btnCancelar.classList.add("active");
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+
+
+                    var btnDetalles = document.getElementById('btnDetalles');
+                    var btnNotas = document.getElementById('btnNotas');
+                    var btnAdjuntar = document.getElementById('btnAdjuntar');
+                    var btnAsignaciones = document.getElementById('btnAsignaciones');
+                    var btnInformes = document.getElementById('btnInformes');
+                    var btnHistorial = document.getElementById('btnHistorial');
+                    var btnEditar = document.getElementById('btnEditar');
+                    var btnCerrar = document.getElementById('btnCerrar');
+                    var btnCancelar = document.getElementById('btnCancelar');
+
+                    var correoElectronico = '@User.Identity.Name';
+                    var hrefDetalles = 'Detalles?id='+id+'';
+                    var hrefNotas = 'VerNotificacionDelTiquete?id=' + id + '';
+                     //var hrefAdjuntos = 'VerAdjuntosDelTiquete?Id='+id+'';
+                     var hrefAdjuntos = 'AgregarObservacionesDelTiquete?Id='+id+'';
+                    var hrefAsignaciones = 'VerAsignacionesDeTecnicos?id=' + id + '';
+                    var hrefInformes = 'VerInformeDeTecnicos?id=' + id + '';
+                    var hrefHistorial = '/Historial/ObtenerHistorialDeTiquetes/'+id+'';
+                    var hrefEditar = 'EditarTiquete?id=' + id + '&CorreoElectronicoUsuario='+correoElectronico+'';
+
+
+                    btnDetalles.innerHTML = "<a href='" + hrefDetalles + "'> DETALLES </a>";
+                    //btnNotas.innerHTML = "<a href='" + hrefNotas + "'> NOTAS INTERNAS </a>";
+                    btnAdjuntar.innerHTML = "<a href='" + hrefAdjuntos + "'> OBSERVACIONES </a>";
+                    btnAsignaciones.innerHTML = "<a href='" + hrefAsignaciones + "'> ASIGNACIONES </a>";
+                    //btnInformes.innerHTML = "<a href='" + hrefInformes + "'> INFORMES </a>";
+                    btnHistorial.innerHTML = "<a href='" + hrefHistorial + "'> HISTORIAL </a>";
+                    btnEditar.innerHTML = "<a href='" + hrefEditar + "'> EDITAR </a>";
+                    btnCerrar.innerHTML = '<button onclick="MostrarModal('+id+')" class="btn btn-link">CERRAR</button>';
+                    btnCancelar.innerHTML = '<button onclick="MostrarModalCancelar(' + id + ')" class="btn btn-link">CANCELAR</button>';
+
+                    btnDetalles.classList.remove("active");
+                    //btnNotas.classList.remove("active");
+                    btnAdjuntar.classList.remove("active");
+                    btnAsignaciones.classList.remove("active");
+                    //btnInformes.classList.remove("active");
+                    btnHistorial.classList.remove("active");
+                    btnEditar.classList.remove("active");
+                    btnCerrar.classList.remove("active");
+                    btnCancelar.classList.remove("active");
+
+                }
+            });
+
+             $("#BuscarLista").click(function () {
+                    var idDepartamento = $("#listaDeDepartamentos").val();
+
+                    $.ajax({
+                        url: '@Url.Action("VerTiquetesPorDepartamento", "Tiquetes")',
+                        type: "GET",
+                        data: { IdDepartamento: idDepartamento },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁN CARGANDO LOS TIQUETES!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+                            })
+
+                        },
+                        success: function (result) {
+                            $("#tablaACambiar").html(result);
+                            swal.close();
+                        },
+                        error: function (result) {
+                            //hay error
+                            swal({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!',
+
+                            })
+                        }
+                    });
+
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+
+        function CerrarTiquete(idTiquete) {
+
+                    var idDetalle = idTiquete + " cierre";
+                    var DetalleDeCierre = document.getElementById(idDetalle).value;
+                    var CorreoUsuario = "@CorreoUsuario"
+
+
+                    swal({
+                        title: '¿ESTAS SEGURO QUE DESEA CERRAR?',
+                        text: "UNA VEZ CERRADO EL TIQUETE NO PODRA HABER MODIFICACIONES",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'CERRAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("CerrarTiqueteAdministrativo", "Tiquetes")',
+                                type: "GET",
+                                data: { Detalle: DetalleDeCierre, IdTiquete: idTiquete, CorreoUsuario: CorreoUsuario },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTÁ CERRANDO SU TIQUETE!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA CERRADO',
+                                        text: "´CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes",Usuario)';
+                                        }
+                                    })
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'HA OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+        }
+
+
+
+        function CerrarTiquete(idTiquete) {
+
+            var idDetalle = idTiquete + " cierre";
+            var DetalleDeCierre = document.getElementById(idDetalle).value;
+            var CorreoUsuario = "@CorreoUsuario"
+
+
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA CERRAR?',
+                text: "UNA VEZ CERRADO EL TIQUETE NO PODRA HABER MODIFICACIONES",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'CERRAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CerrarTiqueteAdministrativo", "Tiquetes")',
+                        type: "GET",
+                        data: { Detalle: DetalleDeCierre, IdTiquete: idTiquete, CorreoUsuario: CorreoUsuario },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTÁ CERRANDO SU TIQUETE!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CERRADO',
+                                text: "´CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes", Usuario)';
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'HA OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+
+         function CambiarCola(idTiquete) {
+
+             var IdTiquete = idTiquete;
+             var IdCola = $("#listaDeColas").val();
+            var CorreoUsuarioCola = "@CorreoUsuario"
+
+
+            swal({
+                title: '¿ESTA SEGURO QUE DESEA CMABIAR COLA?',
+                text: "TOME EN CUENTA QUE EL TIQUETE PUEDE TENER YA ASIGNACIONES",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'CAMBIAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarCola", "Tiquetes")',
+                        type: "GET",
+                        data: { IdTiquete: IdTiquete, IdCola: IdCola, CorreoUsuario: CorreoUsuarioCola},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE POR FAVOR!',
+                                text: 'SE ESTÁ CAMBIANDO DE COLA!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CAMBIADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes", new { CorreoElectronico = User.Identity.Name })';
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+
+         function CambiarRechazado(idTiquete) {
+
+             var IdTiquete = idTiquete;
+            var CorreoUsuarioCola = "@CorreoUsuario"
+
+
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA RECHAZAR COTIZACIÓN?',
+                text: "ESTE PROCESO HARÁ QUE EL TIQUETE SE TERMINE",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'RECHAZAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiaACotizacionRechazada", "Tiquetes")',
+                        type: "GET",
+                        data: { IdTiquete: IdTiquete,CorreoUsuario: CorreoUsuarioCola},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE POR FAVOR!',
+                                text: 'SE ESTÁ RECHAZANDO!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CAMBIADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                   location.reload();
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'HA OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+
+         function CambiarCotizado(idTiquete) {
+
+             var IdTiquete = idTiquete;
+            var CorreoUsuarioCola = "@CorreoUsuario"
+
+
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA PASAR A COTIZADO?',
+                text: "TOME EN CUENTA QUE DESPUES DE ESTE PROCESO TIENE UN MES PARA ACEPTAR O RECHAZAR LA COTIZACIÓN",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'COTIZADO',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiaACotizado", "Tiquetes")',
+                        type: "GET",
+                        data: { IdTiquete: IdTiquete, CorreoUsuario: CorreoUsuarioCola},
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE POR FAVOR!',
+                                text: 'SE ESTÁ CAMBIANDO EL ESTADO!',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CAMBIADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    location.reload();
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'HA OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+
+         function BuscarExcel() {
+             var Id = "1";
+
+               $.ajax({
+                                url: '@Url.Action("DescargarExcelColaAdministrativa", "Excel")',
+                                type: "POST",
+                                data: {
+                                    Id: Id
+                                },
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                        text: 'SE ESTAN BUSCANDO SUS DATOS!',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+                                    })
+                                },
+                               success: function (result) {
+                                   if (result.NombreDeEmpresa == "") {
+                                       swal({
+                                           title: 'DATOS NO ENCONTRADOS',
+                                           type: 'info',
+                                           showCancelButton: false,
+                                           allowEscapeKey: false
+                                       })
+                                   } else {
+                                       swal.close();
+                                       $("#dvjson").excelexportjs({
+                                           containerid: "dvjson",
+                                           datatype: 'json',
+                                           dataset: result,
+                                           columns: getColumns(result)
+                                       });
+
+                                   }
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'Oops...',
+                                        text: 'A ocurrido un error!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+
+            }
+
+    function CancelarTiquete(Id) {
+
+        var justificacion = $("#JustificacionCancelar").val();
+        var user = "@Usuario.IDUSER"
+        var miObjeto = Id;
+        if (justificacion == "") {
+
+            Swal.fire({
+                type: 'info',
+                title: 'REVISE!',
+                text: 'DEBE INDICAR UN MOTIVO'
+            })
+
+        } else if (justificacion != "") {
+            swal({
+                title: '¿ESTÁ SEGURO QUE DESEA CANCELAR ESTE TIQUETE?',
+                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4caf50',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ACEPTAR',
+                cancelButtonText: 'CANCELAR'
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: '@Url.Action("CambiarEstadoCancelado", "Tiquetes")',
+                        type: "POST",
+                        data: { idTiquete: Id, justificacionCancelar: justificacion, Usuario:user },
+                        beforeSend: function () {
+                            //mientras carga
+                            swal({
+                                title: 'ESPERE UN MOMENTO POR FAVOR!',
+                                text: 'SE ESTAN GUARDANDO LOS CAMBIOS...',
+                                onOpen: () => {
+                                    swal.showLoading();
+                                }
+
+                            })
+                        },
+                        success: function (result) {
+                            //esto va a ser cuando se ejecuto correctamente
+                            swal({
+                                title: 'SE HA CANCELADO',
+                                text: "CON ÉXITO",
+                                type: 'success',
+                                showCancelButton: false,
+                                allowEscapeKey: false
+                            }).then((result) => {
+                                if (result.value) {
+                                    var url = $("#RedirectTo").val();
+                                    location.href = url;
+                                }
+                            })
+
+                        },
+                        error: function (result) {
+                            //hay error
+                            Swal.fire({
+                                type: 'error',
+                                title: 'OOPS...',
+                                text: 'A OCURRIDO UN ERROR!'
+                            })
+                            console.log(result);
+                            return false;
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+
+    </script>
+
+
+}
+

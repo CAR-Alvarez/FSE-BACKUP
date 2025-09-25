@@ -1,0 +1,651 @@
+﻿@model IEnumerable<ProyectoMesaDeServicioV2.UI.Models.ModeloUsuario>
+<style>
+
+    .table-striped > tbody > tr:nth-child(odd) > td,
+    .table-striped > tbody > tr:nth-child(odd) > th {
+        background-color: gainsboro;
+    }
+
+    .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
+        background-color: lightcyan;
+    }
+
+    table.dataTable tbody tr.selected {
+        color: firebrick !important;
+    }
+</style>
+
+
+@{
+    ViewBag.Title = "VerTodosLosUsuarios";
+    String CorreoUsuario = Html.Encode(User.Identity.Name);
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+}
+
+
+@if (Request.IsAuthenticated)
+{
+    <br />
+    <br />
+    <h2>LISTA DE USUARIOS</h2>
+    @Html.AntiForgeryToken()
+
+
+    <ol class="breadcrumb">
+        <li style="cursor: pointer" role="presentation" class="active" id="btnModificar">MODIFICAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnActivar">ACTIVAR</li>
+        <li style="cursor: pointer" role="presentation" class="active" id="btnInactivar">INACTIVAR</li>
+    </ol>
+
+    <div class="table-responsive">
+        <table class="table table-light table-striped table-hover text-left " id="tablaACambiar">
+
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ID)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeEmpleado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cedula)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Apellidos)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CorreoElectronico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CentroDeCostos)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Rol)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+
+                    <td>
+
+                        <!-- Button modificar usuario modal -->
+                        <!-- Modal modificar usuario-->
+                        <div class="modal fade" id="item-@item.ID" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">MODIFICAR USUARIO</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form>
+                                            <div class="form-group">
+                                                <label>ID USUARIO</label>
+                                                <input type="text" class="form-control" id="@item.ID numEmpleado" value="@item.ID" readonly="readonly">
+                                                <label>CÉDULA</label>
+                                                <input type="text" class="form-control" id="@item.ID cedula" value="@item.Cedula">
+                                                <label>NOMBRE</label>
+                                                <input type="text" class="form-control" id="@item.ID nombre" value="@item.Nombre">
+                                                <label>APELLIDOS</label>
+                                                <input type="text" class="form-control" id="@item.ID apellidos" value="@item.Apellidos">
+                                                <label>CORREO</label>
+                                                <input type="text" class="form-control" id="@item.ID correo" value="@item.CorreoElectronico">
+                                                <label>CENTRO DE COSTOS</label>
+                                                <input type="text" class="form-control" id="@item.ID CentroDeCostos" value="@item.CentroDeCostos">
+                                                <label>TELÉFONO</label>
+                                                <input type="text" class="form-control" id="@item.ID telefono" value="@item.Telefono">
+                                                <label>ROL</label>
+                                                <input type="text" class="form-control" id="@item.ID rol" value="@item.Rol">
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success" onclick="ModificarUsuario(@item.ID)" id="@item.ID">GUARDAR</button>
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Button inactivar usuario modal -->
+                        <!-- Modal inactivar usuario -->
+                        <div class="modal fade" id="item2-@item.ID" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form>
+                                            <div class="form-group">
+                                                @*<label>ID USUARIO</label>*@
+                                                <h3 class="modal-title" id="exampleModalLabel">¿Desea inactivar el usuario?</h3>
+                                                <input type="hidden" class="form-control" id="@item.ID idUsuario" value="@item.ID" readonly="readonly">
+
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success" onclick="InactivarUsuario(@item.ID)" id="@item.ID">INACTIVAR</button>
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Button inactivar usuario modal -->
+                        <!-- Modal inactivar usuario -->
+                        <div class="modal fade" id="item3-@item.ID" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form>
+                                            <div class="form-group">
+                                                @*<label>ID USUARIO</label>*@
+                                                <h3 class="modal-title" id="exampleModalLabel">¿Desea activar el usuario?</h3>
+                                                <input type="hidden" class="form-control" id="@item.ID idUsuario" value="@item.ID" readonly="readonly">
+
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success" onclick="ActivarUsuario(@item.ID)" id="@item.ID">ACTIVAR</button>
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroDeEmpleado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cedula)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Apellidos)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CorreoElectronico)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CentroDeCostos)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Rol)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Estado)
+                    </td>
+                </tr>
+            }
+
+            <tfoot>
+                <tr>
+                    <th>1</th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ID)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NumeroDeEmpleado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Cedula)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Apellidos)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CorreoElectronico)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CentroDeCostos)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Rol)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+    <div id="dvjson"></div>
+
+
+}
+else
+{
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+    <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+
+    <script type="">
+        function MostrarModal(ids) {
+            //var id = ids.replace(/ /g, "");
+            var target = '#item-' + ids + '';
+            console.log(target);
+            $(target).modal('show');
+
+        }
+
+        function MostrarModal2(ids) {
+            //var id = ids.replace(/ /g, "");
+            var target = '#item2-' + ids + '';
+            console.log(target);
+            $(target).modal('show');
+
+        }
+
+        function MostrarModal3(ids) {
+            //var id = ids.replace(/ /g, "");
+            var target = '#item3-' + ids + '';
+            console.log(target);
+            $(target).modal('show');
+
+        }
+        $(document).ready(function () {
+            $('#tablaACambiar tfoot th').each(function () {
+                var title = $(this).text();
+
+                if (title == "1") { $(this).html('<label></label>'); } else {
+                    $(this).html('<input type="text" />');
+                }
+            });
+            var table = $('#tablaACambiar').DataTable({
+                "scrollY": 300,
+                "scrollX": true,
+                "language": {
+                    "sProcessing": "PROCESANDO...",
+                    "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
+                    "sZeroRecords": "NO SE ENCONTRARON RESULTADOS",
+                    "sEmptyTable": "NINGUN DATO DISPONIBLE EN LA TABLA",
+                    "sInfo": "MOSTRANDO REGISTROS DEL _START_ al _END_ DE UN TOTAL DE _TOTAL_ REGISTROS",
+                    "sInfoEmpty": "MOSTRANDO REGISTROS DEL 0 AL 0 DE UN TOTAL DE 0 REGISTROS",
+                    "sInfoFiltered": "(FILTRANDO UN TOTAL DE _MAX_ REGISTROS)",
+                    "sInfoPostFix": "",
+                    "sSearch": "BUSCAR:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "CARGANDO...",
+                    "oPaginate": {
+                        "sFirst": "PRIMERO",
+                        "sLast": "ULTIMO",
+                        "sNext": "SIGUIENTE",
+                        "sPrevious": "ANTERIOR"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "lengthMenu": [[10, 25, 50, 100, 500, 1000, -1], [10, 25, 50, 100, 500, 1000, "TODOS"]]
+            });
+            // Apply the search
+            table.columns().every(function () {
+                var that = this;
+
+                $('input', this.footer()).on('keyup change', function () {
+                    if (that.search() !== this.value) {
+                        that
+                            .search(this.value)
+                            .draw();
+                    }
+                });
+            });
+
+            $('#tablaACambiar tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                     $(this).removeClass('selected');
+
+                    var btnModificar = document.getElementById('btnModificar');
+                    var btnInactivar = document.getElementById('btnInactivar');
+                    var btnActivar = document.getElementById('btnActivar');
+
+                    btnModificar.innerHTML = "MODIFICAR";
+                    btnInactivar.innerHTML = "INACTIVAR";
+                    btnActivar.innerHTML = "ACTIVAR";
+
+
+                    btnModificar.classList.add("active");
+                    btnInactivar.classList.add("active");
+                    btnActivar.classList.add("active");
+
+
+
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var id = idLinea.replace(/ /g, "");
+                    var CorreoElectronico = '@User.Identity.Name';
+
+
+                    var btnModificar = document.getElementById('btnModificar');
+                    var btnInactivar = document.getElementById('btnInactivar');
+                    var btnActivar = document.getElementById('btnActivar');
+
+
+
+                    btnModificar.innerHTML = '<button onclick="MostrarModal(' + id + ')" class="btn btn-link">MODIFICAR</button>';
+                    btnInactivar.innerHTML = '<button onclick="MostrarModal2(' + id + ')" class="btn btn-link">INACTIVAR</button>';
+                    btnActivar.innerHTML = '<button onclick="MostrarModal3('+id+')" class="btn btn-link">ACTIVAR</button>';
+
+
+                    btnModificar.classList.remove("active");
+
+                }
+            });
+            $('.js-example-basic-single').select2();
+
+        });
+    </script>
+
+
+    <script type="text/javascript">
+                function ModificarUsuario(Id) {
+
+
+                    var id = Id + " numEmpleado";
+                    var idUsuario = document.getElementById(id).value;
+
+                    var idCedula = Id + " cedula";
+                    var cedula = document.getElementById(idCedula).value;
+
+                    var idnombre = Id + " nombre";
+                    var nombre = document.getElementById(idnombre).value;
+
+                    var idApellidos = Id + " apellidos";
+                    var apellidos = document.getElementById(idApellidos).value;
+
+                    var idCorreo = Id + " correo";
+                    var correo = document.getElementById(idCorreo).value;
+
+                    var idCentro = Id + " CentroDeCostos";
+                    var centro = document.getElementById(idCentro).value;
+
+                    var idTelefono = Id + " telefono";
+                    var telefono = document.getElementById(idTelefono).value;
+
+                    var idRol = Id + " rol";
+                    var rol = document.getElementById(idRol).value;
+
+
+                    var ElUsuarioModificado = new Object();
+                    ElUsuarioModificado.ID = idUsuario;
+                    ElUsuarioModificado.Cedula = cedula;
+                    ElUsuarioModificado.Nombre = nombre;
+                    ElUsuarioModificado.Apellidos= apellidos;
+                    ElUsuarioModificado.CorreoElectronico= correo;
+                    ElUsuarioModificado.CentroDeCostos= centro;
+                    ElUsuarioModificado.Telefono= telefono;
+                    ElUsuarioModificado.Rol= rol;
+
+
+                    var CorreoUsuario = "@CorreoUsuario"
+
+
+                    swal({
+                        title: '¿ESTAS SEGURO QUE DESEA MODIFICAR?',
+                        text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'GUARDAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("EditarUsuario", "Usuarios")',
+                                type: "POST",
+                                data: {usuario: Id, ElUsuario:ElUsuarioModificado},
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN GUARDANDO LOS CAMBIOS...',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA MODIFICADO',
+                                        text: "´CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href = '@Url.Action("VerTodosLosUsuarios", "Usuarios", new { CorreoElectronico = User.Identity.Name })';
+                                        }
+                                    })
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+    </script>
+
+    <script type="text/javascript">
+                function InactivarUsuario(Id) {
+
+
+                    var id = Id + " idUsuario";
+                    var idUsuario = document.getElementById(id).value;
+
+                    var idestado = 2;
+                    var estado = idestado;
+
+
+                    var ElUsuarioModificado = new Object();
+                    ElUsuarioModificado.ID = idUsuario;
+                    ElUsuarioModificado.Estado = estado;
+
+
+                    swal({
+                        title: '¿ESTAS SEGURO QUE DESEA INACTVAR EL USUARIO?',
+                    //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'INACTIVAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("ActivarInactivarUsuario", "Usuarios")',
+                                type: "POST",
+                                data: {usuario: Id, ElUsuario:ElUsuarioModificado},
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN GUARDANDO LOS CAMBIOS...',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA INACTIVADO',
+                                        text: "´CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href = '@Url.Action("VerTodosLosUsuarios", "Usuarios", new { CorreoElectronico = User.Identity.Name })';
+                                        }
+                                    })
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+    </script>
+
+    <script type="text/javascript">
+                function ActivarUsuario(Id) {
+
+
+                    var id = Id + " idUsuario";
+                    var idUsuario = document.getElementById(id).value;
+
+                    var idestado = 1;
+                    var estado = idestado;
+
+
+                    var ElUsuarioModificado = new Object();
+                    ElUsuarioModificado.ID = idUsuario;
+                    ElUsuarioModificado.Estado = estado;
+
+
+                    swal({
+                        title: '¿ESTAS SEGURO QUE DESEA ACTIVAR EL USUARIO?',
+                    //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#4caf50',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'ACTIVAR',
+                        cancelButtonText: 'CANCELAR'
+                    }).then((result) => {
+                        if (result.value) {
+                            $.ajax({
+                                url: '@Url.Action("ActivarInactivarUsuario", "Usuarios")',
+                                type: "POST",
+                                data: {usuario: Id, ElUsuario:ElUsuarioModificado},
+                                beforeSend: function () {
+                                    //mientras carga
+                                    swal({
+                                        title: 'ESPERE UN MOMENTO PORFAVOR!',
+                                        text: 'SE ESTAN GUARDANDO LOS CAMBIOS...',
+                                        onOpen: () => {
+                                            swal.showLoading();
+                                        }
+
+                                    })
+                                },
+                                success: function (result) {
+                                    //esto va a ser cuando se ejecuto correctamente
+                                    swal({
+                                        title: 'SE HA ACTIVADO',
+                                        text: "´CON ÉXITO",
+                                        type: 'success',
+                                        showCancelButton: false,
+                                        allowEscapeKey: false
+                                    }).then((result) => {
+                                        if (result.value) {
+                                            window.location.href = '@Url.Action("VerTodosLosUsuarios", "Usuarios", new { CorreoElectronico = User.Identity.Name })';
+                                        }
+                                    })
+
+                                },
+                                error: function (result) {
+                                    //hay error
+                                    Swal.fire({
+                                        type: 'error',
+                                        title: 'OOPS...',
+                                        text: 'A OCURRIDO UN ERROR!'
+                                    })
+                                    console.log(result);
+                                    return false;
+                                }
+                            });
+                        }
+                    });
+                }
+    </script>
+
+}
+
+
+

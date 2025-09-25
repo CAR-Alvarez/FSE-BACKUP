@@ -1,0 +1,252 @@
+﻿@*@model dynamic*@
+@model ProyectoMesaDeServicioV2.Models.AdjuntoObservacion
+<style>
+
+    img.style {
+        width: 200px;
+        height: 200px;
+    }
+
+    .btn-circle {
+        width: 50px;
+        height: 50px;
+        padding: 9px 0px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.42857;
+    }
+</style>
+@{
+    ViewBag.Title = "Upload some files!";
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    @Styles.Render("~/Content/jqupload-styles")
+    <noscript>
+        <link href="~/node_modules/blueimp-file-upload/css/jquery.fileupload-noscript.css" rel="stylesheet" type="text/css" />
+        <link href="~/node_modules/blueimp-file-upload/css/jquery.fileupload-ui-noscript.css" rel="stylesheet" type="text/css" />
+    </noscript>
+    String Tipo = ViewBag.TipoConsulta;
+}
+
+@if (ViewBag.showSuccessAlert == false)
+{
+    <script>
+        alert('No puede agregar más de 4 adjuntos');
+    </script>
+}
+
+@if (Request.IsAuthenticated)
+{
+
+    @section scripts {
+        @Scripts.Render("~/bundles/jqupload")
+        <script>
+        $(function () {
+            setupFileUpload(@ViewBag.ThumbSize);
+        });
+        </script>
+    }
+
+    if (Tipo == "Solicitud")
+    {
+        <h2>ADJUNTOS DE LA SOLICITUD: #@ViewBag.IdTiquete</h2>
+    }
+    else
+    {
+        <h2>ADJUNTOS DEL TIQUETE: #@ViewBag.IdTiquete</h2>
+    }
+
+    <h3 style="display:none">ID OBSERVACION: @ViewBag.IdObservacion</h3>
+
+    <div class="alert alert-info" role="alert">
+        NOTA: AGREGUE LOS ADJUNTOS RESPECTIVOS AL TIQUETE. PRIMERAMENTE BUSQUE EL ARCHIVO EN EL BOTON (<i class="glyphicon glyphicon-paperclip"></i>) Y SEGUIDAMENTE LO GUARDA EN SISTEMA SELECCIONANDO EL BOTÓN (<i class="glyphicon glyphicon-arrow-up"></i>).<br />
+        PARA VER LOS AJUNTOS DEL TIQUETE SELECCIONE (<i class="glyphicon glyphicon-eye-open"></i>).
+    </div>
+
+
+    @*<p>
+        <textarea class="form-control textArea center" style="width:700px" rows="5" id="NotaInterna" name="NotaInterna" required></textarea>
+        <br />
+        @* <button class="btn btn-success" id="AgregarNota">AGREGAR</button>*@
+    @*</p>*@
+
+
+    <!-- The file upload form used as target for the file upload widget -->
+    <form id="fileupload" method="POST" data-url="@Url.Action("Upload", "SolicitudesInternas", new { Id = ViewBag.IdTiquete, Usuario = User.Identity.Name,IdObservacion=ViewBag.IdObservacion})" enctype="multipart/form-data">
+        <!-- Redirect browsers with JavaScript disabled to the origin page -->
+        <noscript><input type="hidden" name="redirect" value="https://blueimp.github.io/jQuery-File-Upload/"></noscript>
+        <!-- The fileupload-buttonbar contains buttons to add/delete files and start/cancel the upload -->
+        <div class="row fileupload-buttonbar">
+            <div class="col-lg-2">
+                <!-- The fileinput-button span is used to style the file input field as button -->
+                @*<span class="btn btn-success fileinput-button">
+                        <i class="glyphicon glyphicon-plus"></i>
+                        <span>AGREGAR</span>
+                        <input type="file" name="files[]" multiple>
+                    </span>*@
+                <div class="row">
+                    @*<div class="col-md-4">
+                            <button type="button" title="GUARDAR OBSERVACIÓN" id="GuardaObservacion" class="btn btn-light accordion fileinput-button btn-circle">
+                                <i class="glyphicon glyphicon-comment"></i>
+
+                            </button>
+                        </div>*@
+                    <div class="col-md-4">
+                        <button type="button" title="AGREGAR ADJUNTO" class="btn btn-success fileinput-button btn-circle" hidden>
+                            <i class="glyphicon glyphicon-paperclip"></i>
+                            <input type="file" name="files[]" multiple>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <a class="btn btn-info fileinput-button btn-circle" href="@Url.Action("BuscarTecnicoObservaciones", "Tiquetes",new {id =  ViewBag.IdTiquete, TipoConsulta = "Solicitud"})" title="Ver Adjuntos del Técnico"><i class="glyphicon glyphicon-eye-open"></i></a>
+
+                    </div>
+                </div>
+
+                @*<div class="form-horizontal">
+                        <hr />
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Observacion, htmlAttributes: new { @class = "control-label col-md-2", required = true })<label style="color:red">*</label>
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(Model => Model.Observacion, new { htmlAttributes = new { @class = "form-control textArea center", @id = "Observacion", @name = "Observacion", @style = "width:700px", cols = 35, @rows = "5" } })
+                                @Html.ValidationMessageFor(model => model.Observacion, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>*@
+
+                <!--   <button type="submit" title="INICIAR CARGA" class="btn btn-primary start btn-circle">
+                    <i class="glyphicon glyphicon-arrow-up"></i>
+                </button>
+                <button type="reset" title="CANCELAR CARGA" class="btn btn-warning cancel btn-circle">
+                    <i class="glyphicon glyphicon-ban-circle"></i>
+                    @*<span>CANCELAR CARGA</span>*@
+                </button>
+                <button type="button" title="ELIMINAR" class="btn btn-danger delete btn-circle">
+                    <i class="glyphicon glyphicon-trash"></i>
+                    @*<span>ELIMINAR</span>*@
+                </button> -->
+                <!-- The global file processing state -->
+                @*<span class="fileupload-process"></span>*@
+            </div>
+            <!-- The global progress state -->
+            <div class="col-lg-5 fileupload-progress fade">
+                <!-- The global progress bar -->
+                <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-success" style="width:0;"></div>
+                </div>
+                <!-- The extended global progress state -->
+                <div class="progress-extended">&nbsp;</div>
+            </div>
+        </div>
+        <!-- The table listing the files available for upload/download -->
+        <table role="presentation" class="table table-striped"><tbody class="files"></tbody></table>
+    </form>
+    <br>
+
+    <!-- The blueimp Gallery widget -->
+    <div id="blueimp-gallery" class="blueimp-gallery blueimp-gallery-controls" data-filter=":even">
+        <div class="slides"></div>
+        <h3 class="title"></h3>
+        <a class="prev">‹</a>
+        <a class="next">›</a>
+        <a class="close">×</a>
+        <a class="play-pause"></a>
+        <ol class="indicator"></ol>
+    </div>
+    <!-- The template to display files available for upload -->
+    <script id="template-upload" type="text/x-tmpl">
+        {% for (var i=0, file; file=o.files[i]; i++) { %}
+        <tr class="template-upload fade">
+            <td>
+                <span class="preview"></span>
+            </td>
+            <td>
+                <p class="name">{%=file.name%}</p>
+                <strong class="error text-danger"></strong>
+            </td>
+            <td>
+                <p class="size">CARGANDO...</p>
+                <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar progress-bar-success" style="width:0%;"></div></div>
+            </td>
+            <td>
+                {% if (!i && !o.options.autoUpload) { %}
+                <div class="btn-group" role="group" aria-label="...">
+                    <button title="INICIAR CARGA" class="btn btn-primary start btn-circle" disabled>
+                        <i class="glyphicon glyphicon-arrow-up"></i>
+                        @*<span>INICIAR CARGA</span>*@
+                    </button>
+                    {% } %}
+                    {% if (!i) { %}
+                    <button title="CANCELAR" class="btn btn-warning cancel btn-circle">
+                        <i class="glyphicon glyphicon-ban-circle"></i>
+                        @*<span>CANCELAR</span>*@
+                    </button>
+                </div>
+                {% } %}
+            </td>
+        </tr>
+        {% } %}
+    </script>
+    <!-- The template to display files available for download -->
+<script id="template-download" type="text/x-tmpl">
+        {% for (var i=0, file; file=o.files[i]; i++) { %}
+        <tr class="template-download fade">
+            <td>
+                <span class="preview">
+                    {% if (file.thumbnailUrl) { %}
+                    <a href="{%=file.url%}" title="{%=file.name%}" download="{%=file.name%}" data-gallery><img src="{%=file.thumbnailUrl%}" style="width: 200px;"></a>
+                    {% } %}
+                </span>
+            </td>
+            <td>
+                <p class="name">
+                    {% if (file.url) { %}
+                    <a href="{%=file.url%}" title="{%=file.name%}" download="{%=file.name%}" {%=file.thumbnailUrl?'data-gallery':''%}>{%=file.name%}</a>
+                    {% } else { %}
+                    <span>{%=file.name%}</span>
+                    {% } %}
+                </p>
+                {% if (file.error) { %}
+                <div><span class="label label-danger">ERROR... Solo puede agregar 4 Adjuntos</span> {%=file.error%}</div>
+                {% } %}
+        {% if (!file.error) { %}
+                <div><span class="label label-success">Adjunto Agregado</span></div>
+                {% } %}
+            </td>
+            <td>
+                <span class="size">{%=o.formatFileSize(file.size)%}</span>
+            </td>
+            <td>
+                {% if (file.deleteUrl) { %}
+                <div class="btn-group" role="group" aria-label="...">
+                    <a class="btn btn-info info btn-circle" href="{%=file.url%}" title="DESCARGAR" download="{%=file.name%}">
+                        <i class="glyphicon glyphicon-download-alt"></i>
+                        @*<span>DESCARGAR</span>*@
+                    </a>
+                    <button title="ELIMINAR" class="btn btn-danger delete btn-circle" data-type="{%=file.deleteType%}" data-url="{%=file.deleteUrl%}" {% if (file.deleteWithCredentials) { %} data-xhr-fields='{"withCredentials":true}' {% } %}>
+                        <i class="glyphicon glyphicon-trash"></i>
+                        @*<span>ELIMINAR</span>*@
+                    </button>
+                </div>
+                {% } else { %}
+                <button class="btn btn-warning cancel btn-circle" title="CANCELAR">
+                    <i class="glyphicon glyphicon-ban-circle"></i>
+                    @*<span>CANCELAR</span>*@
+                </button>
+                {% } %}
+            </td>
+        </tr>
+        {% } %}
+</script>
+}
+else
+{
+
+    <br />
+    <br />
+    <h2>USUARIO NO AUTENTICADO</h2>
+    <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
+
+}
+

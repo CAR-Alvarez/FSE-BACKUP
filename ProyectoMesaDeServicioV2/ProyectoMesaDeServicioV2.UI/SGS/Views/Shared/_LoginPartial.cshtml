@@ -1,0 +1,87 @@
+﻿@{ 
+                String Usuario = User.Identity.Name;
+}
+
+
+@if (Request.IsAuthenticated)
+{
+    <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Hola @Html.Encode(User.Identity.Name)! <span class="caret"></span></a>
+            <ul class="dropdown-menu" role="menu">
+                @*<li>@Html.ActionLink("Tiquetes", "VerTodosLosTiquetes", "Tiquetes", new { CorreoElectronico = User.Identity.Name }, FormMethod.Post)</li>*@
+                <li><a class="dropdown-item" href="@Url.Action("CambioDeClave", "Usuarios")">Cambiar Clave</a></li>
+                @*   <li><a class="dropdown-item" href="@Url.Action("Registrar", "Usuarios",new  { CorreoElectronico = Usuario })">Registrar</a></li>*@
+            </ul>
+        </li>
+        <li><a class="nav-link" href="@Url.Action("LogOut", "Usuarios")"><i class="glyphicon glyphicon-log-out"></i> Cerrar Sesión</a></li>
+    </ul>
+
+}
+else
+{
+    <ul class="nav navbar-nav navbar-right">
+        <li><a class="nav-link" href="@Url.Action("LogIn", "Usuarios")"><i class="glyphicon glyphicon-log-in"></i> Iniciar Sesión</a></li>
+    </ul>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
+    <script type="text/javascript">
+
+        function LogOut() {
+          swal({
+              title: '¿ESTA SEGURO QUE DESEA CERRAR SESION?',
+              text: "",
+              type: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#4caf50',
+              confirmButtonText: 'CERRAR!',
+              cancelButtonText: 'CANCELAR'
+          }).then((result) => {
+              if (result.value) {
+                  $.ajax({
+                      url: '@Url.Action("LogOut", "Usuarios")',
+                type: "GET",
+                data: {id: id},
+                beforeSend: function () {
+                    //mientras carga
+                },
+                success: function (result) {
+                    //esto va a ser cuando se ejecuto correctamente
+                    swal({
+                        title: 'SU SESIÓN SE A CERRADO CON ÉXITO!',
+                        text: "TENGA UN BUEN DIA",
+                        type: 'success',
+                        showCancelButton: false,
+                        allowEscapeKey:false
+                    }).then((result) => {
+              if (result.value) {
+                    window.location.href = '@Url.Action("Index", "Home")';
+                            }
+                        })
+                },
+                error: function (result) {
+                    //hay error
+                    swal({
+                        type: 'Error',
+                        title: 'OOPS...',
+                        text: 'HA OCURRIDO UN ERROR!',
+
+                    });
+                    return false;
+                }
+            });
+
+
+                }
+            })
+        }
+
+    </script>
+
+}
+
+
