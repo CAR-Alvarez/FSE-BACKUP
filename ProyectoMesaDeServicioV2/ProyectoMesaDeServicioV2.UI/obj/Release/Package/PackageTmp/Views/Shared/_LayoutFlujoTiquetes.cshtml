@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@{
+    
+    var usuario = Session["Usuario"] as string;
+    if (string.IsNullOrWhiteSpace(usuario))
+    {
+        Response.Redirect(Url.Action("SesionCaducada", "Main"));
+        return;
+    }
+}
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -26,18 +35,18 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/scroller/2.0.2/css/scroller.bootstrap4.min.css" />
 
     @{
-        ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS(); UsuarioLogueado.IDUSER = User.Identity.Name;
-        String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
-        String UsuarioSeleccionado = "";
-        if (Session["Usuario"].ToString() == null || Session["Usuario"].ToString() == "")
+        var UsuarioLogueado = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
+        UsuarioLogueado.IDUSER = User.Identity.Name;
+        var Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+        var UsuarioSeleccionado = Session["Usuario"] as string;
+
+        if (string.IsNullOrWhiteSpace(UsuarioSeleccionado))
         {
-            UsuarioSeleccionado = UsuarioLogueado.IDUSER;
-        }
-        else
-        {
-            UsuarioSeleccionado = Session["Usuario"].ToString();
+            Response.Redirect(Url.Action("SesionCaducada", "Main"));
+            return;
         }
     }
+
 
 
 
@@ -77,9 +86,9 @@
                 <ul class="nav navbar-nav">
                     @if (Request.IsAuthenticated)
                     {
-                        <li></li>
-                        <li> <a class="nav-link" href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)">Mapa del Sitio</a></li>
-                        <li><a class="nav-link" href="@Url.Action("FlujoTiquetes", "FlujoAtencion", new {UsuarioLogueado = UsuarioLogueado.IDUSER,Usuario = UsuarioSeleccionado})">Resumen</a></li>
+                    <li></li>
+                    <li> <a class="nav-link" href="@Url.Action("MapaDelSitio", "Main", UsuarioLogueado)">Mapa del Sitio</a></li>
+                    <li><a class="nav-link" href="@Url.Action("FlujoTiquetes", "FlujoAtencion", new {UsuarioLogueado = UsuarioLogueado.IDUSER,Usuario = UsuarioSeleccionado})">Resumen</a></li>
 
                     }
                 </ul>
@@ -94,35 +103,35 @@
     <div class="body-content">
         @if (Request.IsAuthenticated)
         {
-            <div id="wrapper" class="d-flex">
+        <div id="wrapper" class="d-flex">
 
-                <!-- Sidebar -->
+            <!-- Sidebar -->
 
-                <div id="sidebar-wrapper">
-                    <ul class="sidebar-nav">
+            <div id="sidebar-wrapper">
+                <ul class="sidebar-nav">
 
-                        <li><a class="dropdown-item" href="@Url.Action("FlujoTiquetes", "FlujoAtencion", new {UsuarioLogueado = UsuarioLogueado.IDUSER,Usuario = UsuarioSeleccionado})">RESUMEN</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("FlujoTiquetes", "FlujoAtencion", new {UsuarioLogueado = UsuarioLogueado.IDUSER,Usuario = UsuarioSeleccionado})">RESUMEN</a></li>
 
-                        @if (ViewBag.Flujos == 0)
+                    @if (ViewBag.Flujos == 0)
                         {
                             if (Compania == "FSE")
                             {
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS <span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "2" })">EN PROCESO <span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>*@
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN <span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS <span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "12" })">PAUSADOS <span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>*@
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS <span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "2" })">EN PROCESO <span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>*@
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN <span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS <span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "12" })">PAUSADOS <span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>*@
                             }
                             else
                             {
 
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS</a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "2",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN PROCESO</a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN</a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS</a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "12",UsuarioLogueado = UsuarioLogueado.IDUSER })">PAUSADOS</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "2",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN PROCESO</a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS</a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "12",UsuarioLogueado = UsuarioLogueado.IDUSER })">PAUSADOS</a></li>
                             }
                         }
                         else
@@ -130,56 +139,56 @@
 
                             if (Compania == "FSE")
                             {
-                          
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS<span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "2" })">EN PROCESO <span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>*@
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN<span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS<span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "12" })">PAUSADOS<span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>*@
+
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS<span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "2" })">EN PROCESO <span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>*@
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN<span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS<span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "12" })">PAUSADOS<span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>*@
                             }
                             else
                             {
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS<span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "2",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN PROCESO<span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>
-                                @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN<span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS<span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
-                                <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "12",UsuarioLogueado = UsuarioLogueado.IDUSER })">PAUSADOS<span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "1,10",UsuarioLogueado = UsuarioLogueado.IDUSER })">ASIGNADOS<span id="spanNotificacion" class="bubble">@Session["Asignados"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "2",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN PROCESO<span id="spanNotificacion" class="bubble">@Session["Proceso"]</span></a></li>
+                    @*<li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion",  new { Usuario = UsuarioLogueado.IDUSER, EstadoSolicitud = "11"})">EN TRASLADO</a></li>*@
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "3",UsuarioLogueado = UsuarioLogueado.IDUSER })">EN ATENCIÓN<span id="spanNotificacion" class="bubble">@Session["Atencion"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "6",UsuarioLogueado = UsuarioLogueado.IDUSER })">TERMINADOS<span id="spanNotificacion" class="bubble">@Session["Terminados"]</span></a></li>
+                    <li><a class="dropdown-item" href="@Url.Action("VerTiquetesFlujo", "FlujoAtencion", new { Usuario = UsuarioSeleccionado, EstadoSolicitud = "12",UsuarioLogueado = UsuarioLogueado.IDUSER })">PAUSADOS<span id="spanNotificacion" class="bubble">@Session["Pausados"]</span></a></li>
                             }
 
                         }
 
-                    </ul>
-                </div>
-                <!-- /#sidebar-wrapper -->
-                <!-- Page Content -->
-                <div id="page-content-wrapper">
-
-                    @RenderBody()
-                </div>
-                <!-- /#page-content-wrapper -->
-                <hr />
-                <footer>
-                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
-                </footer>
+                </ul>
             </div>
+            <!-- /#sidebar-wrapper -->
+            <!-- Page Content -->
+            <div id="page-content-wrapper">
+
+                @RenderBody()
+            </div>
+            <!-- /#page-content-wrapper -->
+            <hr />
+            <footer>
+                <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+            </footer>
+        </div>
         }
         else
         {
-            <div class="container body-content">
-                @RenderBody()
-                <hr />
-                <footer>
-                    <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
-                </footer>
-            </div>
+        <div class="container body-content">
+            @RenderBody()
+            <hr />
+            <footer>
+                <p style="color:currentColor">&copy;  <a href="https://www.corporacionfont.com/" style="color:currentColor">Corporación Font</a> @DateTime.Now.Year - Todos los derechos reservados</p>
+            </footer>
+        </div>
 
         }
 
         @using (Html.BeginForm(null, null, FormMethod.Post, new { name = "form", id = "form" }))
         {
-            @Html.AntiForgeryToken()
+        @Html.AntiForgeryToken()
 
         }
 

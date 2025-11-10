@@ -156,6 +156,10 @@ else
             var table = $('#tablaACambiar').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "ordering": false,
+                "columnDefs": [
+                    { "targets": "_all", "orderable": false }
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",

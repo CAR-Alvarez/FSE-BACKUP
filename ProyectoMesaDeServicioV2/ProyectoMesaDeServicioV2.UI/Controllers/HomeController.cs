@@ -925,6 +925,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
 
             return View();
         }
+        [AllowAnonymous]
         public ActionResult NoAutenticado()
         {
             return View();

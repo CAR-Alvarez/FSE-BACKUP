@@ -2,107 +2,259 @@
 
 @{
     ViewBag.Title = "LogIn";
-    <link href="~/Content/fontawesome-all.min.css" rel="stylesheet" />
-    String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
+    Layout = null;
+    <link rel="icon" type="image/png" href="~/Imagenes/Iconos/Font/ICONO C FONT.png">
 }
-<style>
-    input:focus {
-        outline: none !important;
-        border-color: #719ECE;
-        box-shadow: 0 0 10px #719ECE;
-    }
-</style>
-<br />
-<br />
 
-<h3 class="text-center">Iniciar Sesión</h3>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+            font-family: Roboto, Helvetica, Arial, sans-serif;
+        }
 
+        .login-container {
+            display: flex;
+            flex-direction: row;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            width: 60rem;
+            height: 95%;
+            background-color: white;
+        }
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
+        .login-image {
+            padding: 30px;
+            width: 40%;
+            background-color: #1D4075;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    <div class="form-horizontal">
-        @* <h4>USUARIO</h4>*@
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        .login-form {
+            width: 60%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
 
-        <br />
-
-        <div class="text-center">
-            @if (Compania == "FSE")
-            {
-                <img src="~/Imagenes/Iconos/Font/Font Servicios Electromecánicos.png" style="width:25%" />
+            .login-form h3 {
+                margin-bottom: 15px;
             }
-            else
-            {
-                <img src="~/Imagenes/Iconos/Font/LOGO TECNOLOGIA.png" style="width:25%" />
-            }
-            </div>
 
-        <br />
-        <div class="row">
-            <div class="col-md-4">
-            </div>
-            <div class="col-md-4">
-                <div class="form-group">
-                    @* @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })*@
-                    <Label class="control-label col-md-2"><i class="fas fa-user"></i></Label>
-                    <div class="col-md-10">
-                        @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @type = "email", @style = "border-radius: 18px; width:250px", placeholder = "usuario@font-tecnologia.com"} })
+            .login-form p {
+                margin-right: 1.5rem;
+                margin-left: 1.5rem;
+                text-align: justify;
+            }
+
+        .form-horizontal {
+            width: 25rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            width: 100%;
+            height: 1.8rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.3rem;
+            border-color: lightgray;
+        }
+
+        .btn {
+            border-radius: 18px;
+            width: 250px;
+        }
+
+        .contenedor {
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-top: 0.3rem;
+        }
+
+        #campoClave {
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .boton-icono {
+            border: none;
+            background: none;
+            cursor: pointer;
+            position: absolute;
+            right: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-icono {
+            border: none;
+            background: none;
+            cursor: pointer;
+            position: absolute;
+            font-size: 13px;
+            margin-left: 0.3rem;
+            margin-bottom: 0.5rem;
+            color: darkgray;
+        }
+
+        .sello {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-right: 1rem;
+            padding-top: 3rem;
+            padding-bottom: 1rem;
+        }
+
+            .sello p {
+                margin: 0;
+                margin-right: 10px;
+            }
+
+        #recuerdame {
+            display: flex;
+            justify-content: flex-end;
+            color: #1D4075;
+        }
+
+        #div-inicio {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        #btn-inicio {
+            background-color: white;
+            border: 2px solid #1D4075;
+            border-radius: 1rem;
+            padding: 0.5rem;
+        }
+
+            #btn-inicio:hover {
+                background-color: #1D4075;
+                color: white;
+            }
+
+        .text-danger {
+            color: #a94442;
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                width: 85%;
+                height: 80%;
+                overflow: auto;
+            }
+
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                width: 100%;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-image">
+            <img src="~/Imagenes/Iconos/Login/img-inicio.png" style="width:85%" />
+        </div>
+        <div class="login-form">
+            <h3 class="text-center">SISTEMA DE GESTIÓN DE SERVICIOS FSE</h3>
+            <p>
+                Sistema de uso interno que permite la creación, seguimiento y visualización del estado de tiquetes,
+                permitiendo una gestión eficiente de solicitudes y tareas.
+            </p>
+            <img src="~/Imagenes/Iconos/Font/Font Servicios Electromecánicos.png" style="width:40%" />
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group">
+                        <span>Usuario</span>
+                        <div class="contenedor">
+                            <span class="input-icono"><i class="fa fa-user"></i></span>
+                            @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @type = "email", placeholder = "usuario@correo.com" } })
+                        </div>
                         @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
                     </div>
-                </div>
 
-                <div class="form-group">
-                    @*@Html.LabelFor(model => model.Clave, htmlAttributes: new { @class = "control-label col-md-2" })*@
-                    <Label class="control-label col-md-2"><i class="fas fa-key"></i></Label>
-                    <div class="col-md-10">
-                        @Html.EditorFor(model => model.Clave, new { htmlAttributes = new { @class = "form-control", @type = "password", @id = "campoClave", @style = "border-radius: 18px; width:250px", placeholder = "Clave" } })
+                    <div class="form-group">
+                        <span>Contraseña</span>
+                        <div class="contenedor">
+                            <span class="input-icono"><i class="fa fa-lock"></i></span>
+                            @Html.EditorFor(model => model.Clave, new { htmlAttributes = new { @class = "form-control", @type = "password", @id = "campoClave", placeholder = "Clave" } })
+                            <button class="boton-icono" type="button" onclick="mostrarOcultarContrasena()">
+                                <i id="icono" class="fas fa-eye"></i>
+                            </button>
+                        </div>
                         @Html.ValidationMessageFor(model => model.Clave, "", new { @class = "text-danger" })
-                        <br />
-                        @Html.EditorFor(model => model.Recuerdame)&nbsp Recuérdame
                     </div>
 
-                </div>
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <input type="submit" value="INGRESAR" class="btn btn-success" style="border-radius:18px; width:250px" />
+                    <div class="form-group" id="recuerdame">
+                        &nbsp Recuérdame @Html.EditorFor(model => model.Recuerdame)
+                    </div>
+
+                    <div class="form-group text-center" id="div-inicio">
+                        <input type="submit" value="INICIAR SESIÓN" class="btn btn-success" id="btn-inicio" />
                     </div>
                 </div>
+            }
+
+            <div class="sello">
+                <p>Sello de calidad</p>
+                <img src="~/Imagenes/Iconos/Font/BTIS Logo.png" style="width:8%" />
             </div>
         </div>
-
     </div>
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
 
-}
-
-
-@section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     <script type="text/javascript">
         jQuery.extend(jQuery.validator.messages, {
-    email: "Por favor ingresar un email válido",
-});
-    </script>
-    <script type="text/javascript">
-        function Mostrar() {
-
-            var x = document.getElementById("campoClave");
-            if (x.type === "password") {
-                x.type = "text";
+            email: "Por favor ingresar un email válido",
+        });
+        function mostrarOcultarContrasena() {
+            var campoClave = document.getElementById("campoClave");
+            var icono = document.getElementById("icono");
+            if (campoClave.type === "password") {
+                campoClave.type = "text";
+                icono.classList.replace("fa-eye", "fa-eye-slash");
             } else {
-                x.type = "password";
+                campoClave.type = "password";
+                icono.classList.replace("fa-eye-slash", "fa-eye");
             }
         }
-
     </script>
-}
+</body>
+</html>

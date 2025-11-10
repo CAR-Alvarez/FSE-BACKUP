@@ -1,17 +1,29 @@
 ﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
 
+<style>
+    .btn-circle {
+        width: 50px;
+        height: 50px;
+        padding: 9px 0px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.42857;
+        margin: 5px 0;
+    }
 
+</style>
 
 @{ ViewBag.Title = "EditarTiquete";
-<link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
-            <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
-                        <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/DateTimePicker/bootstrap-datetimepicker.css" rel="stylesheet" />
     ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
     Usuario.IDUSER = User.Identity.Name;
     int IdTiquete = ViewBag.id;
     String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
 
-    }
+}
 <style>
 
     .divScroll {
@@ -22,421 +34,425 @@
 <br />
 <br />
 <h2>Editar Tiquete</h2>
+<a id="btnVolver" class="btn btn-default btn-circle" href="#" title="Volver">
+    <i class="glyphicon glyphicon-arrow-left"></i>
+</a>
+<br />
 
 @using (Html.BeginForm())
 {
-@Html.AntiForgeryToken()
+    @Html.AntiForgeryToken()
 
 
-                <div class="form-horizontal">
-                    @if (Compania == "FSE")
-                    {
-                        <br />
-                        <h5>NUMERO DE TIQUETE:  @Html.DisplayFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @id = "Id" } })</h5>
-                        <hr />
-                        @Html.ValidationSummary(true, "", new { @class = "text-danger" }) @*Primera Fila*@
-                <div class="row">
-                    <div class="col-md-4">
-                        @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
-                        @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
-                        @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", @readonly = "readonly" } })
-                        @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
-                    </div>
-                    <div class="col-md-4">
-                        <br>
-                        <!-- Button trigger modal -->
-                        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#BuscarCliente">
-                            BUSCAR
-                        </button>
+    <div class="form-horizontal">
+        @if (Compania == "FSE")
+        {
+            <br />
+            <h5>NUMERO DE TIQUETE:  @Html.DisplayFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @id = "Id" } })</h5>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" }) @*Primera Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
+                    @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <br>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#BuscarCliente">
+                        BUSCAR
+                    </button>
 
-                        <!-- Modal -->
-                        <div class="modal fade" id="BuscarCliente" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
-                             data-backdrop="static" data-keyboard="false">
-                            <div class="modal-dialog modal-lg" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="exampleModalLabel">BUSCAR CLIENTE</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModalClientes">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
+                    <!-- Modal -->
+                    <div class="modal fade" id="BuscarCliente" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+                         data-backdrop="static" data-keyboard="false">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">BUSCAR CLIENTE</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="cerrarModalClientes">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
 
-                                    <div class="modal-body">
-                                        <div class="input-group">
-                                            <label>NOMBRE DEL CLIENTE / CÉDULA</label>
-                                            <br />
-                                            <input type="text" class="form-control" aria-label="..." id="patronABuscar">
-                                            <div class="input-group-btn">
-                                                <button type="button" class="btn btn-primary" id="BuscarClientePorPatron">BUSCAR</button>
-                                            </div>
-                                        </div>
-
+                                <div class="modal-body">
+                                    <div class="input-group">
+                                        <label>NOMBRE DEL CLIENTE / CÉDULA</label>
                                         <br />
-                                        <div class="table-responsive divScroll">
-                                            <table class="table text-left table-striped table-hover" id="TablaDeClientes">
-                                                <thead>
-                                                    <tr>
-                                                        <th>
-
-                                                        </th>
-                                                        <th>
-                                                            <label>CODIGO JDE</label>
-                                                        </th>
-                                                        <th>
-                                                            <label>NOMBRE</label>
-                                                        </th>
-                                                        <th>
-                                                            <label>CEDULA</label>
-                                                        </th>
-                                                        <th>
-                                                            <label>DIRECCION</label>
-                                                        </th>
-                                                        <th>
-                                                            <label>SLA</label>
-                                                        </th>
-                                                        <th>
-                                                            <label>CONTRATO</label>
-                                                        </th>
-
-                                                    </tr>
-                                                </thead>
-                                                <tbody></tbody>
-
-                                            </table>
+                                        <input type="text" class="form-control" aria-label="..." id="patronABuscar">
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="BuscarClientePorPatron">BUSCAR</button>
                                         </div>
                                     </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-success" onclick="RellenarCampos()" id="seccionCliente">SELECCIONAR</button>
-                                        <button type="button" class="btn btn-danger" data-dismiss="modal" id="cancelarModal">CANCELAR</button>
+
+                                    <br />
+                                    <div class="table-responsive divScroll">
+                                        <table class="table text-left table-striped table-hover" id="TablaDeClientes">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+
+                                                    </th>
+                                                    <th>
+                                                        <label>CODIGO JDE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>NOMBRE</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>CEDULA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>DIRECCION</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>SLA</label>
+                                                    </th>
+                                                    <th>
+                                                        <label>CONTRATO</label>
+                                                    </th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+
+                                        </table>
                                     </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-success" onclick="RellenarCampos()" id="seccionCliente">SELECCIONAR</button>
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal" id="cancelarModal">CANCELAR</button>
                                 </div>
                             </div>
                         </div>
-                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", @readonly = "readonly" } })
-                            @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
-                        </div>
-                        @*<div class="col-md-4">
-                @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
-                <label style="color:red">*</label>
-                @Html.DropDownListFor(model => model.NombreDeEmpresa, (SelectList)ViewBag.miListaDeClientesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "NombreDeLaEmpresa" })
-                @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
-            </div>*@
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+                </div>
+                @*<div class="col-md-4">
+                        @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
+                        <label style="color:red">*</label>
+                        @Html.DropDownListFor(model => model.NombreDeEmpresa, (SelectList)ViewBag.miListaDeClientesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "NombreDeLaEmpresa" })
+                        @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+                    </div>*@
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
 
-                        </div>
-                    </div>
+                </div>
+            </div>
 
-                    @*Segunda Fila*@
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", required = true, @id = "tituloDelTiquete" } })
-                            @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
-                        </div>
+            @*Segunda Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", required = true, @id = "tituloDelTiquete" } })
+                    @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Detalle" } })
-                            @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
-                        </div>
-
-
-                    </div> @*Tercer Fila*@
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
-                            @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.FechaLimite, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-
-                            @Html.TextBoxFor(model => model.FechaLimite, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date", @id = "FechaLimite" })
-                            @*<div class='input-group date' id='FechaLimite' >
-                    <input id="FechaDeLimiteDeServicio" type='text' class="form-control" />
-                    <span class="input-group-addon">
-                        <span class="glyphicon glyphicon-calendar"></span>
-                    </span>
-                </div>*@
-                            @Html.ValidationMessageFor(model => model.FechaLimite, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TipoDeServicio, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
-                            @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
-                        </div>
-                    </div>
-                    @*Tercer Fila*@
-
-                    <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Detalle" } })
+                    @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+                </div>
 
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
-                            @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
-                        </div>
+            </div> @*Tercer Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.FechaLimite, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
-                            @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.EditorFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control", @id = "Linea_Conectividad", @type = "number" } })
-                            @Html.ValidationMessageFor(model => model.Linea_Conectividad, "", new { @class = "text-danger" })
-                        </div>
+                    @Html.TextBoxFor(model => model.FechaLimite, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date", @id = "FechaLimite" })
+                    @*<div class='input-group date' id='FechaLimite' >
+                            <input id="FechaDeLimiteDeServicio" type='text' class="form-control" />
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-calendar"></span>
+                            </span>
+                        </div>*@
+                    @Html.ValidationMessageFor(model => model.FechaLimite, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TipoDeServicio, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
+                    @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            @*Tercer Fila*@
 
-                    </div>
-                    @*Cuarta Fila*@
-                    <div class="row">
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
-                            @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
-                            @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
-                            @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "Modelo" } })
-                            @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "Marca" } })
-                            @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.IdCondicionComercial, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.DropDownList("IdCondicionComercial", (SelectList)ViewBag.miListaDeCondicionComercialView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "CondicionComercial" })
-                            @Html.ValidationMessageFor(model => model.IdCondicionComercial, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-3">
-                            @Html.LabelFor(model => model.TipoMoneda, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.DropDownList("TipoMoneda", (SelectList)ViewBag.miListaDeTipoMonedaView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoMoneda" })
-                            @Html.ValidationMessageFor(model => model.TipoMoneda, "", new { @class = "text-danger" })
-                        </div>
-                        <div class="col-md-3">
-                            @Html.LabelFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente", @type = "email" } })
-                            @*  @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })*@
-                            <label id="Validacion4" style="color:red; display:none;">Campo Requerido</label>
-                            <label id="Validacion16" style="color:red; display:none;">Formato de correo incorrecto</label>
-                        </div>
-                        <div class="col-md-3">
-                            @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
-                            @Html.TextAreaFor(model => model.LugarDeAtencion, new { @class = "form-control", @id = "LugarDeAtencion" })
-                        </div>
-                    </div>
-                    <div class="row">
-
-                        <div class="col-md-4">
-
-                            @Html.LabelFor(model => model.MotivoEditar, new { htmlAttributes = new { @class = "form-control" } })
-                            <label style="color:red">*</label>
-                            <textarea class="form-control" rows="3" id="MotivoEditar" required></textarea>
-                            @Html.ValidationMessageFor(model => model.MotivoEditar, "", new { @class = "text-danger" })
-                        </div>
-
-                    </div>
-                    }
-                    else
-                    {
-                    <br />
-                    <h5>NUMERO DE TIQUETE:  @Html.DisplayFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @id = "Id" } })</h5>
-                    <hr />
-                    @Html.ValidationSummary(true, "", new { @class = "text-danger" }) @*Primera Fila*@
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
+            <div class="row">
 
 
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
+                    @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
+                </div>
 
-                            @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", required = true } })
-                            @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.EditorFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control", @id = "Linea_Conectividad", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.Linea_Conectividad, "", new { @class = "text-danger" })
+                </div>
 
-                    </div>
+            </div>
+            @*Cuarta Fila*@
+            <div class="row">
 
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", required = true } })
-                            @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                    @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
+                    @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "Modelo" } })
+                    @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "Marca" } })
+                    @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
+                </div>
 
-                    </div> @*Segunda Fila*@
-                    <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.IdCondicionComercial, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.DropDownList("IdCondicionComercial", (SelectList)ViewBag.miListaDeCondicionComercialView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "CondicionComercial" })
+                    @Html.ValidationMessageFor(model => model.IdCondicionComercial, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
-                            @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.TipoMoneda, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.DropDownList("TipoMoneda", (SelectList)ViewBag.miListaDeTipoMonedaView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoMoneda" })
+                    @Html.ValidationMessageFor(model => model.TipoMoneda, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "EmailDelCliente", @type = "email" } })
+                    @*  @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })*@
+                    <label id="Validacion4" style="color:red; display:none;">Campo Requerido</label>
+                    <label id="Validacion16" style="color:red; display:none;">Formato de correo incorrecto</label>
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.LugarDeAtencion, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.TextAreaFor(model => model.LugarDeAtencion, new { @class = "form-control", @id = "LugarDeAtencion" })
+                </div>
+            </div>
+            <div class="row">
 
-                        <div class="col-md-4">
+                <div class="col-md-4">
 
-                            @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", required = true, @id = "tituloDelTiquete" } })
-                            @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
-                        </div>
+                    @Html.LabelFor(model => model.MotivoEditar, new { htmlAttributes = new { @class = "form-control" } })
+                    <label style="color:red">*</label>
+                    <textarea class="form-control" rows="3" id="MotivoEditar" required></textarea>
+                    @Html.ValidationMessageFor(model => model.MotivoEditar, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Detalle" } })
-                            @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
-                        </div>
-
-
-                    </div> @*Tercer Fila*@
-                    <div class="row">
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
-                            @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TipoDeServicio, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.DropDownListFor(model => model.TipoDeServicio, (SelectList)ViewBag.miListaDeTipoDeServicioView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDeServicio" })
-                            @Html.ValidationMessageFor(model => model.TipoDeServicio, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TipoDePeticion, htmlAttributes: new { @class = "control-label" })
-                            <label style="color:red">*</label>
-                            @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
-                            @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
-
-                        </div>
-                    </div> @*Tercer Fila*@
-                    <div class="row">
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
-                            @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
-                            @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
-                        </div>
+            </div>
+        }
+        else
+        {
+            <br />
+            <h5>NUMERO DE TIQUETE:  @Html.DisplayFor(model => model.Id, new { htmlAttributes = new { @class = "form-control", @id = "Id" } })</h5>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" }) @*Primera Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.CorreoElectronicoUsuario, new { htmlAttributes = new { @class = "form-control", @Value = @User.Identity.Name, @style = "display: none;" } })
 
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
-                            @Html.EditorFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control", @id = "Linea_Conectividad", @type = "number" } })
-                            @Html.ValidationMessageFor(model => model.Linea_Conectividad, "", new { @class = "text-danger" })
-                        </div>
 
-                    </div> @*Tercer Fila*@
-                    <div class="row">
+                    @Html.LabelFor(model => model.NumeroDeContrato, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NumeroDeContrato, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeContrato", required = true } })
+                    @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
-                            @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+            </div>
 
-                        </div>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreDeEmpresa, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDeEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "NombreDeLaEmpresa", required = true } })
+                    @Html.ValidationMessageFor(model => model.NombreDeEmpresa, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
-                            @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NombreDelCliente, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NombreDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "NombreDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.NombreDelCliente, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
-                            @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
-                        </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.ApellidoDelCliente, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.ApellidoDelCliente, new { htmlAttributes = new { @class = "form-control", @id = "ApellidoDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.ApellidoDelCliente, "", new { @class = "text-danger" })
+                </div>
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "Modelo" } })
-                            @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
-                        </div>
+            </div> @*Segunda Fila*@
+            <div class="row">
 
-                        <div class="col-md-4">
-                            @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
-                            @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "Marca" } })
-                            @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
-                        </div>
-                    </div>
-                    }
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.TelefonoEmpresa, new { htmlAttributes = new { @class = "form-control", @id = "TelefonoDelCliente", required = true } })
+                    @Html.ValidationMessageFor(model => model.TelefonoEmpresa, "", new { @class = "text-danger" })
+                </div>
 
-                    <div class="form-group">
-                        <br />
-                        <div class="col-md-4">
-                            <a id="Editar" class="btn btn-success" href="#">GUARDAR</a>
-                        </div>
-                    </div>
-                </div>}
+                <div class="col-md-4">
+
+                    @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.Titulo, new { htmlAttributes = new { @class = "form-control", required = true, @id = "tituloDelTiquete" } })
+                    @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Detalle, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.Detalle, new { htmlAttributes = new { @class = "form-control", required = true, @id = "Detalle" } })
+                    @Html.ValidationMessageFor(model => model.Detalle, "", new { @class = "text-danger" })
+                </div>
+
+
+            </div> @*Tercer Fila*@
+            <div class="row">
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeCaso, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.EditorFor(model => model.NumeroDeCaso, new { htmlAttributes = new { @class = "form-control", required = true, @id = "NumeroDeCaso" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeCaso, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TipoDeServicio, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.DropDownListFor(model => model.TipoDeServicio, (SelectList)ViewBag.miListaDeTipoDeServicioView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDeServicio" })
+                    @Html.ValidationMessageFor(model => model.TipoDeServicio, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TipoDePeticion, htmlAttributes: new { @class = "control-label" })
+                    <label style="color:red">*</label>
+                    @Html.DropDownListFor(model => model.TipoDePeticion, (SelectList)ViewBag.miListaDeTipoDePeticionView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "TipoDePeticion" })
+                    @Html.ValidationMessageFor(model => model.TipoDePeticion, "", new { @class = "text-danger" })
+
+                </div>
+            </div> @*Tercer Fila*@
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Prioridad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.DropDownListFor(model => model.Prioridad, (SelectList)ViewBag.miListaDePrioridadesView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "PrioridadDelTiquete" })
+                    @Html.ValidationMessageFor(model => model.Prioridad, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.EditorFor(model => model.TiempoEstimado, new { htmlAttributes = new { @class = "form-control", @id = "tiempoEstimado", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.TiempoEstimado, "", new { @class = "text-danger" })
+                </div>
+
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control" } }) <label style="color:red">*</label><br />
+                    @Html.EditorFor(model => model.Linea_Conectividad, new { htmlAttributes = new { @class = "form-control", @id = "Linea_Conectividad", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.Linea_Conectividad, "", new { @class = "text-danger" })
+                </div>
+
+            </div> @*Tercer Fila*@
+            <div class="row">
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.SerieDeEquipo, new { htmlAttributes = new { @class = "form-control", @id = "SerieDeEquipo" } })
+                    @Html.ValidationMessageFor(model => model.SerieDeEquipo, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.NumeroDeActivo, new { htmlAttributes = new { @class = "form-control", @id = "NumeroDeActivo" } })
+                    @Html.ValidationMessageFor(model => model.NumeroDeActivo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.DescripcionEquipo, new { htmlAttributes = new { @class = "form-control", @id = "DescripcionEquipo" } })
+                    @Html.ValidationMessageFor(model => model.DescripcionEquipo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.Modelo, new { htmlAttributes = new { @class = "form-control", @id = "Modelo" } })
+                    @Html.ValidationMessageFor(model => model.Modelo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.Marca, new { htmlAttributes = new { @class = "form-control", @id = "Marca" } })
+                    @Html.ValidationMessageFor(model => model.Marca, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        }
+
+        <div class="form-group">
+            <br />
+            <div class="col-md-4">
+                <button id="Editar" type="button" class="btn btn-success">GUARDAR</button>
+            </div>
+        </div>
+    </div>}
 
 
 @section Scripts {
@@ -446,10 +462,23 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.12/dist/sweetalert2.all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
 
+
     <script type="text/javascript">
-        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se crgue aga esto
+
+        // Variable global para detectar si hay cambios sin guardar
+        let cambiosSinGuardar = false;
+
+        $(document).ready(function () {  // este linea lo que hac es decir, mientras la página se cargue haga esto
             //$('#FechaLimite').datetimepicker();
 
+            // === Control de advertencia por cambios sin guardar ===
+            $('input, select, textarea').on('change keyup paste', function () {
+                cambiosSinGuardar = true;
+            });
+
+            $('#Editar').on('click', function () {
+                cambiosSinGuardar = false;
+            });
 
 
             $('.js-example-basic-single').select2();
@@ -518,7 +547,7 @@
                             confirmButtonAriaLabel: 'OK!'
 
                         })
-                        
+
                     }
                 else {
                     document.getElementById('Validacion16').style.display = "none";
@@ -634,8 +663,75 @@
                     });
                 }
             });
+           
+            
+            // === Interceptar el botón de volver ===
+            $('#btnVolver').off('click').on('click', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                e.stopPropagation();
+                $('form').off('submit');
+
+                if (cambiosSinGuardar) {
+                    swal({
+                        title: 'Tiene cambios sin guardar',
+                        text: '¿Desea salir sin guardar los cambios?',
+                        type: 'warning',
+                        showCancelButton: true,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        confirmButtonText: 'Sí, salir',
+                        cancelButtonText: 'No, permanecer aquí',
+
+                        //Medidas ideales UX
+                        width: '480px',
+                        padding: '2.5em',
+                        heightAuto: false,
+
+                        //Tamaños equilibrados de fuente
+                        onOpen: (popup) => {
+                            popup.style.fontSize = '18px';
+                            popup.querySelector('.swal2-title').style.fontSize = '24px';
+                            popup.querySelector('.swal2-title').style.fontWeight = '600';
+                            popup.querySelector('.swal2-content').style.fontSize = '18px';
+                            popup.querySelector('.swal2-confirm').style.fontSize = '16px';
+                            popup.querySelector('.swal2-cancel').style.fontSize = '16px';
+                            popup.querySelector('.swal2-buttonswrapper').style.marginTop = '25px';
+                        }
+                    }).then((result) => {
+                        if (result.value) {
+                            cambiosSinGuardar = false; 
+                            swal.close();
+                            setTimeout(() => {
+                                history.go(-1);
+                            }, 150);
+                        }
+                    });
+                } else {
+                    history.go(-1);
+                }
+            });
+
+
+
+
+
+
+
+
+
+
+
 
         });
+
+        window.addEventListener('beforeunload', function (e) {
+            if (cambiosSinGuardar) {
+                e.preventDefault();
+                e.returnValue = ''; // requerido por navegadores modernos
+            }
+        });
+
           function RellenarCampos() {
 
                  $("input[type=checkbox]:checked").each(function(){
@@ -832,7 +928,7 @@
                                     console.log(result);
                                     return false;
                                 }
-                            });
+                });
         });
 
         function validateEmail(email) {

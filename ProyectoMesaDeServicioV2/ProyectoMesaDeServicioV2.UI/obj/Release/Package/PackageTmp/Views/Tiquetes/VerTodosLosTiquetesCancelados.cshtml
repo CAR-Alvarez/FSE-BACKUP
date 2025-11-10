@@ -538,6 +538,10 @@ else
             var table = $('#tablaACambiar').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": [1,0], "orderable": false } // desactiva solo la primera columna 
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
@@ -604,7 +608,7 @@ else
                 else {
                     table.$('tr.selected').removeClass('selected');
                     $(this).addClass('selected');
-                    var idLinea = $(this).find('td:nth-child(2)').html();
+                    var idLinea = $(this).find('td:nth-child(3)').html();
                     var id = idLinea.replace(/ /g, "");
 
 

@@ -1,5 +1,18 @@
 ﻿@model ProyectoMesaDeServicioV2.Models.Tiquete
 
+<style>
+    .btn-circle {
+        width: 50px;
+        height: 50px;
+        padding: 9px 0px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.42857;
+        margin: 5px 0;
+    }
+</style>
+
 @{
     ViewBag.Title = "CambiarCola";
     String NombreDeCola = ViewBag.NombreDeCola;
@@ -8,217 +21,109 @@
     ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
     Usuario.IDUSER = User.Identity.Name;
 }
+
 @if (Request.IsAuthenticated)
 {
     <br />
     <h2>CAMBIO DE COLA</h2>
 
     <div>
+        <a id="btnVolver" class="btn btn-default btn-circle" href="#" title="Volver">
+            <i class="glyphicon glyphicon-arrow-left"></i>
+        </a>
+
         <h4>TIQUETE</h4>
-        <h5>NUMERO:  @Html.DisplayFor(model => model.Id)</h5>
+        <h5>NUMERO: @Html.DisplayFor(model => model.Id)</h5>
         <hr />
+
         <label>COLA</label>&nbsp;&nbsp;&nbsp;
         @Html.DropDownListFor(model => model.IdCola, (SelectList)ViewBag.miListaDeDepartamentosView, "SELECCIONE", new { @class = "form-control js-example-basic-single", @id = "listaDeColas" })
         <button class="btn btn-success" onclick="CambiarCola(@Model.Id)">ACEPTAR</button>
-        <br />
-        <br />
+        <br /><br />
+
         <dl class="row" style="background-color: beige;">
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.NumeroDeCaso)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NumeroDeCaso)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NumeroDeCaso)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.NumeroDeCaso)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.NombreDeEmpresa)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NombreDeEmpresa)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NombreDeEmpresa)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.NombreDeEmpresa)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.NombreDelCliente)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NombreDelCliente)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NombreDelCliente)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.NombreDelCliente)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ApellidoDelCliente)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.ApellidoDelCliente)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.ApellidoDelCliente)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NumeroDeContrato)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NumeroDeContrato)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.ApellidoDelCliente)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CanalDeRecepcion)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CanalDeRecepcion)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.NumeroDeContrato)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CorreoElectronico)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CorreoElectronico)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.NumeroDeContrato)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TelefonoEmpresa)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.TelefonoEmpresa)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.CanalDeRecepcion)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ExtensionEmpresa)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.ExtensionEmpresa)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.CanalDeRecepcion)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LugarDeAtencion)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.LugarDeAtencion)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.CorreoElectronico)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Titulo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Titulo)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.CorreoElectronico)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TipoDePeticion)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.TipoDePeticion)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.TelefonoEmpresa)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Detalle)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Detalle)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.TelefonoEmpresa)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TipoDeServicio)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.TipoDeServicio)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.ExtensionEmpresa)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaRegistro)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaRegistro)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.ExtensionEmpresa)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaEstimada)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaEstimada)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.LugarDeAtencion)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FechaCierre)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaCierre)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.LugarDeAtencion)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TiempoEstimado)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.TiempoEstimado)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.Titulo)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DetalleCierre)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.DetalleCierre)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.Titulo)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NumeroDeActivo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NumeroDeActivo)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.TipoDePeticion)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SerieDeEquipo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.SerieDeEquipo)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.TipoDePeticion)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Marca)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Marca)</dd>
 
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.Detalle)
-            </dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Modelo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
 
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.Detalle)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.TipoDeServicio)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.TipoDeServicio)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.FechaRegistro)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.FechaRegistro)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.FechaEstimada)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.FechaEstimada)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.FechaCierre)
-            </dt>
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.FechaCierre)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.TiempoEstimado)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.TiempoEstimado)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.DetalleCierre)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.DetalleCierre)
-            </dd>
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.NumeroDeActivo)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.NumeroDeActivo)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.SerieDeEquipo)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.SerieDeEquipo)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.Marca)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.Marca)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.Modelo)
-            </dt>
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.Modelo)
-            </dd>
-
-            <dt class="col-sm-3">
-                @Html.DisplayNameFor(model => model.DescripcionEquipo)
-            </dt>
-
-            <dd class="col-sm-9">
-                @Html.DisplayFor(model => model.DescripcionEquipo)
-            </dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DescripcionEquipo)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.DescripcionEquipo)</dd>
         </dl>
     </div>
-
 }
 else
 {
-
     <br />
     <br />
     <h2>USUARIO NO AUTENTICADO</h2>
     <h3>VERIFIQUE SI TIENE PERMISOS PARA ACCEDER AL SISTEMA!</h3>
-
 }
+
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     <script src="~/Scripts/DataTable/jquery.dataTables.js"></script>
@@ -226,78 +131,129 @@ else
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
     <script src="~/Scripts/Exportar_Excel/excelexportjs.js"></script>
 
-    <script type="">
-        $(document).ready(function () {
-          
-            $('.js-example-basic-single').select2();
-        });
-    </script>
-
     <script type="text/javascript">
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
 
+            // === Control de advertencia por cambios sin guardar ===
+            let cambiosSinGuardar = false;
 
-                 function CambiarCola(idTiquete) {
+            $('#listaDeColas').on('change', function () {
+                cambiosSinGuardar = true;
+            });
 
-                     var IdTiquete = idTiquete;
-                     var IdCola = $("#listaDeColas").val();
-                    var CorreoUsuario = "@Html.Encode(User.Identity.Name)"
+            // === Función global para el beforeunload (definida separadamente para poder eliminarla) ===
+            function beforeUnloadHandler(e) {
+                if (cambiosSinGuardar) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            }
+            window.addEventListener('beforeunload', beforeUnloadHandler);
 
+            // === Interceptar el botón de volver ===
+            $('#btnVolver').off('click').on('click', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                e.stopPropagation();
 
+                if (cambiosSinGuardar) {
                     swal({
-                        title: '¿ESTÁ SEGURO QUE DESEA CAMBIAR COLA?',
-                        text: "TOME EN CUENTA QUE EL TIQUETE PUEDE TENER YA ASIGNACIONES",
+                        title: 'Tiene cambios sin guardar',
+                        text: '¿Desea salir sin guardar los cambios?',
                         type: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#4caf50',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'CAMBIAR',
-                        cancelButtonText: 'CANCELAR'
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        confirmButtonText: 'Sí, salir',
+                        cancelButtonText: 'No, permanecer aquí',
+                        width: '460px',
+                        padding: '2.2em',
+                        heightAuto: false,
+                        onOpen: (popup) => {
+                            popup.style.fontSize = '17px';
+                            popup.querySelector('.swal2-title').style.fontSize = '22px';
+                            popup.querySelector('.swal2-title').style.fontWeight = '600';
+                            popup.querySelector('.swal2-content').style.fontSize = '17px';
+                            popup.querySelector('.swal2-confirm').style.fontSize = '15px';
+                            popup.querySelector('.swal2-cancel').style.fontSize = '15px';
+                            popup.querySelector('.swal2-buttonswrapper').style.marginTop = '20px';
+                        }
                     }).then((result) => {
                         if (result.value) {
-                            $.ajax({
-                                url: '@Url.Action("CambiarColaPost", "Tiquetes")',
-                                type: "GET",
-                                data: { IdTiquete: IdTiquete, IdCola: IdCola, CorreoUsuario: CorreoUsuario},
-                                beforeSend: function () {
-                                    //mientras carga
-                                    swal({
-                                        title: 'ESPERE POR FAVOR!',
-                                        text: 'SE ESTÁ CAMBIANDO DE COLA!',
-                                        onOpen: () => {
-                                            swal.showLoading();
-                                        }
-
-                                    })
-                                },
-                                success: function (result) {
-                                    //esto va a ser cuando se ejecuto correctamente
-                                    swal({
-                                        title: 'SE HA CAMBIADO',
-                                        text: "CON ÉXITO",
-                                        type: 'success',
-                                        showCancelButton: false,
-                                        allowEscapeKey: false
-                                    }).then((result) => {
-                                        if (result.value) {
-                                            ////window.location.href = '@Url.Action("VerTodosLosTiquetes", "Tiquetes", Usuario )';
-                                            window.history.back();
-                                        }
-                                    })
-
-                                },
-                                error: function (result) {
-                                    //hay error
-                                    Swal.fire({
-                                        type: 'error',
-                                        title: 'OOPS...',
-                                        text: 'A OCURRIDO UN ERROR!'
-                                    })
-                                    console.log(result);
-                                    return false;
-                                }
-                            });
+                            cambiosSinGuardar = false;
+                            window.removeEventListener('beforeunload', beforeUnloadHandler);
+                            swal.close();
+                            setTimeout(() => {
+                                history.go(-1);
+                            }, 150);
                         }
                     });
+                } else {
+                    history.go(-1);
                 }
+            });
+
+            // === Función principal: Cambiar Cola ===
+            window.CambiarCola = function (idTiquete) {
+                var IdTiquete = idTiquete;
+                var IdCola = $("#listaDeColas").val();
+                var CorreoUsuario = "@Html.Encode(User.Identity.Name)";
+
+                swal({
+                    title: '¿ESTÁ SEGURO QUE DESEA CAMBIAR COLA?',
+                    text: "TOME EN CUENTA QUE EL TIQUETE PUEDE TENER YA ASIGNACIONES",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4caf50',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'CAMBIAR',
+                    cancelButtonText: 'CANCELAR'
+                }).then((result) => {
+                    if (result.value) {
+                        $.ajax({
+                            url: '@Url.Action("CambiarColaPost", "Tiquetes")',
+                            type: "GET",
+                            data: { IdTiquete: IdTiquete, IdCola: IdCola, CorreoUsuario: CorreoUsuario },
+                            beforeSend: function () {
+                                swal({
+                                    title: 'ESPERE POR FAVOR!',
+                                    text: 'SE ESTÁ CAMBIANDO DE COLA!',
+                                    onOpen: () => {
+                                        swal.showLoading();
+                                    }
+                                })
+                            },
+                            success: function (result) {
+                                cambiosSinGuardar = false; //  Desactiva el flag
+                                window.removeEventListener('beforeunload', beforeUnloadHandler); //  Elimina el evento global
+
+                                swal({
+                                    title: 'SE HA CAMBIADO',
+                                    text: "CON ÉXITO",
+                                    type: 'success',
+                                    showCancelButton: false,
+                                    allowEscapeKey: false
+                                }).then((result) => {
+                                    if (result.value) {
+                                        
+                                        location.reload();
+                                    }
+                                });
+                            },
+                            error: function (result) {
+                                Swal.fire({
+                                    type: 'error',
+                                    title: 'OOPS...',
+                                    text: 'A OCURRIDO UN ERROR!'
+                                })
+                                console.log(result);
+                                return false;
+                            }
+                        });
+                    }
+                });
+            };
+        });
     </script>
 }

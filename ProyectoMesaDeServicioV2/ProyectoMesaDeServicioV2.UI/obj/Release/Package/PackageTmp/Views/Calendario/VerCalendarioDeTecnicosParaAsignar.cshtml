@@ -78,21 +78,35 @@
         float: right;
         width: 900px;
     }
-</style>
 
+    .btn-circle {
+        width: 50px;
+        height: 50px;
+        padding: 9px 0px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.42857;
+        margin: 5px 0;
+    }
+</style>
 @{
     ViewBag.Title = "VerCalendarioDeTecnicos";
     int IdTecnico = ViewBag.IdTecnico;
     String CorreoElectronico = User.Identity.Name;
     ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario = new ProyectoMesaDeServicioV2.UI.Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS();
     Usuario.IDUSER = User.Identity.Name;
-
 }
 @if (Request.IsAuthenticated)
 {
     <h2 class="text-center">AGENDA DE @ViewBag.NombreTecnico</h2>
-    <br />
     <div id='wrap'>
+        <div class="row">
+            <div class="col-md-4">
+                <a class="btn btn-default btn-circle" href="javascript: history.go(-1)" title="Volver"><i class="glyphicon glyphicon-arrow-left"></i></a>
+            </div>
+        </div>
+        <br />
         <div class="row">
             <div class="col-md-4">
                 @Html.Label("ROL", htmlAttributes: new { @class = "control-label col-md" })

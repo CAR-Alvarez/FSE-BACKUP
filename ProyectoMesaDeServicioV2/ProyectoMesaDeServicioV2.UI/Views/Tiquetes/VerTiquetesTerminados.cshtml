@@ -654,6 +654,10 @@ else
             var table = $('#tablaACambiar').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": [0,1], "orderable": false } // desactiva solo la primera columna 
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",

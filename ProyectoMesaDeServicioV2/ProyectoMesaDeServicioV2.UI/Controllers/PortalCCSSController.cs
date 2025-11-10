@@ -8,6 +8,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
 {
     public class PortalCCSSController : Controller
     {
+        [AllowAnonymous]
         public ActionResult Index()
         {
 
@@ -69,11 +70,12 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
             return View();
         }
         // GET: PortalCCSS
+        [AllowAnonymous]
         public ActionResult PortalClientes()
         {
             return View();
         }
-
+        [AllowAnonymous]
         public ActionResult LogIn()
         {
             return View();

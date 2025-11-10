@@ -56,7 +56,6 @@
         {
             <li style="cursor: pointer" role="presentation" class="active" id="btnCambiarCola">CAMBIAR COLA</li>
         }
-        <li style="cursor: pointer" role="presentation" class="active" id="btnDiferir">DIFERIR</li>
         <li style="cursor: pointer" role="presentation" class="active" id="btnCancelar">CANCELAR</li>
         <li style="cursor: pointer" role="presentation" class="active" id="btnCerrar">CERRAR</li>
 
@@ -159,35 +158,6 @@
             </div>
         </div>
 
-        <!-- Modal diferir tiquete-->
-        <div class="modal fade" id="ModalDiferir" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">MOTIVO PARA DIFERIR EL TIQUETE</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="form-group">
-                                <input type="text" class="form-control" id="TiqueteDiferido" readonly="readonly">
-                                <label>MOTIVO:</label>
-                                <textarea type="text" class="form-control" id="JustificacionDiferir"></textarea>
-                                @Html.ValidationMessage("CampoValidation", "El campo es requerido.", new { @id = "CampoValidation", @class = "text-danger", @style = "display: none;" })
-
-                            </div>
-
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-success" onclick="DiferirTiquete()" id="EnviarDiferir">ACEPTAR</button>
-                        <button type="button" class="btn btn-danger" data-dismiss="modal">CANCELAR</button>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
     <br />
 
@@ -704,6 +674,10 @@ else
             var table = $('#tablaACambiar').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": [0,1], "orderable": false }
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
@@ -807,7 +781,6 @@ else
                     var btnEditar = document.getElementById('btnEditar');
                     var btnCambiarCola = document.getElementById('btnCambiarCola');
                     var btnCerrar = document.getElementById('btnCerrar');
-                    var btnDiferir = document.getElementById('btnDiferir');
                     var btnCancelar = document.getElementById('btnCancelar');
 
 
@@ -830,7 +803,6 @@ else
                      }
 
                          btnCerrar.innerHTML = "CERRAR";
-                         btnDiferir.innerHTML = "DIFERIR";
                          btnCancelar.innerHTML = "CANCELAR";
 
                          btnDetalles.classList.add("active");
@@ -843,7 +815,7 @@ else
                          btnEditar.classList.add("active");
                          btnCambiarCola.classList.add("active");
                          btnCerrar.classList.add("active");
-                         btnDiferir.classList.add("active");
+                       
                          btnCancelar.classList.add("active");
 
                      }
@@ -864,7 +836,6 @@ else
                     var btnEditar = document.getElementById('btnEditar');
                     var btnCambiarCola = document.getElementById('btnCambiarCola');
                     var btnCerrar = document.getElementById('btnCerrar');
-                    var btnDiferir = document.getElementById('btnDiferir');
                     var btnCancelar = document.getElementById('btnCancelar');
 
                     var correoElectronico = '@User.Identity.Name';
@@ -896,7 +867,6 @@ else
                         btnCambiarCola.innerHTML = "<a href='" + hrefCambiarCola + "'> CAMBIAR COLA </a>";
                     }
                     btnCerrar.innerHTML = '<button onclick="MostrarModal(' + id + ')" class="btn btn-link">CERRAR</button>';
-                    btnDiferir.innerHTML = '<button onclick="MostrarModalDiferir('+id+')" class="btn btn-link">DIFERIR</button>';
                     btnCancelar.innerHTML = '<button onclick="MostrarModalCancelar(' + id + ')" class="btn btn-link">CANCELAR</button>';
 
                     btnDetalles.classList.remove("active");
@@ -909,7 +879,6 @@ else
                     btnEditar.classList.remove("active");
                     btnCambiarCola.classList.remove("active");
                     btnCerrar.classList.remove("active");
-                    btnDiferir.classList.remove("active");
                     btnCancelar.classList.remove("active");
 
                 }
@@ -1020,14 +989,7 @@ else
         $(target).modal('show');
 
     }
-   function MostrarModalDiferir(ids) {
-            //var id = ids.replace(/ /g, "");
-            var target = '#ModalDiferir';
-            $('#TiqueteDiferido').val(ids);
-            console.log(target);
-            $(target).modal('show');
 
-        }
     function CerrarTiquete() {
 
         var idDetalle = $('#DetalleCierre').val();
@@ -1162,80 +1124,6 @@ else
                 }
             }
             }
-    function DiferirTiquete() {
-
-
-        var justificacion = $("#JustificacionDiferir").val();
-        var Id = $('#TiqueteDiferido').val();
-        if (justificacion == "") {
-
-            Swal.fire({
-                type: 'info',
-                title: 'REVISE!',
-                text: 'DEBE INDICAR UN MOTIVO'
-            })
-
-        } else if (justificacion != "") {
-
-
-            swal({
-                title: '¿ESTÁ SEGURO QUE DESEA DIFERIR ESTE TIQUETE?',
-                //    text: "UNA VEZ GUARDADO NO PODRÁ DESHACER LOS CAMBIOS",
-                type: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#4caf50',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'ACEPTAR',
-                cancelButtonText: 'CANCELAR'
-            }).then((result) => {
-                if (result.value) {
-                    $.ajax({
-                        url: '@Url.Action("CambiarEstadoDiferido", "Tiquetes")',
-                        type: "POST",
-                        data: { idTiquete: Id, justificacionDiferido: justificacion, IDUSER: '@Usuario.IDUSER' },
-                        beforeSend: function () {
-                            //mientras carga
-                            swal({
-                                title: 'ESPERE UN MOMENTO POR FAVOR!',
-                                text: 'SE ESTÁN GUARDANDO LOS CAMBIOS...',
-                                onOpen: () => {
-                                    swal.showLoading();
-                                }
-
-                            })
-                        },
-                        success: function (result) {
-                            //esto va a ser cuando se ejecuto correctamente
-                            swal({
-                                title: 'SE HA DIFERIDO',
-                                text: "CON ÉXITO",
-                                type: 'success',
-                                showCancelButton: false,
-                                allowEscapeKey: false
-                            }).then((result) => {
-                                if (result.value) {
-                                    var url = $("#RedirectTo").val();
-                                    location.href = url;
-                                }
-                            })
-
-                        },
-                        error: function (result) {
-                            //hay error
-                            Swal.fire({
-                                type: 'error',
-                                title: 'OOPS...',
-                                text: 'A OCURRIDO UN ERROR!'
-                            })
-                            console.log(result);
-                            return false;
-                        }
-                    });
-                }
-            });
-
-        }
-     }
     function CancelarTiquete() {
 
         var justificacion = $("#JustificacionCancelar").val();

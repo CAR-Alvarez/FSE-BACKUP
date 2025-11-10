@@ -9,6 +9,17 @@
     .table-hover tbody tr:hover td, .table-hover tbody tr:hover th {
         background-color: lightcyan;
     }
+
+    .btn-circle {
+        width: 50px;
+        height: 50px;
+        padding: 9px 0px;
+        border-radius: 24px;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.42857;
+        margin: 5px 0;
+    }
 </style>
 @{
     ViewBag.Title = "ObtenerHistorialDeTiquetes";
@@ -28,6 +39,7 @@
     <BR />
     <br />
     <h2>HISTORIAL TIQUETE # @NumeroTiquete</h2>
+    <a class="btn btn-default btn-circle" href="javascript: history.go(-1)" title="Volver"><i class="glyphicon glyphicon-arrow-left"></i></a>
     <div class="row">
         <div class="col-md-6">
             <p><h4>Cliente: </h4> @ViewBag.NombreDeEmpresa.ToString()</p>
@@ -45,8 +57,8 @@
             <p><h4>Cola / Tipo Servicio: </h4> @ViewBag.TipoDePeticion.ToString()</p>
         </div>
     </div>
-   
-      <div class="row">
+
+    <div class="row">
         <div class="col-md-6">
             <p><h4>Nombre: </h4> @ViewBag.Nombre.ToString()</p>
         </div>
@@ -54,7 +66,7 @@
             <p><h4>Teléfono: </h4> @ViewBag.Telefono.ToString()</p>
         </div>
     </div>
-     <div class="row">
+    <div class="row">
         <div class="col-md-6">
             <p><h4>Correo: </h4> @ViewBag.Correo.ToString()</p>
         </div>
@@ -62,7 +74,7 @@
             <p><h4>Lugar de Atención: </h4> @ViewBag.Lugar_Atencion.ToString()</p>
         </div>
     </div>
-      <div class="row">
+    <div class="row">
         <div class="col-md-6">
             <p><h4>Modelo: </h4> @ViewBag.Modelo.ToString()</p>
         </div>
@@ -171,24 +183,24 @@
 
                     @*<div class="table-responsive">
 
-                        <table class="table text-left table-striped table-hover" id="TablaDeObs">
-                            <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>
-                                        <label style="text-align:center">USUARIO</label>
-                                    </th>
-                                    <th>
-                                        <label style="text-align:center">OBSERVACIÓN</label>
-                                    </th>
-                                    <th>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbodyObservaciones"></tbody>
+                            <table class="table text-left table-striped table-hover" id="TablaDeObs">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>
+                                            <label style="text-align:center">USUARIO</label>
+                                        </th>
+                                        <th>
+                                            <label style="text-align:center">OBSERVACIÓN</label>
+                                        </th>
+                                        <th>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyObservaciones"></tbody>
 
-                        </table>
-                    </div>*@
+                            </table>
+                        </div>*@
                     <div id="dvjson"></div>
 
                 </div>
@@ -223,43 +235,43 @@
             </thead>
             @foreach (var item in Model)
             {
-        <tr>
+                <tr>
 
-            <td>
-                @Html.DisplayFor(modelItem => item.Accion)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NombreDeUsuario)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ValorAnterior)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ValorActual)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaModificada)
-            </td>
-            <td>
-                @if (item.ValorAnterior == "Registra una observación")
-                {
-        <a onclick="Eliminar_Observacion(@item.Valor)">
-            <button id=" btnEditar" class="btn btn-danger" data-toggle="tooltip" data-placement="top" title="Eliminar Observación"><i class="fa fa-trash-o"></i> </button>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Accion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreDeUsuario)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ValorAnterior)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ValorActual)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaModificada)
+                    </td>
+                    <td>
+                        @if (item.ValorAnterior == "Registra una observación")
+                        {
+                            <a onclick="Eliminar_Observacion(@item.Valor)">
+                                <button id=" btnEditar" class="btn btn-danger" data-toggle="tooltip" data-placement="top" title="Eliminar Observación"><i class="fa fa-trash-o"></i> </button>
 
-        </a>}
-            </td>
-            <td>
-                @if (item.ValorAnterior == "Registra una observación")
-                {
-                    if (item.Adjuntos == "NO")
-                    {@*<a><button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto" disabled><i class="fa fa-file-archive-o"></i> </button></a>*@ }
-                else
-                {
-        <a onclick="MostrarModalAdjuntos(@item.Valor)"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-file-archive-o"></i> </button></a>}
-}
-            </td>
+                            </a>}
+                    </td>
+                    <td>
+                        @if (item.ValorAnterior == "Registra una observación")
+                        {
+                            if (item.Adjuntos == "NO")
+                            {@*<a><button id=" btnEditar" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto" disabled><i class="fa fa-file-archive-o"></i> </button></a>*@ }
+                        else
+                        {
+                            <a onclick="MostrarModalAdjuntos(@item.Valor)"><button id=" btnEditar" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Descargar Adjunto"><i class="fa fa-file-archive-o"></i> </button></a>}
+                    }
+                    </td>
 
-        </tr>
+                </tr>
             }
 
         </table>
@@ -512,7 +524,7 @@ else
                                          else {
                                              window.location.reload();
                                          }
-                                         
+
                                        })
                                         if (result.Detalle === 'error') {
 

@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\Publicados\SFS FSE</_PublishTargetUrl>
-    <History>True|2025-09-16T21:27:40.6421749Z||;True|2025-09-11T09:34:47.4041128-06:00||;True|2025-09-10T15:19:09.9553605-06:00||;True|2025-09-10T14:50:05.1327615-06:00||;False|2025-09-09T14:06:02.8119044-06:00||;</History>
+    <History>True|2025-11-04T18:50:28.0958176Z||;True|2025-11-04T12:22:20.2196419-06:00||;True|2025-10-21T10:47:41.6807956-06:00||;True|2025-10-21T10:16:13.7194235-06:00||;True|2025-10-02T11:20:11.8496348-06:00||;True|2025-09-30T14:06:08.1652788-06:00||;True|2025-09-25T02:33:42.1483893-06:00||;True|2025-09-16T15:27:40.6421749-06:00||;True|2025-09-11T09:34:47.4041128-06:00||;True|2025-09-10T15:19:09.9553605-06:00||;True|2025-09-10T14:50:05.1327615-06:00||;False|2025-09-09T14:06:02.8119044-06:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -5219,34 +5219,34 @@
       <publishTime>11/13/2012 06:19:34</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.AccesoADatos.dll">
-      <publishTime>09/16/2025 12:12:24</publishTime>
+      <publishTime>11/04/2025 12:48:12</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.AccesoADatos.dll.config">
       <publishTime>09/02/2025 07:31:55</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.AccesoADatos.pdb">
-      <publishTime>09/16/2025 12:12:24</publishTime>
+      <publishTime>11/04/2025 12:48:12</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.LogicaDeNegocios.dll">
-      <publishTime>09/16/2025 15:27:18</publishTime>
+      <publishTime>11/04/2025 12:50:06</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.LogicaDeNegocios.dll.config">
       <publishTime>09/02/2025 07:28:47</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.LogicaDeNegocios.pdb">
-      <publishTime>09/16/2025 15:27:18</publishTime>
+      <publishTime>11/04/2025 12:50:06</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.Models.dll">
-      <publishTime>09/11/2025 09:05:23</publishTime>
+      <publishTime>10/02/2025 10:21:07</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.Models.pdb">
-      <publishTime>09/11/2025 09:05:23</publishTime>
+      <publishTime>10/02/2025 10:21:07</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.UI.dll">
-      <publishTime>09/16/2025 15:41:31</publishTime>
+      <publishTime>11/04/2025 12:50:07</publishTime>
     </File>
     <File Include="bin/ProyectoMesaDeServicioV2.UI.pdb">
-      <publishTime>09/16/2025 15:41:31</publishTime>
+      <publishTime>11/04/2025 12:50:07</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
       <publishTime>08/07/2018 23:38:48</publishTime>
@@ -5864,7 +5864,7 @@
       <publishTime>08/23/2025 22:05:35</publishTime>
     </File>
     <File Include="Content/Site.css">
-      <publishTime>08/23/2025 22:05:35</publishTime>
+      <publishTime>11/03/2025 21:08:42</publishTime>
     </File>
     <File Include="Content/solid.css">
       <publishTime>08/23/2025 22:47:53</publishTime>
@@ -6156,6 +6156,9 @@
     </File>
     <File Include="Imagenes/Iconos/Login.png">
       <publishTime>08/23/2025 22:05:35</publishTime>
+    </File>
+    <File Include="Imagenes/Iconos/Login/img-inicio.png">
+      <publishTime>11/02/2025 03:29:47</publishTime>
     </File>
     <File Include="Imagenes/Iconos/lupa %281%29.png">
       <publishTime>08/23/2025 22:05:35</publishTime>
@@ -7127,7 +7130,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/AdjuntoObservacion/AdjuntoObservacion.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 00:08:54</publishTime>
     </File>
     <File Include="Views/AdjuntoObservacion/AdjuntoObservacionClientes.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7136,7 +7139,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/AdjuntoObservacion/BuscarTecnicoObservaciones.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 00:05:43</publishTime>
     </File>
     <File Include="Views/AdjuntosClientes/AdjuntosClientes.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7166,19 +7169,19 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Calendario/VerCalendarioDeTecnicosParaAsignar.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 12:31:55</publishTime>
     </File>
     <File Include="Views/Calendario/VerCalendarioDeTecnicosParaReAsignar.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 12:16:25</publishTime>
     </File>
     <File Include="Views/Calendario/VerCalendarioDeTecnicosParaReAsignarFlujo.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Calendario/VerTodosLosTecnicosParaAsignar.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 12:01:55</publishTime>
     </File>
     <File Include="Views/Calendario/VerTodosLosTecnicosParaReAsignar.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 12:12:34</publishTime>
     </File>
     <File Include="Views/Calendario/VerTodosLosTecnicosParaReAsignarFlujo.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7298,7 +7301,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Historial/ObtenerHistorialDeTiquetes.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 21:10:30</publishTime>
     </File>
     <File Include="Views/Home/1187726.png">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7334,10 +7337,13 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Main/MapaDelSitio.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/02/2025 02:17:22</publishTime>
     </File>
     <File Include="Views/Main/NoAutenticado.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
+    </File>
+    <File Include="Views/Main/SesionCaducada.cshtml">
+      <publishTime>10/21/2025 10:43:54</publishTime>
     </File>
     <File Include="Views/Mantenimientos/Mantenimientos.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7499,7 +7505,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Shared/_LayoutFlujoTiquetes.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>10/20/2025 22:33:25</publishTime>
     </File>
     <File Include="Views/Shared/_LayoutGerencial.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7562,7 +7568,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/SolicitudesClientes/VerTodosLosTiquetes.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>09/30/2025 08:07:23</publishTime>
     </File>
     <File Include="Views/SolicitudesClientes/_HistoricoVistaInventarios.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7628,7 +7634,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/AdjuntoObservacionSolicitud.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 23:55:53</publishTime>
     </File>
     <File Include="Views/Tiquetes/AgregarNotificacionDelTiquete.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7649,19 +7655,19 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/BuscarTecnicoObservaciones.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/04/2025 00:02:13</publishTime>
     </File>
     <File Include="Views/Tiquetes/CambiarCola.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 23:39:57</publishTime>
     </File>
     <File Include="Views/Tiquetes/DesAsignarTecnicos.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/Detalles.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 21:02:29</publishTime>
     </File>
     <File Include="Views/Tiquetes/EditarTiquete.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 23:28:14</publishTime>
     </File>
     <File Include="Views/Tiquetes/MantenimientosPreventivos.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7679,7 +7685,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerAsignacionesDeTecnicos.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/03/2025 21:08:52</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerAsignacionesDeTecnicosCerrados.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7706,7 +7712,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTiquetesCerrados.cshtml">
-      <publishTime>09/16/2025 12:04:41</publishTime>
+      <publishTime>10/02/2025 11:18:10</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTiquetesCerradosJefeTecnico.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7715,19 +7721,19 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTiquetesTerminados.cshtml">
-      <publishTime>09/16/2025 12:11:29</publishTime>
+      <publishTime>11/03/2025 23:48:08</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetes.cshtml">
-      <publishTime>09/16/2025 11:50:54</publishTime>
+      <publishTime>10/02/2025 11:10:16</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesCancelados.cshtml">
-      <publishTime>09/16/2025 12:05:29</publishTime>
+      <publishTime>11/03/2025 23:53:27</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesDiferidos.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesEnAtencion.cshtml">
-      <publishTime>09/16/2025 15:39:17</publishTime>
+      <publishTime>10/02/2025 11:11:55</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesEnAtencionJefeTecnico.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7739,7 +7745,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesNuevos.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>09/30/2025 08:22:08</publishTime>
     </File>
     <File Include="Views/Tiquetes/VerTodosLosTiquetesTerminadosJefeTecnico.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7766,7 +7772,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Views/Usuarios/LogIn.cshtml">
-      <publishTime>08/23/2025 22:05:36</publishTime>
+      <publishTime>11/02/2025 03:41:32</publishTime>
     </File>
     <File Include="Views/Usuarios/LogInClientes.cshtml">
       <publishTime>08/23/2025 22:05:36</publishTime>
@@ -7790,7 +7796,7 @@
       <publishTime>08/23/2025 22:05:36</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>09/16/2025 15:27:25</publishTime>
+      <publishTime>10/23/2025 14:12:56</publishTime>
     </File>
     <File Include="webfonts/fa-brands-400.eot">
       <publishTime>08/23/2025 22:47:54</publishTime>

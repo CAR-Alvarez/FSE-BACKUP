@@ -292,6 +292,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
             }
         }
         /////////////////////////////////////
+        [AllowAnonymous]
         public ActionResult LogIn()
         {
             String Compania = System.Configuration.ConfigurationManager.AppSettings["COMPANIA"];
@@ -299,6 +300,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
 
             return View();
         }
+        [AllowAnonymous]
         [HttpPost]
         public ActionResult LogIn(Models.LogInUsuario ElUsuario)
         {
@@ -316,6 +318,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                     if (ElUsuarioLogeado.Rol == 13 || ElUsuarioLogeado.Rol == 8)
                     {
                         FormsAuthentication.SetAuthCookie(ElUsuario.CorreoElectronico, ElUsuario.Recuerdame);
+                        Session["Usuario"] = ElUsuario.CorreoElectronico;
                         Usuario.IDUSER = ElUsuario.CorreoElectronico;
                         Session["ROL"] = ElUsuarioLogeado.Rol;
                         return RedirectToAction("Index", "SolicitudesClientes", Usuario);
@@ -327,6 +330,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                     {
                         FormsAuthentication.SetAuthCookie(ElUsuario.CorreoElectronico, ElUsuario.Recuerdame);
                         Usuario.IDUSER = ElUsuario.CorreoElectronico;
+                        Session["Usuario"] = ElUsuario.CorreoElectronico;
                         Session["ROL"] = ElUsuarioLogeado.Rol;
                         return RedirectToAction("MapaDelSitio", "Main", Usuario);
 
@@ -338,6 +342,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                         {
                             FormsAuthentication.SetAuthCookie(ElUsuario.CorreoElectronico, ElUsuario.Recuerdame);
                             Usuario.IDUSER = ElUsuario.CorreoElectronico;
+                            Session["Usuario"] = ElUsuario.CorreoElectronico;
                             Session["ROL"] = ElUsuarioLogeado.Rol;
                             return RedirectToAction("Index", "PortalWeb", Usuario);
                         }
@@ -355,6 +360,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                 return View();
             }
         }
+        [AllowAnonymous]
         public ActionResult LogOut()
         {
             try
@@ -457,10 +463,12 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
             }
         }
         //+++++++++++++++++++++
+        [AllowAnonymous]
         public ActionResult LogInClientes()
         {
             return View();
         }
+        [AllowAnonymous]
         [HttpPost]
         public ActionResult LogInClientes(Models.LogInUsuario ElUsuario)
         {
@@ -478,6 +486,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                         Usuario.IDUSER = ElUsuario.CorreoElectronico;
                         if (ElUsuarioLogeado.Rol == 13 || ElUsuarioLogeado.Rol == 8)
                         {
+                            Session["Usuario"] = ElUsuario.CorreoElectronico;
                             Session["ROL"] = ElUsuarioLogeado.Rol;
                         }
                         //else if (UsuarioRolCliente == 14)

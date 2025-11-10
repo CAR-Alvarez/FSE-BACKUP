@@ -616,6 +616,10 @@ else
             var table = $('#tablaACambiaCerrador').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": 0, "orderable": false } // desactiva solo la primera columna 
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",
@@ -778,6 +782,10 @@ else
             var table = $('#tablaACambiaCerrador').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": 0, "orderable": false } // desactiva solo la primera columna 
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",

@@ -11,6 +11,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
     public class MainController : Controller
     {
         // GET: Main
+        [AllowAnonymous]
         public ActionResult Index(Models.XJAUSIAOSIAJSNDJASAJQ7898ASHAJS Usuario)
         {
 
@@ -56,13 +57,24 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
             }
             return View();
         }
+        [AllowAnonymous]
         public ActionResult NoAutenticado()
         {
             return View();
         }
+        [AllowAnonymous]
         public ActionResult Error()
         {
             return View();
+        }
+        
+        [AllowAnonymous]
+        public ActionResult SesionCaducada()
+        {
+            Session.Clear();
+            Session.Abandon();
+            FormsAuthentication.SignOut();
+            return View("SesionCaducada");
         }
 
     }

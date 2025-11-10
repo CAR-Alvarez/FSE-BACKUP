@@ -529,13 +529,14 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
         }
 
         //////////////////////////////////Opciones de Sesion
-
+        [AllowAnonymous]
         public ActionResult RegistrarClienteExterno()
         {
 
 
             return View();
         }
+        [AllowAnonymous]
         [HttpPost]
         public ActionResult RegistrarClienteExterno(ProyectoMesaDeServicioV2.Models.UsuariosExternos ElNuevoUsuario)
         {
@@ -557,11 +558,12 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                 return View();
             }
         }
+        [AllowAnonymous]
         public ActionResult LogIn()
         {
             return View();
         }
-
+        [AllowAnonymous]
         [HttpPost]
         public ActionResult LogIn(Models.LogInUsuario ElUsuario)
         {
@@ -589,7 +591,7 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
                 return View();
             }
         }
-
+        [AllowAnonymous]
         public ActionResult LogOut()
         {
             try
@@ -606,6 +608,8 @@ namespace ProyectoMesaDeServicioV2.UI.Controllers
         }
 
         ////////////////////////////////Contactenos
+
+        [AllowAnonymous]
         public String Contactenos(ProyectoMesaDeServicioV2.Models.Contactenos Contactenos)
         {
    

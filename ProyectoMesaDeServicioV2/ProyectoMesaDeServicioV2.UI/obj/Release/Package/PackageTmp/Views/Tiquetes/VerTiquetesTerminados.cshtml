@@ -154,7 +154,7 @@
                         <th>
                             @Html.DisplayNameFor(model => model.TiempoTranscurrido)
                         </th>
-                        <th>S
+                        <th>
                             @Html.DisplayNameFor(model => model.Cumplimiento_SLA)
                         </th>
                         <th>
@@ -163,7 +163,7 @@
                         <th>
                             @Html.DisplayNameFor(model => model.Apellido_Contacto)
                         </th>
-                       
+                        
                     </tr>
                 </thead>
                 <tbody>
@@ -243,7 +243,6 @@
                             @Html.DisplayFor(modelItem => item.Cola)
                         </td>
 
-
                         <td>
                             @Html.DisplayFor(modelItem => item.TecnicoLider)
                         </td>
@@ -308,7 +307,6 @@
                         <td>
                             @Html.DisplayFor(modelItem => item.Apellido_Contacto)
                         </td>
-                       
                     </tr>
                     }
                 </tbody>
@@ -389,7 +387,6 @@
                         <th>
                             @Html.DisplayNameFor(model => model.Apellido_Contacto)
                         </th>
-                      
 
                     </tr>
                 </tfoot>
@@ -657,6 +654,10 @@ else
             var table = $('#tablaACambiar').DataTable({
                 "scrollY": 300,
                 "scrollX": true,
+                "order": [],
+                "columnDefs": [
+                    { "targets": [0,1], "orderable": false } // desactiva solo la primera columna 
+                ],
                 "language": {
                     "sProcessing": "PROCESANDO...",
                     "sLengthMenu": "MOSTRAR _MENU_ REGISTROS",

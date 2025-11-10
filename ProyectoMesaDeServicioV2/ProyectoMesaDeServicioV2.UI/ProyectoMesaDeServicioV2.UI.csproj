@@ -346,6 +346,7 @@
     <Compile Include="Hubs\NotificaciondosHub.cs" />
     <Compile Include="Hubs\NotificacionHub.cs" />
     <Compile Include="Hubs\SolicitudHub.cs" />
+    <Compile Include="Infrastructure\SessionTimeoutAuthorize.cs" />
     <Compile Include="Models\CustomAuthorizeAttribute.cs" />
     <Compile Include="Models\ModelosDeAPI.cs" />
     <Compile Include="Models\ModelosDeVistas.cs" />
@@ -2141,6 +2142,7 @@
     <Content Include="Imagenes\Iconos\icono-soporte.png" />
     <Content Include="Imagenes\Iconos\informeDelTecnico.png" />
     <Content Include="Imagenes\Iconos\Login.png" />
+    <Content Include="Imagenes\Iconos\Login\img-inicio.png" />
     <Content Include="Imagenes\Iconos\lupa %281%29.png" />
     <Content Include="Imagenes\Iconos\lupa.png" />
     <Content Include="Imagenes\Iconos\notificaciones.png" />
@@ -2846,6 +2848,7 @@
     <Content Include="Views\Reporteria\ReporteGeneralTiquetes.cshtml" />
     <Content Include="Views\AgendaDinamica\Index.cshtml" />
     <Content Include="Views\Shared\_LayoutAgendaDinamica.cshtml" />
+    <Content Include="Views\Main\SesionCaducada.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Adjuntos\" />
